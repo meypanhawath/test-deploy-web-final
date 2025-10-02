@@ -2,7 +2,15 @@ import React from "react";
 // import upperImg from '../../assets/upperImg.png'
 import Navbar from "../../components/navbar/Navbar";
 import homeSection2 from "../../assets/homeSection2.png";
+import homeBG2 from "../../assets/HomeBG-2.jpg"
 import sampleHomeHero from "../../assets/sampleHomeHero.png";
+import sampleHomeHeroV2 from "../../assets/heroV2.png";
+import sampleHomeHeroV3 from "../../assets/heroV3.png";
+import sampleHomeHeroV4 from "../../assets/heroV4.png";
+import sampleHomeHeroV5 from "../../assets/sampleHomeHeroV2.jpg"
+import bgSection2 from "../../assets/home-section-2.png";
+
+
 import sampleVid from "../../assets/sampleVid2.mp4";
 import templateSectionBG from "../../assets/home-template-section-bg.png";
 import templateSection1 from "../../assets/home-template-section1.png";
@@ -47,6 +55,7 @@ import BirdBackground from "../../components/backgroundEffect/BirdBackground";
 import GlassBackground from "../../components/glass/GlassBackground";
 import Circle from "../../components/decoration/circle/Circle";
 import Testimony from "../../components/carousel/Testimony";
+import LiquidGlassCard from "../../components/glass/LiquidGlass";
 // import Footer from "../../components/footer/Footer";
 
 const Home = () => {
@@ -55,9 +64,10 @@ const Home = () => {
       {/* <video autoPlay loop muted className='absolute w-full h-full object-cover z-1'>
       <source src={sampleVid} type="video/mp4" />
     </video> */}
+    
       <img
         className="absolute z-10 w-full h-[100vh]"
-        src={sampleHomeHero}
+        src={sampleHomeHeroV5}
         alt=""
       />
 
@@ -76,7 +86,7 @@ const Home = () => {
             className="max-w-screen-xl container relative mx-auto grid grid-cols-[2fr_1fr] bg-white/20 backdrop:blur-xl gap-10 items-center mt-[5%] py-20 px-10 rounded-2xl shadow-2xl "
           >
             <div>
-              <h1 className="text-heading font-heading text-neutral-600">
+              <h1 className="text-heading font-heading text-[#D0A236]">
                 Build Your Professional{" "}
                 <span className="text-primary">Portfolio</span> in Minutes{" "}
               </h1>
@@ -89,20 +99,17 @@ const Home = () => {
                 <SecondaryBtn>Test 1</SecondaryBtn>
               </div>
             </div>
-            <div className="">
-              {/* <Test animation='animate-circle1'/> */}
-              {/* <GlassCard width='w-25' height='h-25' className='absolute top-40 left-[75%]' animation='animate-circle1' delay='[animation-delay:0s]' />
-        <GlassCard width='w-25' height='h-25' className='absolute top-40 left-[75%]' animation='animate-circle1' delay='[animation-delay:2s]' />
-        <GlassCard width='w-25' height='h-25' className='absolute top-40 left-[75%]' animation='animate-circle1' delay='[animation-delay:4s]' />
-        <GlassCard width='w-25' height='h-25' className='absolute top-40 left-[75%]' animation='animate-circle1' delay='[animation-delay:6s]' /> */}
-              {/* <GlassCard width='w-25' height='h-25' position='absolute' top='top-50' left='left-10' /> */}
-              {/* <div className='w-50 h-50 backdrop-blur-xl bg-white/10 border border-white/20 transition-all hover:scale-105 hover:shadow-[inset_120px_0_0_0_#50299B] duration-500'></div> */}
-            </div>
+
           </GlassCard>
         </div>
       </section>
 
       {/* Section 1 */}
+                  <img
+        className="absolute z-10 w-full h-[100vh]"
+        src={homeBG2}
+        alt=""
+      />
       <section className="h-[100vh] relative">
         <div className="max-w-screen-xl container mx-auto">
           <img
@@ -218,7 +225,7 @@ const Home = () => {
             highlights your unique portfolio
           </p>
         </div>
-        <div className="bg-[#CEBBF1] w-full h-[85vh] relative overflow-hidden">
+        <div className="bg-[#dda704] w-full h-[85vh] relative overflow-hidden">
           <Circle className="absolute top-60 -left-20 " />
           <Circle className="absolute -top-60 left-270 " />
           <Circle className="absolute top-20 left-460" />
@@ -443,6 +450,10 @@ const Home = () => {
           <p className="text-desc text-center font-desc"> Discover why professionals choose Crevo to design, showcase, and grow their online presence.</p>
         </div>
         <Testimony />
+      </section>
+
+      <section>
+        <LiquidGlassCard />
       </section>
 
 
