@@ -41,7 +41,7 @@ export function PrimaryBtn(props) {
 }
 
 export function SecondaryBtn(props) {
-  return <Btn {...props} bgColor="bg-tranparent" hoverBgColor="hover:bg-gray-100" textColor="text-primary" borderColor='border-2 border-primary' className=''/>;
+  return <Btn {...props} bgColor="bg-[#D0A236]" hoverBgColor="hover:bg-transparent" textColor="text-white" borderColor='border-2 border-[#D0A236]' className='hover:text-[#D0A236]'/>;
 }
 
 export function DangerBtn(props) {
