@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import GlassBG from "../../components/glass/GlassBG";
 import {
-  signInWithEmailAndPassword,
   signInWithPopup,
   GoogleAuthProvider,
   FacebookAuthProvider,
@@ -11,8 +10,10 @@ import { auth } from "../../firebase/config";
 import { useNavigate } from "react-router-dom";
 import { z } from "zod";
 import { FcGoogle } from "react-icons/fc";
-import { FaGithub, FaFacebook } from "react-icons/fa";
-import loginIllustration from "../../assets/loginimage.png"; // <-- put your uploaded file in assets and import it
+import { FaGithub, FaFacebook, FaEye, FaEyeSlash } from "react-icons/fa";
+import loginIllustration from "../../assets/loginimage.png";
+
+const BASE_URL = import.meta.env.VITE_BASE_URL;
 
 // Zod schema for login
 const loginSchema = z.object({
@@ -26,12 +27,30 @@ export default function LoginForm() {
   const [form, setForm] = useState({ email: "", password: "" });
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState(null);
+  const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
+  // Helper: try common token keys and nested shapes
+  const extractToken = (data) => {
+    if (!data) return null;
+    const candidates = [
+      data.token,
+      data.accessToken,
+      data.access_token,
+      data.jwt,
+      data?.data?.token,
+      data?.data?.accessToken,
+      data?.data?.access_token,
+      data?.result?.token,
+    ];
+    return candidates.find(Boolean) || null;
+  };
+
+  // Handle API Login (debug-friendly)
   const handleSubmit = async (e) => {
     e.preventDefault();
     setMessage(null);
@@ -44,25 +63,121 @@ export default function LoginForm() {
 
     setLoading(true);
     try {
-      await signInWithEmailAndPassword(auth, form.email, form.password);
+      console.log("BASE_URL:", BASE_URL);
+      const url = `${BASE_URL}/auth/login`;
+      console.log("Sending POST to:", url);
+
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: form.email,
+          password: form.password,
+        }),
+      });
+
+      console.log("HTTP status:", res.status, res.statusText);
+
+      // Read raw text first so we can show non-JSON responses too
+      const text = await res.text();
+      console.log("Raw response text:", text);
+
+      let data;
+      try {
+        data = text ? JSON.parse(text) : {};
+      } catch (err) {
+        console.warn("Response is not JSON:", err);
+        data = { raw: text };
+      }
+
+      console.log("Parsed response object:", data);
+
+      if (!res.ok) {
+        // Prefer server message if present
+        const serverMessage =
+          data?.message || data?.error || data?.errors?.[0] || "Login failed";
+        console.error("Login failed:", serverMessage);
+        setMessage(serverMessage);
+        setLoading(false);
+        return;
+      }
+
+      // Flexible token extraction
+      const token = extractToken(data);
+      if (token) {
+        localStorage.setItem("token", token);
+        console.log("Saved token to localStorage:", token);
+      } else {
+        console.warn("No token found in response. Keys:", Object.keys(data || {}));
+      }
+
+      // refreshToken (optional)
+      if (data.refreshToken || data.refresh_token || data?.data?.refreshToken) {
+        const rt = data.refreshToken || data.refresh_token || data?.data?.refreshToken;
+        localStorage.setItem("refreshToken", rt);
+        console.log("Saved refreshToken:", rt);
+      }
+
+      // Save user object (flexible)
+      const userObj =
+        data.user || data.data?.user || data?.userData || null;
+
+      if (userObj) {
+        const userData = {
+          name:
+            userObj.name ||
+            userObj.username ||
+            userObj.fullName ||
+            form.email.split("@")[0],
+          email: userObj.email || form.email,
+          photoURL: userObj.photoURL || userObj.avatar || null,
+        };
+        localStorage.setItem("user", JSON.stringify(userData));
+        console.log("Saved user:", userData);
+      } else {
+        // If backend doesn't return user but you want something for navbar:
+        const fallbackUser = {
+          name: form.email.split("@")[0],
+          email: form.email,
+        };
+        localStorage.setItem("user", JSON.stringify(fallbackUser));
+        console.log("Saved fallback user:", fallbackUser);
+      }
+
       setMessage("Login successful! Redirecting...");
-      setTimeout(() => navigate("/"), 1000);
+      // Full reload to ensure Navbar (if you prefer navigate without reload, use context)
+      window.location.href = "/";
     } catch (err) {
-      setMessage(err.message);
+      console.error("Fetch/login error:", err);
+      setMessage("Something went wrong. Check console and Network tab.");
     } finally {
       setLoading(false);
     }
   };
 
+  // Handle social login with Firebase
   const handleSocialLogin = async (provider) => {
     setLoading(true);
     setMessage(null);
     try {
-      await signInWithPopup(auth, provider);
+      const result = await signInWithPopup(auth, provider);
+      const user = result.user;
+
+      // Save user info to localStorage for Navbar
+      const userData = {
+        name: user.displayName || user.email.split("@")[0],
+        email: user.email,
+        photoURL: user.photoURL,
+        isFirebase: true,
+      };
+      localStorage.setItem("user", JSON.stringify(userData));
+      console.log("Firebase social login saved user:", userData);
+
       setMessage("Login successful! Redirecting...");
-      setTimeout(() => navigate("/"), 1000);
+      window.location.href = "/";
     } catch (err) {
-      setMessage(err.message);
+      console.error("Social login error:", err);
+      setMessage(err.message || "Social login failed");
     } finally {
       setLoading(false);
     }
@@ -108,32 +223,25 @@ export default function LoginForm() {
           </div>
 
           {/* Password */}
-          <div className="mb-6">
+          <div className="mb-6 relative">
             <label className="block text-sm font-medium text-gray-600">
               Password
             </label>
             <input
               name="password"
-              type="password"
+              type={showPassword ? "text" : "password"}
               value={form.password}
               onChange={handleChange}
               placeholder="Enter password"
-              className="w-full border-b-2 border-gray-300 bg-transparent focus:border-purple-500 outline-none py-2"
+              className="w-full border-b-2 border-gray-300 bg-transparent focus:border-purple-500 outline-none py-2 pr-10"
               required
             />
-          </div>
-
-          {/* Options */}
-          <div className="flex items-center justify-between text-sm mb-6">
-            <label className="flex items-center gap-2 cursor-pointer text-gray-600">
-              <input type="checkbox" className="w-4 h-4" /> Keep me signed in
-            </label>
             <button
               type="button"
-              className="text-purple-600 hover:underline"
-              onClick={() => navigate("/forgot-password")}
+              onClick={() => setShowPassword(!showPassword)}
+              className="absolute right-2 top-9 text-gray-500"
             >
-              Forgot password?
+              {showPassword ? <FaEyeSlash /> : <FaEye />}
             </button>
           </div>
 
@@ -149,7 +257,7 @@ export default function LoginForm() {
           {/* Divider */}
           <div className="flex items-center my-6">
             <hr className="flex-1 border-gray-300" />
-            <span className="px-3 text-gray-500 text-sm">or</span>
+            <span className="px-3 text-gray-500 text-sm">or login with</span>
             <hr className="flex-1 border-gray-300" />
           </div>
 
@@ -159,6 +267,7 @@ export default function LoginForm() {
               type="button"
               onClick={() => handleSocialLogin(new GoogleAuthProvider())}
               className="flex items-center gap-2 border border-gray-300 px-4 py-2 rounded-full hover:bg-gray-50 transition"
+              disabled={loading}
             >
               <FcGoogle size={20} /> Google
             </button>
@@ -166,6 +275,7 @@ export default function LoginForm() {
               type="button"
               onClick={() => handleSocialLogin(new GithubAuthProvider())}
               className="flex items-center gap-2 border border-gray-300 px-4 py-2 rounded-full hover:bg-gray-50 transition"
+              disabled={loading}
             >
               <FaGithub size={20} /> Github
             </button>
@@ -173,14 +283,15 @@ export default function LoginForm() {
               type="button"
               onClick={() => handleSocialLogin(new FacebookAuthProvider())}
               className="flex items-center gap-2 border border-gray-300 px-4 py-2 rounded-full hover:bg-gray-50 transition text-blue-600"
+              disabled={loading}
             >
               <FaFacebook size={20} /> Facebook
             </button>
           </div>
 
-          {/* Sign up */}
+          {/* Sign up link */}
           <p className="text-center text-sm text-gray-600">
-            Don’t have an account?{" "}
+            Don't have an account?{" "}
             <button
               type="button"
               className="text-purple-600 hover:underline font-medium"
@@ -192,7 +303,11 @@ export default function LoginForm() {
 
           {/* Error / success message */}
           {message && (
-            <div className="mt-4 text-center text-sm text-red-500">
+            <div
+              className={`mt-4 text-center text-sm ${
+                message.includes("successful") ? "text-green-500" : "text-red-500"
+              }`}
+            >
               {message}
             </div>
           )}
