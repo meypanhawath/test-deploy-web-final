@@ -55,7 +55,11 @@ import BirdBackground from "../../components/backgroundEffect/BirdBackground";
 import GlassBackground from "../../components/glass/GlassBackground";
 import Circle from "../../components/decoration/circle/Circle";
 import Testimony from "../../components/carousel/Testimony";
-import LiquidGlassCard from "../../components/glass/LiquidGlass";
+import LiquidGlassCard, { GlassCardExamples } from "../../components/glass/LiquidGlass";
+import AdvancedLiquidGlassCard from "../../components/glass/LiquidGlass";
+import TypingHero from "../../components/typingHero/TypingHero";
+import GlassCardDemo from "../../components/glass/LiquidGlass";
+import CrevoFooter from "../../components/footer/Footer";
 // import Footer from "../../components/footer/Footer";
 
 const Home = () => {
@@ -65,11 +69,12 @@ const Home = () => {
       <source src={sampleVid} type="video/mp4" />
     </video> */}
     
-      <img
+    <GlassBG />
+      {/* <img
         className="absolute z-10 w-full h-[100vh]"
         src={sampleHomeHeroV5}
         alt=""
-      />
+      /> */}
 
       {/* Hero section */}
       <section className="h-[100vh] pt-30 relative overflow-hidden">
@@ -80,7 +85,7 @@ const Home = () => {
         <div className="relative z-10">
           {/* <img className='absolute -top-10 w-full -z-1 blur-2xl' src={upperImg} alt="" /> */}
 
-          <GlassCard
+          {/* <GlassCard
             width="w-full"
             height="h-[65vh]"
             className="max-w-screen-xl container relative mx-auto grid grid-cols-[2fr_1fr] bg-white/20 backdrop:blur-xl gap-10 items-center mt-[5%] py-20 px-10 rounded-2xl shadow-2xl "
@@ -100,17 +105,36 @@ const Home = () => {
               </div>
             </div>
 
-          </GlassCard>
+          </GlassCard> */}
+
+
+          <div className="max-w-screen-xl container mx-auto mt-50">
+              <h1 className="text-heading font-heading text-center">
+                Build Your Creative{" "} <br></br>
+                <span className="text-primary"> Portfolio</span> in Minutes{" "}
+              </h1>
+              <p className="text-xs md:text-2xl text-center font-desc my-desc px-50">
+                Crevo is redefining website design its intuitive interface lets
+                you create, manage, and customize your site with ease.
+              </p>
+              <div className="flex gap-5 justify-center">
+                <PrimaryBtn>Get started</PrimaryBtn>
+              </div>
+          </div>
+
+          
         </div>
       </section>
 
       {/* Section 1 */}
-                  <img
+                  {/* <img
         className="absolute z-10 w-full h-[100vh]"
         src={homeBG2}
         alt=""
-      />
+      /> */}
+      
       <section className="h-[100vh] relative">
+        <GlassBG />
         <div className="max-w-screen-xl container mx-auto">
           <img
             className="w-full pt-45"
@@ -121,7 +145,8 @@ const Home = () => {
       </section>
 
       {/* Section 2 */}
-      <section className="h-[100vh] ">
+      <section className="h-[100vh] relative">
+        <GlassBG />
         <div className="max-w-screen-xl container mx-auto mt-30">
           <h2 className="text-heading font-heading text-center">
             Dream it? Build it!
@@ -225,7 +250,8 @@ const Home = () => {
             highlights your unique portfolio
           </p>
         </div>
-        <div className="bg-[#dda704] w-full h-[85vh] relative overflow-hidden">
+        <div className=" w-full h-[85vh] relative overflow-hidden">
+          <GlassBG />
           <Circle className="absolute top-60 -left-20 " />
           <Circle className="absolute -top-60 left-270 " />
           <Circle className="absolute top-20 left-460" />
@@ -308,7 +334,8 @@ const Home = () => {
       </section>
 
       {/* Section 4 */}
-      <section className="h-[100vh] mt-20">
+      <section className="h-[100vh] mt-20 relative">
+        <GlassBG />
         <div className="max-w-screen-xl container mx-auto">
           <h2 className="text-heading font-heading text-center mb-20">
             What We Offer
@@ -430,7 +457,8 @@ const Home = () => {
       </section>
 
       {/* Sub 2 of section 5 */}
-      <section className="h-[70vh] mt-20">
+      <section className="h-[70vh] mt-20 relative">
+        <GlassBG />
         <div className="max-w-screen-xl container mx-auto relative">
             <img className="w-full h-full rounded-2xl" src={homeSection5} alt="" />
             <img className="absolute top-50 left-185 z-10" src={happyCustomer} alt="" />
@@ -444,7 +472,8 @@ const Home = () => {
 
 
       {/* Section 6 */}
-      <section className="h-[60vh]">
+      <section className="h-[60vh] relative">
+        <GlassBG />
         <div className="max-w-screen-xl container mx-auto mb-20">
           <h2 className="text-heading font-heading text-center">From Vision to Reality</h2>
           <p className="text-desc text-center font-desc"> Discover why professionals choose Crevo to design, showcase, and grow their online presence.</p>
@@ -453,7 +482,7 @@ const Home = () => {
       </section>
 
       <section>
-        <LiquidGlassCard />
+        <AdvancedLiquidGlassCard />
       </section>
 
 
@@ -463,7 +492,7 @@ const Home = () => {
         </div>
       </section> */}
 
-      
+      <CrevoFooter />
     </>
   );
 };
