@@ -10,7 +10,7 @@ import sampleHomeHeroV4 from "../../assets/heroV4.png";
 import sampleHomeHeroV5 from "../../assets/sampleHomeHeroV2.jpg"
 import bgSection2 from "../../assets/home-section-2.png";
 
-
+import { motion } from "framer-motion";
 import sampleVid from "../../assets/sampleVid2.mp4";
 import templateSectionBG from "../../assets/home-template-section-bg.png";
 import templateSection1 from "../../assets/home-template-section1.png";
@@ -62,6 +62,98 @@ import GlassCardDemo from "../../components/glass/LiquidGlass";
 import CrevoFooter from "../../components/footer/Footer";
 // import Footer from "../../components/footer/Footer";
 
+
+const containerVariants = {
+  hidden: { opacity: 0, y: 50 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.8, staggerChildren: 0.2 },
+  },
+};
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 40 },
+  visible: { opacity: 1, y: 0 },
+};
+
+
+const steps = [
+  {
+    title: "Choose",
+    description: "Your Favorite Template",
+    icon: chooseIcon,
+    delay: 0,
+  },
+  {
+    title: "Select",
+    description: "Your Favorite Styles",
+    icon: selectIcon,
+    delay: 0.2,
+  },
+  {
+    title: "Customize",
+    description: "Your favorite website",
+    icon: customizeIcon,
+    delay: 0.4,
+  },
+];
+
+
+const offers = [
+  {
+    title: "Mobile responsive",
+    description:
+      "Your website is automatically adapted on all devices, and you can decide what is visible on mobile or not.",
+  },
+  {
+    title: "Translation",
+    description:
+      "Install different languages and translate the content directly from any page.",
+  },
+  {
+    title: "Free-to-use imagery",
+    description:
+      "Discover a wide range of illustrations and high resolution photos available on the Unsplash library to prettify your website.",
+  },
+  {
+    title: "SEO",
+    description:
+      "Don't just build a website, build an audience. Our integrated SEO suite guides you to optimize every page.",
+  },
+  {
+    title: "Shapes and animations",
+    description:
+      "Get stunning visual effects and animate blocks, texts, and backgrounds.",
+  },
+  {
+    title: "Analytics",
+    description:
+      "Learn more about your visitors and act accordingly with our analytic dashboard.",
+  },
+];
+
+const cardVariants = {
+  hidden: { opacity: 0, y: 50 },
+  visible: { opacity: 1, y: 0 },
+};
+
+
+  const badgeData = [
+    { label: "15M Users", sub: "Grow your business", top: "-10%", left: "5%" },
+    { label: "Free Plan", sub: "No credit card needed", top: "5%", right: "10%" },
+    { label: "Mobile Ready", sub: "Fully responsive", bottom: "10%", left: "15%" },
+    { label: "SEO Tools", sub: "Optimize every page", bottom: "5%", right: "20%" },
+  ];
+
+const floatAnimation = {
+  animate: {
+    y: [0, -15, 0],
+    transition: { yoyo: Infinity, duration: 3, ease: "easeInOut" },
+  },
+};
+
+
 const Home = () => {
   return (
     <>
@@ -69,7 +161,7 @@ const Home = () => {
       <source src={sampleVid} type="video/mp4" />
     </video> */}
     
-    <GlassBG />
+    {/* <GlassBG /> */}
       {/* <img
         className="absolute z-10 w-full h-[100vh]"
         src={sampleHomeHeroV5}
@@ -77,12 +169,12 @@ const Home = () => {
       /> */}
 
       {/* Hero section */}
-      <section className="h-[100vh] pt-30 relative overflow-hidden">
+      {/* <section className="h-[100vh] pt-30 relative overflow-hidden"> */}
         {/* Background with blur */}
-        <div className="absolute inset-0 -z-10"></div>
+        {/* <div className="absolute inset-0 -z-10"></div> */}
 
         {/* Content without blur */}
-        <div className="relative z-10">
+        {/* <div className="relative z-10"> */}
           {/* <img className='absolute -top-10 w-full -z-1 blur-2xl' src={upperImg} alt="" /> */}
 
           {/* <GlassCard
@@ -108,7 +200,7 @@ const Home = () => {
           </GlassCard> */}
 
 
-          <div className="max-w-screen-xl container mx-auto mt-50">
+          {/* <div className="max-w-screen-xl container mx-auto mt-50">
               <h1 className="text-heading font-heading text-center">
                 Build Your Creative{" "} <br></br>
                 <span className="text-primary"> Portfolio</span> in Minutes{" "}
@@ -124,366 +216,303 @@ const Home = () => {
 
           
         </div>
-      </section>
+      </section> */}
 
-      {/* Section 1 */}
-                  {/* <img
-        className="absolute z-10 w-full h-[100vh]"
-        src={homeBG2}
-        alt=""
-      /> */}
-      
-      <section className="h-[100vh] relative">
-        <GlassBG />
-        <div className="max-w-screen-xl container mx-auto">
-          <img
-            className="w-full pt-45"
+      <section className="relative min-h-screen overflow-hidden flex items-center">
+      {/* Floating background elements */}
+      <div className="absolute top-20 left-10 w-20 h-20 bg-blue-400/30 rounded-full blur-xl animate-float"></div>
+      <div className="absolute top-40 right-20 w-16 h-16 bg-purple-400/30 rounded-xl [animation-delay:1s] animate-float"></div>
+      <div className="absolute bottom-40 left-20 w-24 h-24 bg-blue-400/20 rounded-full [animation-delay:2s] blur-xl animate-float"></div>
+      <div className="absolute bottom-20 right-10 w-12 h-12 bg-green-400/20 rounded-full [animation-delay:1.5s] blur-xl animate-float"></div>
+
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-center justify-center gap-12 lg:gap-15 w-full">
+        {/* ================= HERO CONTENT ================= */}
+        <motion.div
+          className="flex-1 text-center lg:text-left mt-20 lg:mt-0 md:-mt-5"
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+        >
+          <motion.div
+            variants={fadeUp}
+            transition={{ duration: 0.8 }}
+            
+          >
+          </motion.div>
+
+          <motion.h1
+            variants={fadeUp}
+            transition={{ duration: 0.8 }}
+            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-heading font-bold leading-tight text-gray-900"
+          >
+            Your <span className="text-primary">Portfolio</span>
+            <span className="block">
+              Your <span className="text-[#D0A236]">Story</span>
+            </span>
+          </motion.h1>
+
+          <motion.p
+            variants={fadeUp}
+            transition={{ duration: 0.8 }}
+            className="text-xl md:text-2xl max-w-2xl mx-auto lg:mx-0 mt-8 font-desc text-gray-700 text-justify"
+          >
+            Create a stunning portfolio that showcases your unique style and attracts dream clients.
+          </motion.p>
+
+          <motion.div
+            variants={fadeUp}
+            transition={{ duration: 0.8 }}
+            className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mt-12"
+          >
+            <PrimaryBtn className="px-12 py-4 text-lg shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105">
+              Get Started
+            </PrimaryBtn>
+          </motion.div>
+        </motion.div>
+
+        {/* ================= IMAGE / FLOATING 3D ================= */}
+        <motion.div
+          className="flex-1 relative w-full lg:w-auto"
+          initial={{ opacity: 0, x: 50, rotateY: -10 }}
+          whileInView={{ opacity: 1, x: 0, rotateY: 0 }}
+          transition={{ duration: 1, ease: "easeOut" }}
+          viewport={{ once: true, amount: 0.3 }}
+        >
+          {/* Shadow / floating effect */}
+          <motion.div
+            className="absolute bottom-5 left-1/2 transform -translate-x-1/2 w-4/5 h-36 bg-gradient-to-t from-black/20 to-transparent rounded-full blur-3xl opacity-40 z-0"
+            animate={{ scale: [1, 1.05, 1], y: [0, 5, 0] }}
+            transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+          />
+
+          {/* Floating Image */}
+          <motion.img
+            className="relative w-full lg:w-[36rem] h-auto rounded-xl shadow-2xl z-10"
             src={homeSection2}
             alt="home-section-2"
+            animate={{ y: [0, -10, 0] }}
+            transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
           />
-        </div>
-      </section>
+        </motion.div>
+      </div>
+    </section>
 
       {/* Section 2 */}
-      <section className="h-[100vh] relative">
-        <GlassBG />
-        <div className="max-w-screen-xl container mx-auto mt-30">
-          <h2 className="text-heading font-heading text-center">
-            Dream it? Build it!
-          </h2>
-          <h3 className="text-3xl font-title text-center">
-            Get Started in 3 Easy Steps
-          </h3>
-          <p className="text-desc font-desc text-center">
-            Building your portfolio with Crevo is quick, simple, and
-            stress-free.
-          </p>
-          <div className="w-full h-120 mt-10 bg-white relative">
-            <img
-              className="w-full h-120 absolute "
-              src={templateSectionBG}
-              alt=""
-            />
-            {/* Children of template section */}
-            <div className="flex">
-              <div className="bg-blue-900">
-                <img
-                  className="w-30 h-30 absolute top-20 left-20"
-                  src={templateSection1}
-                  alt=""
-                />
-                <GlassCard
-                  width="w-40"
-                  height="h-40"
-                  borderRadius="rounded-full"
-                  className="absolute top-35 left-35 flex flex-col p-6"
-                >
-                  <img className="" src={chooseIcon} alt="" />
-                  <h3 className="text-xl font-title text-primary font-bold">
-                    Choose
-                  </h3>
-                  <p className="text-sm text-center font-desc">
-                    Your Favorite Template
-                  </p>
-                </GlassCard>
-              </div>
+      <section className="relative py-32 bg-gray-50 overflow-hidden">
+      <div className="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <motion.h2
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          viewport={{ once: true }}
+          className="text-4xl sm:text-5xl md:text-6xl font-heading font-bold mb-4"
+        >
+          Dream it? Build it!
+        </motion.h2>
 
-              <div className="">
-                <img
-                  className="w-30 h-30 absolute top-20 left-120"
-                  src={templateSection2}
-                  alt=""
-                />
-                <GlassCard
-                  width="w-40"
-                  height="h-40"
-                  borderRadius="rounded-full"
-                  className="absolute top-35 left-135 flex flex-col p-6"
-                >
-                  <img className="" src={selectIcon} alt="" />
-                  <h3 className="text-xl font-title text-primary font-bold">
-                    Select
-                  </h3>
-                  <p className="text-sm text-center font-desc">
-                    Your Favorite Styles
-                  </p>
-                </GlassCard>
-              </div>
+        <motion.p
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.1 }}
+          viewport={{ once: true }}
+          className="text-lg sm:text-xl md:text-2xl text-gray-700 max-w-2xl mx-auto mb-20"
+        >
+          Building your portfolio with Crevo is quick, simple, and stress-free.
+        </motion.p>
 
-              <div className="">
-                <img
-                  className="w-30 h-30 absolute top-20 left-220"
-                  src={templateSection3}
-                  alt=""
-                />
-                <GlassCard
-                  width="w-40"
-                  height="h-40"
-                  borderRadius="rounded-full"
-                  className="absolute top-35 left-235 flex flex-col p-6"
-                >
-                  <img className="" src={customizeIcon} alt="" />
-                  <h3 className="text-xl font-title text-primary font-bold">
-                    Customize
-                  </h3>
-                  <p className="text-sm text-center font-desc">
-                    Your favorite website
-                  </p>
-                </GlassCard>
-              </div>
-              <button className="bg-primary text-white px-5 py-2 rounded-2xl shadow-2xl shadow-gray-400 absolute bottom-20 left-140">
-                Learn more
-              </button>
-            </div>
-          </div>
+        <div className="relative flex flex-col lg:flex-row items-center justify-center gap-12 lg:gap-16">
+          {steps.map((step, idx) => (
+            <motion.div
+              key={idx}
+              variants={floatAnimation}
+              animate="animate"
+              initial={{ y: 0 }}
+              transition={{ delay: step.delay }}
+              className="relative z-10 flex flex-col items-center"
+            >
+              <GlassCard
+                width="w-48"
+                height="h-48"
+                borderRadius="rounded-3xl"
+                className="flex flex-col items-center justify-center p-6 shadow-2xl hover:scale-105 transform transition-transform duration-300"
+              >
+                <img src={step.icon} alt={step.title} className="w-16 h-16 mb-4" />
+                <h3 className="text-xl font-title text-primary font-bold mb-2">{step.title}</h3>
+                <p className="text-sm text-center font-desc">{step.description}</p>
+              </GlassCard>
+              {/* Shadow under card */}
+              <div className="absolute -bottom-4 w-36 h-6 bg-black/10 rounded-full blur-xl"></div>
+            </motion.div>
+          ))}
         </div>
-      </section>
 
-      {/* Section 3 */}
-      <section className="h-[100vh]">
-        <div className="max-w-screeen-xl container mx-auto">
-          <h2 className="text-heading font-heading text-center">
-            Designs That Speak for You
-          </h2>
-          <p className="text-desc font-light mb-5 font-desc text-center">
-            From bold layouts to minimal styles, find the perfect template that
-            highlights your unique portfolio
-          </p>
-        </div>
-        <div className=" w-full h-[85vh] relative overflow-hidden">
-          <GlassBG />
-          <Circle className="absolute top-60 -left-20 " />
-          <Circle className="absolute -top-60 left-270 " />
-          <Circle className="absolute top-20 left-460" />
-          <h3 className="text-[400px] font-bg font-bold text-white/50 absolute top-20 left-20 ">
-            TEMPLATE
-          </h3>
-          <div className="flex gap-20 justify-center mt-20">
-            {/* Children of Preview  */}
-            <GlassCard width="w-80" height="h-95" className="pb-5">
-              <div className="w-100">
-                <img className="w-100" src={homePreview1} alt="" />
+        {/* CTA Button */}
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.5 }}
+          viewport={{ once: true }}
+          className="mt-16 flex justify-center"
+        >
+          <button className="bg-primary text-white px-8 py-4 rounded-2xl shadow-2xl shadow-gray-400 hover:scale-105 transform transition duration-300">
+            Learn More
+          </button>
+        </motion.div>
+      </div>
 
-                <div className="flex flex-col px-5 gap-1 pt-3 ">
-                  <h3 className="text-desc font-title font-bold">
-                    CLASSIC DARK MODE
-                  </h3>
-                  <i></i>
-                  <p className="text-md font-desc ">
-                    Suitable for professionals who prefer a sleek, timeless
-                    look.
-                  </p>
+      {/* Optional: Floating particles in background */}
+      <div className="absolute inset-0 -z-10">
+        <div className="absolute top-10 left-10 w-24 h-24 bg-blue-400/20 rounded-full blur-2xl animate-float"></div>
+        <div className="absolute top-1/4 right-20 w-20 h-20 bg-purple-400/20 rounded-full blur-2xl animate-float [animation-delay:1s]"></div>
+        <div className="absolute bottom-20 left-16 w-28 h-28 bg-green-400/20 rounded-full blur-2xl animate-float [animation-delay:2s]"></div>
+      </div>
+    </section>
 
-                  <div className="flex gap-3 my-2">
-                    <PrimaryBtn>Edit</PrimaryBtn>
-                    <SecondaryBtn>Preview</SecondaryBtn>
-                  </div>
-                </div>
-              </div>
-            </GlassCard>
 
-            <GlassCard width="w-120" height="h-112" className="pb-5">
-              <div className="w-full">
-                <img className="w-full" src={homePreview2} alt="" />
 
-                <div className="flex flex-col px-5 gap-1 mt-3">
-                  <h3 className="text-desc font-title font-bold">
-                    CLASSIC DARK MODE
-                  </h3>
-                  <i></i>
-                  <p className="text-md font-desc ">
-                    Suitable for professionals who prefer a sleek, timeless
-                    look.
-                  </p>
-
-                  <div className="flex gap-3 my-2">
-                    <PrimaryBtn>Edit</PrimaryBtn>
-                    <SecondaryBtn>Preview</SecondaryBtn>
-                  </div>
-                </div>
-              </div>
-            </GlassCard>
-
-            <GlassCard width="w-80" height="h-95" className="pb-5">
-              <div className="w-100">
-                <img className="w-100" src={homePreview3} alt="" />
-
-                <div className="flex flex-col px-5 gap-1 mt-3">
-                  <h3 className="text-desc font-title font-bold">
-                    CLASSIC DARK MODE
-                  </h3>
-                  <i></i>
-                  <p className="text-md font-desc ">
-                    Suitable for professionals who prefer a sleek, timeless
-                    look.
-                  </p>
-
-                  <div className="flex gap-3 my-2">
-                    <PrimaryBtn>Edit</PrimaryBtn>
-                    <SecondaryBtn>Preview</SecondaryBtn>
-                  </div>
-                </div>
-              </div>
-            </GlassCard>
-          </div>
-
-          <div className="text-center mt-20">
-            <PrimaryBtn>Browse Template</PrimaryBtn>
-          </div>
-        </div>
-      </section>
 
       {/* Section 4 */}
-      <section className="h-[100vh] mt-20 relative">
-        <GlassBG />
-        <div className="max-w-screen-xl container mx-auto">
-          <h2 className="text-heading font-heading text-center mb-20">
-            What We Offer
-          </h2>
+      <section className="relative py-32 bg-gray-50 overflow-hidden">
+      <GlassBG />
+      <div className="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Header */}
+        <motion.h2
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          viewport={{ once: true }}
+          className="text-4xl sm:text-5xl md:text-6xl font-heading text-center mb-20"
+        >
+          What We Offer
+        </motion.h2>
 
-          <div className="grid grid-cols-[520px_520px] gap-x-20 gap-y-10 justify-center">
-            <GlassCard
-              width="w-130"
-              height="h-40"
-              className="flex flex-col p-5"
-            >
-              <div className="flex gap-15 justify-between w-full mb-5">
-                <h3 className="text-3xl font-title font-bold">
-                  Mobile responsive
-                </h3>
-                <img src={yellowStar} alt="" />
-              </div>
+        {/* Cards Grid */}
+        <motion.div
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+        >
+          {offers.map((offer, idx) => (
+            <motion.div key={idx} variants={cardVariants} transition={{ duration: 0.6 }}>
+              <GlassCard width="w-full" height="h-56" className="flex flex-col p-6">
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="text-2xl md:text-3xl font-title font-bold">{offer.title}</h3>
+                  <img src={yellowStar} alt="" className="w-6 h-6 md:w-8 md:h-8" />
+                </div>
+                <p className="text-gray-700 text-sm md:text-base">{offer.description}</p>
+              </GlassCard>
+            </motion.div>
+          ))}
+        </motion.div>
+      </div>
 
-              <p>
-                Your website is automatically adapted on all devices, and you can decide what is visible on mobile or not.
-              </p>
-            </GlassCard>
+      {/* Optional floating elements for background depth */}
+      <div className="absolute inset-0 -z-10">
+        <div className="absolute top-10 left-10 w-20 h-20 bg-blue-400/20 rounded-full blur-2xl animate-float"></div>
+        <div className="absolute top-1/4 right-20 w-16 h-16 bg-purple-400/20 rounded-full blur-2xl animate-float [animation-delay:1s]"></div>
+        <div className="absolute bottom-20 left-16 w-24 h-24 bg-green-400/20 rounded-full blur-2xl animate-float [animation-delay:2s]"></div>
+      </div>
+    </section>
 
-            <GlassCard
-              width="w-130"
-              height="h-40"
-              className="flex flex-col p-5"
-            >
-              <div className="flex gap-15 justify-between w-full mb-5">
-                <h3 className="text-3xl font-title font-bold">
-                  Translation
-                </h3>
-                <img src={yellowStar} alt="" />
-              </div>
+      <section className="relative">
 
-              <p>
-                Install different languages and translate the content directly from any page.
-              </p>
-            </GlassCard>
+      {/* Top Section: Primary BG */}
+      <motion.div
+        className="h-[50vh] bg-primary flex flex-col justify-center items-center px-4 sm:px-6 lg:px-8"
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 1 }}
+        viewport={{ once: true }}
+      >
+        <h2 className="text-4xl sm:text-5xl md:text-6xl font-accent font-bold text-white text-center mb-6">
+          Start Your Creative Journey for Free
+        </h2>
+        <p className="text-white text-lg sm:text-xl md:text-2xl leading-relaxed max-w-3xl text-center">
+          Build a stunning, professional portfolio with our powerful free plan—no credit card required and no time limit. Showcase your work with responsive templates and basic SEO tools for free.
+        </p>
+        <motion.button
+          className="mt-8 bg-white text-primary px-8 py-4 rounded-full shadow-xl hover:shadow-2xl transition-all duration-300"
+          whileHover={{ scale: 1.05 }}
+        >
+          Get Started
+        </motion.button>
+      </motion.div>
 
-            <GlassCard
-              width="w-130"
-              height="h-40"
-              className="flex flex-col p-5"
-            >
-              <div className="flex gap-15 justify-between w-full mb-5">
-                <h3 className="text-3xl font-title font-bold">
-                  Free-to-use imagery
-                </h3>
-                <img src={yellowStar} alt="" />
-              </div>
-
-              <p>
-                Discover a wide range of illustrations and high resolution photos available on the Unsplash library to prettify your website.
-              </p>
-            </GlassCard>
-
-            <GlassCard
-              width="w-130"
-              height="h-40"
-              className="flex flex-col p-5"
-            >
-              <div className="flex gap-15 justify-between w-full mb-5">
-                <h3 className="text-3xl font-title font-bold">
-                  SEO
-                </h3>
-                <img src={yellowStar} alt="" />
-              </div>
-
-              <p className="">
-                Don't just build a website, build an audience. Our integrated SEO suite guides you to optimize every page.
-              </p>
-            </GlassCard>
-
-            <GlassCard
-              width="w-130"
-              height="h-40"
-              className="flex flex-col p-5"
-            >
-              <div className="flex gap-15 justify-between w-full mb-5">
-                <h3 className="text-3xl font-title font-bold">
-                  Shapes and animations
-                </h3>
-                <img src={yellowStar} alt="" />
-              </div>
-
-              <p>
-                Get stunning visual effects and animate blocks, texts, and backgrounds.
-              </p>
-            </GlassCard>
-
-            <GlassCard
-              width="w-130"
-              height="h-40"
-              className="flex flex-col p-5"
-            >
-              <div className="flex gap-15 justify-between w-full mb-5">
-                <h3 className="text-3xl font-title font-bold">
-                  Analytics
-                </h3>
-                <img src={yellowStar} alt="" />
-              </div>
-
-              <p>
-                Learn more about your visitors and act accordingly with our analytic dashboard.
-              </p>
-            </GlassCard>
-          </div>
-        </div>
-      </section>
-
-      {/* Sub 1 of section 5 */}
-      <section className="h-[50vh] bg-primary">
-        <div className="max-w-screen-xl container mx-auto rounded-2xl">
-            <h2 className="text-heading font-accent font-bold text-center pt-15 text-white">Start Your Creative Journey for Free</h2>
-            <p className="text-white text-xl mt-10 leading-10 text-center">Build a stunning, professional portfolio with our powerful free plan—no credit card required and no time limit. Get access to our core features, including responsive templates and basic SEO tools, to showcase your work at absolutely zero cost. Start building your online presence today with a plan that never expires and puts no ads on your site. Launch your first website completely free, and upgrade anytime to unlock advanced features like a custom domain when you're ready to grow.</p>
-        </div>
-
-      </section>
-
-      {/* Sub 2 of section 5 */}
-      <section className="h-[70vh] mt-20 relative">
-        <GlassBG />
-        <div className="max-w-screen-xl container mx-auto relative">
-            <img className="w-full h-full rounded-2xl" src={homeSection5} alt="" />
-            <img className="absolute top-50 left-185 z-10" src={happyCustomer} alt="" />
-            <div className="w-200 h-50 bg-white absolute bottom-40 left-60 rounded-full flex flex-col justify-center">
-                <h2 className="text-center font-accent font-bold text-heading">Join 15 million users</h2>
-                <p className="text-center font-desc text-xl">who grow their business with Profoly</p>
-            </div>
-            
-        </div>
-      </section>
-
+    </section>
 
       {/* Section 6 */}
-      <section className="h-[60vh] relative">
+<section className="relative py-20 sm:py-28 overflow-hidden bg-gray-50">
         <GlassBG />
-        <div className="max-w-screen-xl container mx-auto mb-20">
-          <h2 className="text-heading font-heading text-center">From Vision to Reality</h2>
-          <p className="text-desc text-center font-desc"> Discover why professionals choose Crevo to design, showcase, and grow their online presence.</p>
-        </div>
-        <Testimony />
+
+        <motion.div
+          className="max-w-screen-lg mx-auto text-center px-4 sm:px-6"
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+        >
+          <motion.h2
+            variants={fadeUp}
+            transition={{ duration: 0.8 }}
+            className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold mb-4 leading-tight"
+          >
+            From Vision to Reality
+          </motion.h2>
+
+          <motion.p
+            variants={fadeUp}
+            transition={{ duration: 0.8 }}
+            className="text-base sm:text-lg md:text-xl text-gray-700 leading-relaxed max-w-xl mx-auto"
+          >
+            Discover why professionals choose Crevo to design, showcase, and grow their online presence.
+          </motion.p>
+        </motion.div>
+
+        {/* Testimony Cards */}
+        <motion.div
+          className="mt-12 px-4 sm:px-6 lg:px-8 flex flex-wrap justify-center gap-6"
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+        >
+          {[1, 2, 3].map((i) => (
+            <motion.div
+              key={i}
+              className="w-full sm:w-[48%] md:w-[30%]"
+              variants={fadeUp}
+              transition={{ duration: 0.8, delay: i * 0.2 }}
+            >
+              <Testimony />
+            </motion.div>
+          ))}
+        </motion.div>
       </section>
 
-      <section>
-        <AdvancedLiquidGlassCard />
-      </section>
+      {/* Section 2: Advanced Liquid Glass Card */}
+      <motion.section
+        className="py-24 sm:py-32 px-4 sm:px-6 lg:px-8 bg-gray-50 flex justify-center"
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 1 }}
+        viewport={{ once: true }}
+      >
+        <div className="w-full max-w-5xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {[1, 2, 3].map((i) => (
+            <motion.div
+              key={i}
+              variants={fadeUp}
+              transition={{ duration: 0.8, delay: i * 0.2 }}
+            >
+              <AdvancedLiquidGlassCard />
+            </motion.div>
+          ))}
+        </div>
+      </motion.section>
+    
 
 
       {/* <section className="h-[100vh] bg-green-700">
