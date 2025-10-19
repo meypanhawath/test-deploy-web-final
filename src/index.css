@@ -5,8 +5,10 @@
 
 @import "tailwindcss";
 
-@theme{
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme{
 
     /* Color */
     --color-primary: #6B36D0;
@@ -40,3 +42,21 @@
     --animate-circle2: floatCircular2 5s ease-in-out infinite reverse;
 }
 
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes lineFloat {
+  0%, 100% { transform: translateY(0); opacity: 0.8; }
+  50% { transform: translateY(-15px); opacity: 1; }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-lineFloat {
+  animation: lineFloat 5s ease-in-out infinite;
+}
