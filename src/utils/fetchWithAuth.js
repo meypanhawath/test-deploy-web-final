@@ -1,7 +1,7 @@
 export async function fetchWithAuth(url, options = {}) {
   const accessToken = localStorage.getItem("token");
 
-  // Add Authorization header if accessToken exists
+  // Add Authorization header if accessTokxists
   const headers = {
     "Content-Type": "application/json",
     ...(options.headers || {}),
