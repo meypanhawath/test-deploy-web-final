@@ -6,6 +6,19 @@ import Login from "./pages/auth/Login";
 import Register from "./pages/auth/Register";
 import UserProfile from "./pages/user/UserProfile";
 import Support from "./pages/support/Support";
+import UserTemplate from "./pages/user/UserTemplate";
+import Template from "./pages/template/Template";
+import About from "./pages/about/About";
+import TestPage from "./pages/Test/TestPage";
+import PageNotFound from "./pages/notFoundPage/PageNotFound";
+import ProtectedRoute from "./routes/ProtectedRoute";
+
+// New import for Portfolio Editor
+import Editor from "./pages/Editor";
+import UserDashboard from "./pages/dashboard/UserDashboard";
+import Draft from "./pages/dashboard/Draft";
+import Asset from "./pages/dashboard/Asset";
+import SetupTemplate from "./pages/template/SetupTemplate";
 
 function App() {
   return (
@@ -16,8 +29,81 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/auth/login" element={<Login />} />
           <Route path="/auth/register" element={<Register />} />
-          <Route path="/user/profile" element={<UserProfile />} />
+          <Route path="/templates" element={<Template />} />
+          <Route path="/test" element={<TestPage />} />
+          <Route path="/about" element={<About />} />
           <Route path="/support" element={<Support />} />
+
+          {/* Protected routes */}
+          <Route
+            path="/user/profile"
+            element={
+              <ProtectedRoute>
+                <UserProfile />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/user/template"
+            element={
+              <ProtectedRoute>
+                <UserTemplate />
+              </ProtectedRoute>
+            }
+          />
+
+          {/* Portfolio Editor (protected) */}
+          <Route
+            path="/editor"
+            element={
+              <ProtectedRoute>
+                <Editor />
+              </ProtectedRoute>
+            }
+          />
+
+          {/* Protect setup template */}
+          <Route
+            path="/user/setup/template"
+            element={
+              <ProtectedRoute>
+                <SetupTemplate />
+              </ProtectedRoute>
+            }
+          />
+
+          {/* Protect UserDashboard */}
+          <Route
+            path="/user/dashboard"
+            element={
+              <ProtectedRoute>
+                <UserDashboard />
+              </ProtectedRoute>
+            }
+          />
+
+          {/* Protect Draft */}
+          <Route
+            path="/user/draft"
+            element={
+              <ProtectedRoute>
+                <Draft />
+              </ProtectedRoute>
+            }
+          />
+
+          {/* Protect Asset */}
+          <Route
+            path="/user/asset"
+            element={
+              <ProtectedRoute>
+                <Asset />
+              </ProtectedRoute>
+            }
+          />
+
+          {/* Catch all unknown routes */}
+          <Route path="*" element={<PageNotFound />} />
         </Routes>
       </div>
     </Router>
