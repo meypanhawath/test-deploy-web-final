@@ -1,183 +1,207 @@
 import React, { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
+import Sidebar from "../../components/sidebar/Sidebar";
+import { fetchWithAuth } from "../../utils/fetchWithAuth";
 
 const UserProfile = () => {
-  const [portfolio, setPortfolio] = useState(null);
-  const [error, setError] = useState(null);
+  const [user, setUser] = useState(null);
+  const [formData, setFormData] = useState({});
   const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState(null);
+  const [editMode, setEditMode] = useState(false);
 
-  // Fetch portfolio with token
-  const userPortfolio = async () => {
+  // 🔹 Fetch user profile
+  const fetchProfile = async () => {
     try {
-      const token = localStorage.getItem("token");
-      const refreshToken = localStorage.getItem("refreshToken");
-
-      if (!token) {
-        throw new Error("No access token found. Please log in.");
-      }
-
-      const res = await fetch(
-        `https://portbuild-api.srengchipor.dev/porfolios/me`,
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-            "Content-Type": "application/json",
-          },
-        }
+      const res = await fetchWithAuth(
+        `https://portbuild-api.srengchipor.dev/users/profile`
       );
+      if (!res.ok) throw new Error("Failed to fetch profile");
 
-      if (res.status === 401 && refreshToken) {
-        // 🔄 Try refresh flow if access token expired
-        console.log("Access token expired, trying refresh...");
-
-        const refreshRes = await fetch(
-          `https://portbuild-api.srengchipor.dev/auth/refresh`,
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ refreshToken }),
-          }
-        );
-
-        if (!refreshRes.ok) throw new Error("Failed to refresh token");
-
-        const refreshData = await refreshRes.json();
-        const newToken =
-          refreshData.accessToken ||
-          refreshData.access_token ||
-          refreshData.token;
-
-        if (!newToken) throw new Error("No new token from refresh");
-
-        // Save new token
-        localStorage.setItem("token", newToken);
-
-        // Retry original request with new token
-        const retryRes = await fetch(
-          `https://portbuild-api.srengchipor.dev/porfolios/me`,
-          {
-            headers: {
-              Authorization: `Bearer ${newToken}`,
-              "Content-Type": "application/json",
-            },
-          }
-        );
-
-        if (!retryRes.ok) throw new Error("Failed after refresh retry");
-        const retryData = await retryRes.json();
-        setPortfolio(retryData);
-      } else if (!res.ok) {
-        throw new Error("Failed to fetch portfolio");
-      } else {
-        const data = await res.json();
-        setPortfolio(data);
-      }
+      const data = await res.json();
+      setUser(data.data);
+      setFormData({
+        first_name: data.data.first_name || "",
+        last_name: data.data.last_name || "",
+        username: data.data.username || "",
+        email: data.data.email || "",
+        about_me: data.data.about_me || "",
+        profile: data.data.profile || "",
+      });
     } catch (err) {
       setError(err.message);
-      console.error("Error fetching user portfolio:", err);
+      console.error(err);
     } finally {
       setLoading(false);
     }
   };
 
   useEffect(() => {
-    userPortfolio();
+    fetchProfile();
   }, []);
 
-  if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-100">
-        <div>Loading...</div>
-      </div>
-    );
-  }
+  // 🔹 Handle input change
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
 
-  if (error) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-100">
-        <div className="text-red-500">Error: {error}</div>
-      </div>
-    );
-  }
+  const enableEditMode = () => setEditMode(true);
 
-  if (!portfolio || !portfolio.data) {
+  // 🔹 Save profile info
+  const handleSave = async () => {
+    if (!user) return;
+    setSaving(true);
+
+    try {
+      const res = await fetchWithAuth(
+        `https://portbuild-api.srengchipor.dev/users/${user.id}`,
+        {
+          method: "PUT",
+          body: JSON.stringify(formData),
+        }
+      );
+
+      const result = await res.json();
+      if (!res.ok) throw new Error(result.message || "Failed to update profile");
+
+      setUser(result.data || formData);
+      setEditMode(false);
+      alert("Profile updated successfully!");
+    } catch (err) {
+      console.error(err);
+      alert("Error saving profile");
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleCancel = () => {
+    setEditMode(false);
+    setFormData({ ...user });
+  };
+
+  if (loading)
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-100">
-        <div>No portfolio data found</div>
+      <div className="min-h-screen flex items-center justify-center">
+        Loading...
       </div>
     );
-  }
+
+  if (error)
+    return (
+      <div className="min-h-screen flex items-center justify-center text-red-500">
+        {error}
+      </div>
+    );
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100 pt-50">
-      <div className="max-w-2xl w-full">
-        <h2 className="text-2xl font-bold mb-6 text-center">User Portfolio</h2>
+    <div className="min-h-screen flex items-center justify-center bg-gray-50 py-10 px-4 sm:px-6">
+      <div className="w-full max-w-6xl bg-white p-6 sm:p-8 rounded-xl shadow-lg">
+        <h2 className="text-2xl sm:text-3xl font-bold mb-6 text-center text-gray-800">
+          User Profile
+        </h2>
 
-        {/* User Info */}
-        <div className="bg-white p-6 rounded-lg shadow-md mb-4">
-          <h3 className="text-xl font-bold mb-2">
-            {portfolio.data.user.first_name} {portfolio.data.user.last_name}
-          </h3>
-          <p className="text-gray-600 mb-1">
-            <strong>Username:</strong> {portfolio.data.user.username}
-          </p>
-          <p className="text-gray-600 mb-1">
-            <strong>Email:</strong> {portfolio.data.user.email}
-          </p>
-        </div>
+        <div className="flex flex-col lg:flex-row gap-10">
+          {/* Sidebar */}
+          <Sidebar />
 
-        {/* Education */}
-        <div className="bg-white p-6 rounded-lg shadow-md mb-4">
-          <h3 className="text-xl font-bold mb-4">Education</h3>
-          {portfolio.data.education && portfolio.data.education.length > 0 ? (
-            portfolio.data.education.map((edu) => (
-              <div
-                key={edu.id}
-                className="mb-4 pb-4 border-b last:border-b-0 last:mb-0 last:pb-0"
-              >
-                <div className="flex gap-5 items-center">
-                  <img src={edu.institute_url == "string" ? "https://static.vecteezy.com/system/resources/previews/024/983/914/non_2x/simple-user-default-icon-free-png.png" : edu.institute_url} className="w-15 mb-3" alt="" />
-                <p className="text-gray-800 font-semibold">
-                  {edu.degree_name} at {edu.institute_name}
-                </p>
+          {/* Profile Info */}
+          <section className="flex-1">
+            <h3 className="text-lg font-semibold text-gray-700 mb-3 mt-4">
+              Profile Info
+            </h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {["first_name", "last_name"].map((field) => (
+                <div key={field}>
+                  <label className="text-gray-600 capitalize">
+                    {field.replace("_", " ")}
+                  </label>
+                  <input
+                    type="text"
+                    name={field}
+                    value={formData[field]}
+                    onChange={handleChange}
+                    onDoubleClick={enableEditMode}
+                    readOnly={!editMode}
+                    className={`w-full p-2 mt-1 rounded-lg border ${
+                      editMode
+                        ? "border-blue-500 bg-white"
+                        : "border-gray-300 bg-gray-100 cursor-pointer"
+                    }`}
+                  />
                 </div>
-                <p className="text-gray-600 text-sm">
-                  {edu.started_at} to {edu.is_completed ? edu.ended_at : "Present"}
-                </p>
-                {!edu.is_completed && (
-                  <span className="inline-block bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded mt-1">
-                    In Progress
-                  </span>
-                )}
-              </div>
-            ))
-          ) : (
-            <p className="text-gray-500">No education information provided</p>
-          )}
-        </div>
+              ))}
+            </div>
 
-        {/* Jobs */}
-        <div className="bg-white p-6 rounded-lg shadow-md mb-4">
-          <h3 className="text-xl font-bold mb-4">Work Experience</h3>
-          {portfolio.data.jobs && portfolio.data.jobs.length > 0 ? (
-            portfolio.data.jobs.map((job) => (
-              <div
-                key={job.id}
-                className="mb-4 pb-4 border-b last:border-b-0 last:mb-0 last:pb-0"
-              >
-                <p className="text-gray-800 font-semibold">{job.company_name}</p>
-                <p className="text-gray-600 text-sm">
-                  {job.started_at} to {job.is_ended ? job.ended_at : "Present"}
-                </p>
-                {!job.is_ended && (
-                  <span className="inline-block bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded mt-1">
-                    In Progress
-                  </span>
-                )}
+            <h3 className="text-lg font-semibold text-gray-700 mb-3 mt-8">
+              Account Customization
+            </h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="text-gray-600">Display Name</label>
+                <input
+                  type="text"
+                  name="username"
+                  value={formData.username}
+                  onChange={handleChange}
+                  onDoubleClick={enableEditMode}
+                  readOnly={!editMode}
+                  className={`w-full p-2 mt-1 rounded-lg border ${
+                    editMode
+                      ? "border-blue-500 bg-white"
+                      : "border-gray-300 bg-gray-100 cursor-pointer"
+                  }`}
+                />
               </div>
-            ))
-          ) : (
-            <p className="text-gray-500">No work experience provided</p>
-          )}
+              <div>
+                <label className="text-gray-600">Email</label>
+                <input
+                  type="email"
+                  name="email"
+                  value={formData.email}
+                  readOnly
+                  className="w-full p-2 mt-1 rounded-lg border border-gray-300 bg-gray-100"
+                />
+              </div>
+              <div className="col-span-2">
+                <label className="text-gray-600">Bio</label>
+                <textarea
+                  name="about_me"
+                  value={formData.about_me}
+                  onChange={handleChange}
+                  onDoubleClick={enableEditMode}
+                  readOnly={!editMode}
+                  rows={3}
+                  className={`w-full p-2 mt-1 rounded-lg border ${
+                    editMode
+                      ? "border-blue-500 bg-white"
+                      : "border-gray-300 bg-gray-100 cursor-pointer"
+                  }`}
+                />
+              </div>
+            </div>
+
+            {editMode && (
+              <div className="mt-6 flex justify-end gap-3">
+                <button
+                  onClick={handleCancel}
+                  className="px-4 py-2 bg-gray-400 text-white rounded-lg hover:bg-gray-500 transition"
+                >
+                  Cancel
+                </button>
+                <button
+                  onClick={handleSave}
+                  disabled={saving}
+                  className={`px-4 py-2 rounded-lg text-white transition ${
+                    saving ? "bg-blue-400" : "bg-blue-600 hover:bg-blue-700"
+                  }`}
+                >
+                  {saving ? "Saving..." : "Save"}
+                </button>
+              </div>
+            )}
+          </section>
         </div>
       </div>
     </div>
