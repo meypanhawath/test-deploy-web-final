@@ -1,26 +1,16 @@
 import React, { useState } from "react";
 import GlassBG from "../../components/glass/GlassBG";
-import {
-  signInWithPopup,
-  GoogleAuthProvider,
-  FacebookAuthProvider,
-  GithubAuthProvider,
-} from "firebase/auth";
-import { auth } from "../../firebase/config";
 import { useNavigate } from "react-router-dom";
 import { z } from "zod";
 import { FcGoogle } from "react-icons/fc";
 import { FaGithub, FaFacebook, FaEye, FaEyeSlash } from "react-icons/fa";
 import loginIllustration from "../../assets/loginimage.png";
 
-// Zod schema for register
 const registerSchema = z
   .object({
     username: z.string().min(2, { message: "Username is required" }),
     email: z.string().email({ message: "Invalid email address" }),
-    password: z
-      .string()
-      .min(6, { message: "Password must be at least 6 characters" }),
+    password: z.string().min(6, { message: "Password must be at least 6 characters" }),
     confirmPassword: z.string(),
   })
   .refine((data) => data.password === data.confirmPassword, {
@@ -42,24 +32,22 @@ export default function RegisterForm() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [passwordStrength, setPasswordStrength] = useState("");
+  const [showModal, setShowModal] = useState(false);
+  const [selectedFile, setSelectedFile] = useState(null);
+  const [preview, setPreview] = useState(null);
+  const [uploading, setUploading] = useState(false);
+  const [registeredUser, setRegisteredUser] = useState(null);
   const navigate = useNavigate();
 
   const handleChange = (e) => {
     const { name, value } = e.target;
     setForm({ ...form, [name]: value });
 
-    // Password strength check
     if (name === "password") {
       if (value.length < 6) setPasswordStrength("Weak");
-      else if (
-        /[A-Z]/.test(value) &&
-        /\d/.test(value) &&
-        /[^A-Za-z0-9]/.test(value)
-      ) {
+      else if (/[A-Z]/.test(value) && /\d/.test(value) && /[^A-Za-z0-9]/.test(value))
         setPasswordStrength("Strong");
-      } else {
-        setPasswordStrength("Medium");
-      }
+      else setPasswordStrength("Medium");
     }
   };
 
@@ -75,16 +63,20 @@ export default function RegisterForm() {
 
     setLoading(true);
     try {
-  const res = await fetch(`${BASE_URL}/auth/register`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      username: form.username,
-      email: form.email,
-      password: form.password,
-      confirm_password: form.confirmPassword, // <-- fix key here
-    }),
-  });
+      const res = await fetch(`${BASE_URL}/auth/register`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          username: form.username,
+          email: form.email,
+          password: form.password,
+          confirm_password: form.confirmPassword,
+          first_name: "",
+          last_name: "",
+          about_me: "",
+          profile: "", // default string
+        }),
+      });
 
       const data = await res.json();
       if (!res.ok) {
@@ -92,8 +84,10 @@ export default function RegisterForm() {
         setLoading(false);
         return;
       }
-      setMessage("Registration successful! Redirecting to login...");
-      setTimeout(() => navigate("/auth/login"), 1500);
+
+      // Registration successful → show upload modal
+      setRegisteredUser(data.data); // Store user info for profile update
+      setShowModal(true);
     } catch {
       setMessage("Something went wrong. Please try again.");
     } finally {
@@ -101,17 +95,49 @@ export default function RegisterForm() {
     }
   };
 
-  const handleSocialRegister = async (provider) => {
-    setLoading(true);
-    setMessage(null);
+  // File select & preview
+  const handleFileChange = (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    setSelectedFile(file);
+    setPreview(URL.createObjectURL(file));
+  };
+
+  // Convert file to base64
+  const fileToBase64 = (file) =>
+    new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.readAsDataURL(file);
+      reader.onload = () => resolve(reader.result.split(",")[1]); // Remove prefix
+      reader.onerror = (error) => reject(error);
+    });
+
+  // Upload profile
+  const handleUpload = async () => {
+    if (!selectedFile || !registeredUser) return;
+    setUploading(true);
     try {
-      await signInWithPopup(auth, provider);
-      setMessage("Registration/Login successful! Redirecting...");
-      setTimeout(() => navigate("/"), 1000);
+      const base64Str = await fileToBase64(selectedFile);
+
+      const res = await fetch(`${BASE_URL}/users/${registeredUser.id}`, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ profile: base64Str }),
+      });
+
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.message || "Upload failed");
+
+      alert("Profile updated successfully!");
+      setShowModal(false);
+      navigate("/auth/login");
     } catch (err) {
-      setMessage(err.message);
+      console.error(err);
+      alert("Failed to upload profile.");
     } finally {
-      setLoading(false);
+      setUploading(false);
     }
   };
 
@@ -190,7 +216,6 @@ export default function RegisterForm() {
               {showPassword ? <FaEyeSlash /> : <FaEye />}
             </button>
           </div>
-          {/* Password strength */}
           {form.password && (
             <p
               className={`text-sm mb-6 ${
@@ -237,61 +262,50 @@ export default function RegisterForm() {
             {loading ? "Registering..." : "Create Account"}
           </button>
 
-          {/* Divider */}
-          <div className="flex items-center my-6">
-            <hr className="flex-1 border-gray-300" />
-            <span className="px-3 text-gray-500 text-sm">or</span>
-            <hr className="flex-1 border-gray-300" />
-          </div>
-
-          {/* Social logins */}
-          <div className="flex justify-center gap-4 mb-6">
-            <button
-              type="button"
-              onClick={() => handleSocialRegister(new GoogleAuthProvider())}
-              className="flex items-center gap-2 border border-gray-300 px-4 py-2 rounded-full hover:bg-gray-50 transition"
-              disabled={loading}
-            >
-              <FcGoogle size={20} /> Google
-            </button>
-            <button
-              type="button"
-              onClick={() => handleSocialRegister(new GithubAuthProvider())}
-              className="flex items-center gap-2 border border-gray-300 px-4 py-2 rounded-full hover:bg-gray-50 transition"
-              disabled={loading}
-            >
-              <FaGithub size={20} /> Github
-            </button>
-            <button
-              type="button"
-              onClick={() => handleSocialRegister(new FacebookAuthProvider())}
-              className="flex items-center gap-2 border border-gray-300 px-4 py-2 rounded-full hover:bg-gray-50 transition text-blue-600"
-              disabled={loading}
-            >
-              <FaFacebook size={20} /> Facebook
-            </button>
-          </div>
-
-          {/* Sign in */}
-          <p className="text-center text-sm text-gray-600">
-            Already have an account?{" "}
-            <button
-              type="button"
-              className="text-purple-600 hover:underline font-medium"
-              onClick={() => navigate("/auth/login")}
-            >
-              Sign in
-            </button>
-          </p>
-
-          {/* Error / success message */}
           {message && (
-            <div className="mt-4 text-center text-sm text-red-500">
-              {message}
-            </div>
+            <div className="mt-4 text-center text-sm text-red-500">{message}</div>
           )}
         </form>
       </div>
+
+      {/* Upload Modal */}
+      {showModal && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+          <div className="bg-white rounded-xl shadow-lg p-6 w-full max-w-md mx-4">
+            <h2 className="text-xl font-semibold mb-4 text-center">Upload Profile Picture</h2>
+            {preview ? (
+              <img src={preview} alt="preview" className="w-32 h-32 mx-auto rounded-full object-cover mb-4" />
+            ) : (
+              <div className="w-32 h-32 mx-auto rounded-full bg-gray-200 flex items-center justify-center mb-4">
+                No image selected
+              </div>
+            )}
+            <input
+              type="file"
+              accept="image/*"
+              onChange={handleFileChange}
+              className="mb-4"
+            />
+            <div className="flex justify-between gap-3 mt-4">
+              <button
+                onClick={() => setShowModal(false)}
+                className="flex-1 py-2 bg-gray-400 text-white rounded-lg hover:bg-gray-500 transition"
+              >
+                Skip
+              </button>
+              <button
+                onClick={handleUpload}
+                disabled={uploading || !selectedFile}
+                className={`flex-1 py-2 rounded-lg text-white transition ${
+                  uploading ? "bg-blue-400" : "bg-blue-600 hover:bg-blue-700"
+                }`}
+              >
+                {uploading ? "Uploading..." : "Upload"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

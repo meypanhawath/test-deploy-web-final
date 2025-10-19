@@ -15,12 +15,10 @@ import loginIllustration from "../../assets/loginimage.png";
 
 const BASE_URL = import.meta.env.VITE_BASE_URL;
 
-// Zod schema for login
+// Zod schema for login validation
 const loginSchema = z.object({
   email: z.string().email({ message: "Invalid email address" }),
-  password: z
-    .string()
-    .min(6, { message: "Password must be at least 6 characters" }),
+  password: z.string().min(6, { message: "Password must be at least 6 characters" }),
 });
 
 export default function LoginForm() {
@@ -34,7 +32,7 @@ export default function LoginForm() {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  // Helper: try common token keys and nested shapes
+  // Helper: extract token from various shapes
   const extractToken = (data) => {
     if (!data) return null;
     const candidates = [
@@ -50,7 +48,6 @@ export default function LoginForm() {
     return candidates.find(Boolean) || null;
   };
 
-  // Handle API Login (debug-friendly)
   const handleSubmit = async (e) => {
     e.preventDefault();
     setMessage(null);
@@ -63,65 +60,38 @@ export default function LoginForm() {
 
     setLoading(true);
     try {
-      console.log("BASE_URL:", BASE_URL);
       const url = `${BASE_URL}/auth/login`;
-      console.log("Sending POST to:", url);
-
       const res = await fetch(url, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          email: form.email,
-          password: form.password,
-        }),
+        body: JSON.stringify(form),
       });
 
-      console.log("HTTP status:", res.status, res.statusText);
-
-      // Read raw text first so we can show non-JSON responses too
       const text = await res.text();
-      console.log("Raw response text:", text);
-
       let data;
       try {
         data = text ? JSON.parse(text) : {};
-      } catch (err) {
-        console.warn("Response is not JSON:", err);
+      } catch {
         data = { raw: text };
       }
 
-      console.log("Parsed response object:", data);
-
       if (!res.ok) {
-        // Prefer server message if present
         const serverMessage =
           data?.message || data?.error || data?.errors?.[0] || "Login failed";
-        console.error("Login failed:", serverMessage);
         setMessage(serverMessage);
         setLoading(false);
         return;
       }
 
-      // Flexible token extraction
       const token = extractToken(data);
-      if (token) {
-        localStorage.setItem("token", token);
-        console.log("Saved token to localStorage:", token);
-      } else {
-        console.warn("No token found in response. Keys:", Object.keys(data || {}));
-      }
+      if (token) localStorage.setItem("token", token);
 
-      // refreshToken (optional)
       if (data.refreshToken || data.refresh_token || data?.data?.refreshToken) {
         const rt = data.refreshToken || data.refresh_token || data?.data?.refreshToken;
         localStorage.setItem("refreshToken", rt);
-        console.log("Saved refreshToken:", rt);
       }
 
-      // Save user object (flexible)
-      const userObj =
-        data.user || data.data?.user || data?.userData || null;
-
+      const userObj = data.user || data.data?.user || data?.userData || null;
       if (userObj) {
         const userData = {
           name:
@@ -133,37 +103,31 @@ export default function LoginForm() {
           photoURL: userObj.photoURL || userObj.avatar || null,
         };
         localStorage.setItem("user", JSON.stringify(userData));
-        console.log("Saved user:", userData);
       } else {
-        // If backend doesn't return user but you want something for navbar:
         const fallbackUser = {
           name: form.email.split("@")[0],
           email: form.email,
         };
         localStorage.setItem("user", JSON.stringify(fallbackUser));
-        console.log("Saved fallback user:", fallbackUser);
       }
 
       setMessage("Login successful! Redirecting...");
-      // Full reload to ensure Navbar (if you prefer navigate without reload, use context)
       window.location.href = "/";
     } catch (err) {
-      console.error("Fetch/login error:", err);
-      setMessage("Something went wrong. Check console and Network tab.");
+      console.error(err);
+      setMessage("Something went wrong. Please try again.");
     } finally {
       setLoading(false);
     }
   };
 
-  // Handle social login with Firebase
+  // Firebase social login
   const handleSocialLogin = async (provider) => {
     setLoading(true);
     setMessage(null);
     try {
       const result = await signInWithPopup(auth, provider);
       const user = result.user;
-
-      // Save user info to localStorage for Navbar
       const userData = {
         name: user.displayName || user.email.split("@")[0],
         email: user.email,
@@ -171,12 +135,9 @@ export default function LoginForm() {
         isFirebase: true,
       };
       localStorage.setItem("user", JSON.stringify(userData));
-      console.log("Firebase social login saved user:", userData);
-
       setMessage("Login successful! Redirecting...");
       window.location.href = "/";
     } catch (err) {
-      console.error("Social login error:", err);
       setMessage(err.message || "Social login failed");
     } finally {
       setLoading(false);
@@ -186,7 +147,6 @@ export default function LoginForm() {
   return (
     <div className="relative min-h-screen flex items-center justify-center bg-gradient-to-br from-indigo-100 via-purple-100 to-pink-100 overflow-hidden">
       <GlassBG />
-
       <div className="relative z-10 flex w-full max-w-4xl bg-white/10 backdrop-blur-2xl rounded-3xl shadow-2xl overflow-hidden">
         {/* Left Illustration */}
         <div className="hidden md:flex w-1/2 items-center justify-center bg-gradient-to-br from-blue-200/50 to-purple-200/50 p-8">
