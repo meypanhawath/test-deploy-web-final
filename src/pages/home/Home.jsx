@@ -60,6 +60,8 @@ import AdvancedLiquidGlassCard from "../../components/glass/LiquidGlass";
 import TypingHero from "../../components/typingHero/TypingHero";
 import GlassCardDemo from "../../components/glass/LiquidGlass";
 import CrevoFooter from "../../components/footer/Footer";
+import FeaturesSection from "../../components/sections/FeaturesSection";
+import TemplatesSection from "../../components/sections/TemplatesSection";
 // import Footer from "../../components/footer/Footer";
 
 
@@ -137,14 +139,6 @@ const cardVariants = {
   hidden: { opacity: 0, y: 50 },
   visible: { opacity: 1, y: 0 },
 };
-
-
-  const badgeData = [
-    { label: "15M Users", sub: "Grow your business", top: "-10%", left: "5%" },
-    { label: "Free Plan", sub: "No credit card needed", top: "5%", right: "10%" },
-    { label: "Mobile Ready", sub: "Fully responsive", bottom: "10%", left: "15%" },
-    { label: "SEO Tools", sub: "Optimize every page", bottom: "5%", right: "20%" },
-  ];
 
 const floatAnimation = {
   animate: {
@@ -299,81 +293,14 @@ const Home = () => {
     </section>
 
       {/* Section 2 */}
-      <section className="relative py-32 bg-gray-50 overflow-hidden">
-      <div className="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <motion.h2
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="text-4xl sm:text-5xl md:text-6xl font-heading font-bold mb-4"
-        >
-          Dream it? Build it!
-        </motion.h2>
+       <FeaturesSection />
 
-        <motion.p
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.1 }}
-          viewport={{ once: true }}
-          className="text-lg sm:text-xl md:text-2xl text-gray-700 max-w-2xl mx-auto mb-20"
-        >
-          Building your portfolio with Crevo is quick, simple, and stress-free.
-        </motion.p>
-
-        <div className="relative flex flex-col lg:flex-row items-center justify-center gap-12 lg:gap-16">
-          {steps.map((step, idx) => (
-            <motion.div
-              key={idx}
-              variants={floatAnimation}
-              animate="animate"
-              initial={{ y: 0 }}
-              transition={{ delay: step.delay }}
-              className="relative z-10 flex flex-col items-center"
-            >
-              <GlassCard
-                width="w-48"
-                height="h-48"
-                borderRadius="rounded-3xl"
-                className="flex flex-col items-center justify-center p-6 shadow-2xl hover:scale-105 transform transition-transform duration-300"
-              >
-                <img src={step.icon} alt={step.title} className="w-16 h-16 mb-4" />
-                <h3 className="text-xl font-title text-primary font-bold mb-2">{step.title}</h3>
-                <p className="text-sm text-center font-desc">{step.description}</p>
-              </GlassCard>
-              {/* Shadow under card */}
-              <div className="absolute -bottom-4 w-36 h-6 bg-black/10 rounded-full blur-xl"></div>
-            </motion.div>
-          ))}
-        </div>
-
-        {/* CTA Button */}
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.5 }}
-          viewport={{ once: true }}
-          className="mt-16 flex justify-center"
-        >
-          <button className="bg-primary text-white px-8 py-4 rounded-2xl shadow-2xl shadow-gray-400 hover:scale-105 transform transition duration-300">
-            Learn More
-          </button>
-        </motion.div>
-      </div>
-
-      {/* Optional: Floating particles in background */}
-      <div className="absolute inset-0 -z-10">
-        <div className="absolute top-10 left-10 w-24 h-24 bg-blue-400/20 rounded-full blur-2xl animate-float"></div>
-        <div className="absolute top-1/4 right-20 w-20 h-20 bg-purple-400/20 rounded-full blur-2xl animate-float [animation-delay:1s]"></div>
-        <div className="absolute bottom-20 left-16 w-28 h-28 bg-green-400/20 rounded-full blur-2xl animate-float [animation-delay:2s]"></div>
-      </div>
-    </section>
-
-
+      {/* Section 3 */}
+      <TemplatesSection />
 
 
       {/* Section 4 */}
-      <section className="relative py-32 bg-gray-50 overflow-hidden">
+      <section className="relative py-32 overflow-hidden">
       <GlassBG />
       <div className="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
@@ -444,82 +371,7 @@ const Home = () => {
     </section>
 
       {/* Section 6 */}
-<section className="relative py-20 sm:py-28 overflow-hidden bg-gray-50">
-        <GlassBG />
-
-        <motion.div
-          className="max-w-screen-lg mx-auto text-center px-4 sm:px-6"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.3 }}
-        >
-          <motion.h2
-            variants={fadeUp}
-            transition={{ duration: 0.8 }}
-            className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold mb-4 leading-tight"
-          >
-            From Vision to Reality
-          </motion.h2>
-
-          <motion.p
-            variants={fadeUp}
-            transition={{ duration: 0.8 }}
-            className="text-base sm:text-lg md:text-xl text-gray-700 leading-relaxed max-w-xl mx-auto"
-          >
-            Discover why professionals choose Crevo to design, showcase, and grow their online presence.
-          </motion.p>
-        </motion.div>
-
-        {/* Testimony Cards */}
-        <motion.div
-          className="mt-12 px-4 sm:px-6 lg:px-8 flex flex-wrap justify-center gap-6"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.3 }}
-        >
-          {[1, 2, 3].map((i) => (
-            <motion.div
-              key={i}
-              className="w-full sm:w-[48%] md:w-[30%]"
-              variants={fadeUp}
-              transition={{ duration: 0.8, delay: i * 0.2 }}
-            >
-              <Testimony />
-            </motion.div>
-          ))}
-        </motion.div>
-      </section>
-
-      {/* Section 2: Advanced Liquid Glass Card */}
-      <motion.section
-        className="py-24 sm:py-32 px-4 sm:px-6 lg:px-8 bg-gray-50 flex justify-center"
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1 }}
-        viewport={{ once: true }}
-      >
-        <div className="w-full max-w-5xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {[1, 2, 3].map((i) => (
-            <motion.div
-              key={i}
-              variants={fadeUp}
-              transition={{ duration: 0.8, delay: i * 0.2 }}
-            >
-              <AdvancedLiquidGlassCard />
-            </motion.div>
-          ))}
-        </div>
-      </motion.section>
-    
-
-
-      {/* <section className="h-[100vh] bg-green-700">
-        <div className="pt-20 pl-50">
-          <GlassCard width="w-100" height="h-50" borderRadius="rounded-full" />
-        </div>
-      </section> */}
+           <Testimony />
 
       <CrevoFooter />
     </>
