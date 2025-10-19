@@ -1,0 +1,211 @@
+import React, { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
+import Sidebar from "../../components/sidebar/Sidebar";
+import { fetchWithAuth } from "../../utils/fetchWithAuth";
+
+const UserProfile = () => {
+  const [user, setUser] = useState(null);
+  const [formData, setFormData] = useState({});
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState(null);
+  const [editMode, setEditMode] = useState(false);
+
+  // 🔹 Fetch user profile
+  const fetchProfile = async () => {
+    try {
+      const res = await fetchWithAuth(
+        `https://portbuild-api.srengchipor.dev/users/profile`
+      );
+      if (!res.ok) throw new Error("Failed to fetch profile");
+
+      const data = await res.json();
+      setUser(data.data);
+      setFormData({
+        first_name: data.data.first_name || "",
+        last_name: data.data.last_name || "",
+        username: data.data.username || "",
+        email: data.data.email || "",
+        about_me: data.data.about_me || "",
+        profile: data.data.profile || "",
+      });
+    } catch (err) {
+      setError(err.message);
+      console.error(err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchProfile();
+  }, []);
+
+  // 🔹 Handle input change
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const enableEditMode = () => setEditMode(true);
+
+  // 🔹 Save profile info
+  const handleSave = async () => {
+    if (!user) return;
+    setSaving(true);
+
+    try {
+      const res = await fetchWithAuth(
+        `https://portbuild-api.srengchipor.dev/users/${user.id}`,
+        {
+          method: "PUT",
+          body: JSON.stringify(formData),
+        }
+      );
+
+      const result = await res.json();
+      if (!res.ok) throw new Error(result.message || "Failed to update profile");
+
+      setUser(result.data || formData);
+      setEditMode(false);
+      alert("Profile updated successfully!");
+    } catch (err) {
+      console.error(err);
+      alert("Error saving profile");
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleCancel = () => {
+    setEditMode(false);
+    setFormData({ ...user });
+  };
+
+  if (loading)
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        Loading...
+      </div>
+    );
+
+  if (error)
+    return (
+      <div className="min-h-screen flex items-center justify-center text-red-500">
+        {error}
+      </div>
+    );
+
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-gray-50 py-10 px-4 sm:px-6">
+      <div className="w-full max-w-6xl bg-white p-6 sm:p-8 rounded-xl shadow-lg">
+        <h2 className="text-2xl sm:text-3xl font-bold mb-6 text-center text-gray-800">
+          User Profile
+        </h2>
+
+        <div className="flex flex-col lg:flex-row gap-10">
+          {/* Sidebar */}
+          <Sidebar />
+
+          {/* Profile Info */}
+          <section className="flex-1">
+            <h3 className="text-lg font-semibold text-gray-700 mb-3 mt-4">
+              Profile Info
+            </h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {["first_name", "last_name"].map((field) => (
+                <div key={field}>
+                  <label className="text-gray-600 capitalize">
+                    {field.replace("_", " ")}
+                  </label>
+                  <input
+                    type="text"
+                    name={field}
+                    value={formData[field]}
+                    onChange={handleChange}
+                    onDoubleClick={enableEditMode}
+                    readOnly={!editMode}
+                    className={`w-full p-2 mt-1 rounded-lg border ${
+                      editMode
+                        ? "border-blue-500 bg-white"
+                        : "border-gray-300 bg-gray-100 cursor-pointer"
+                    }`}
+                  />
+                </div>
+              ))}
+            </div>
+
+            <h3 className="text-lg font-semibold text-gray-700 mb-3 mt-8">
+              Account Customization
+            </h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="text-gray-600">Display Name</label>
+                <input
+                  type="text"
+                  name="username"
+                  value={formData.username}
+                  onChange={handleChange}
+                  onDoubleClick={enableEditMode}
+                  readOnly={!editMode}
+                  className={`w-full p-2 mt-1 rounded-lg border ${
+                    editMode
+                      ? "border-blue-500 bg-white"
+                      : "border-gray-300 bg-gray-100 cursor-pointer"
+                  }`}
+                />
+              </div>
+              <div>
+                <label className="text-gray-600">Email</label>
+                <input
+                  type="email"
+                  name="email"
+                  value={formData.email}
+                  readOnly
+                  className="w-full p-2 mt-1 rounded-lg border border-gray-300 bg-gray-100"
+                />
+              </div>
+              <div className="col-span-2">
+                <label className="text-gray-600">Bio</label>
+                <textarea
+                  name="about_me"
+                  value={formData.about_me}
+                  onChange={handleChange}
+                  onDoubleClick={enableEditMode}
+                  readOnly={!editMode}
+                  rows={3}
+                  className={`w-full p-2 mt-1 rounded-lg border ${
+                    editMode
+                      ? "border-blue-500 bg-white"
+                      : "border-gray-300 bg-gray-100 cursor-pointer"
+                  }`}
+                />
+              </div>
+            </div>
+
+            {editMode && (
+              <div className="mt-6 flex justify-end gap-3">
+                <button
+                  onClick={handleCancel}
+                  className="px-4 py-2 bg-gray-400 text-white rounded-lg hover:bg-gray-500 transition"
+                >
+                  Cancel
+                </button>
+                <button
+                  onClick={handleSave}
+                  disabled={saving}
+                  className={`px-4 py-2 rounded-lg text-white transition ${
+                    saving ? "bg-blue-400" : "bg-blue-600 hover:bg-blue-700"
+                  }`}
+                >
+                  {saving ? "Saving..." : "Save"}
+                </button>
+              </div>
+            )}
+          </section>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default UserProfile;

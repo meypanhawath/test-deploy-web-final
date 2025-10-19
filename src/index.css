@@ -1,10 +1,14 @@
 @import url('https://fonts.googleapis.com/css2?family=Carter+One&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Akshar:wght@300..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&display=swap');
 
 @import "tailwindcss";
 
-@theme{
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme{
 
     /* Color */
     --color-primary: #6B36D0;
@@ -19,9 +23,40 @@
     --font-heading: "Carter One", serif;
     --font-title: "Nunito Sans", serif;
     --font-desc: "Nunito Sans", serif;
+    --font-bg: "Akshar", serif;
+    --font-accent: "Caveat", serif;
+
+    /* Font size */
+    --text-heading: 68px;
+    --text-title: 48px;
+    --text-desc: 20px;
 
     /* Spacing */
     --spacing-heading: 87px;
     --spacing-title: 48px;
-    --spacing-desc: 27px
+    --spacing-desc: 27px;
+
+
+    /* Animation */
+    --animate-circle1: orbit 8s linear infinite;
+    --animate-circle2: floatCircular2 5s ease-in-out infinite reverse;
+}
+
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes lineFloat {
+  0%, 100% { transform: translateY(0); opacity: 0.8; }
+  50% { transform: translateY(-15px); opacity: 1; }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-lineFloat {
+  animation: lineFloat 5s ease-in-out infinite;
 }
