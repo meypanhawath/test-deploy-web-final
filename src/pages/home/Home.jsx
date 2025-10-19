@@ -50,9 +50,7 @@ import GlassBG from "../../components/glass/GlassBG";
 
 import { PrimaryBtn, SecondaryBtn } from "../../components/button/Button";
 
-
 import Testimony from "../../components/carousel/Testimony";
-
 
 import CrevoFooter from "../../components/footer/Footer";
 import FeaturesSection from "../../components/sections/FeaturesSection";
