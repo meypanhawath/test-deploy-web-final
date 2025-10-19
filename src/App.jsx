@@ -14,7 +14,7 @@ import PageNotFound from "./pages/notFoundPage/PageNotFound";
 import ProtectedRoute from "./routes/ProtectedRoute";
 
 // New import for Portfolio Editor
-import Editor from "./pages/Editor";
+// import Editor from "./pages/Editor";
 import UserDashboard from "./pages/dashboard/UserDashboard";
 import Draft from "./pages/dashboard/Draft";
 import Asset from "./pages/dashboard/Asset";
@@ -53,14 +53,14 @@ function App() {
           />
 
           {/* Portfolio Editor (protected) */}
-          <Route
+          {/* <Route
             path="/editor"
             element={
               <ProtectedRoute>
                 <Editor />
               </ProtectedRoute>
             }
-          />
+          /> */}
 
           {/* Protect setup template */}
           <Route
