@@ -50,13 +50,23 @@ const Navbar = () => {
       const accessToken = localStorage.getItem("token");
       if (accessToken) {
         try {
-          const res = await fetchWithAuth("/api/user/me"); // 👈 example: use your real endpoint
-          if (res.ok) {
-            const data = await res.json();
-            console.log("User revalidated:", data);
-          } else {
+          // prefer using a configured API base; fallback to relative path
+          const apiBase = import.meta.env.VITE_API_BASE_URL || "";
+          const res = await fetchWithAuth(`${apiBase}/api/user/me`); // adjust endpoint if needed
+
+          if (!res.ok) {
             console.log("Access token invalid");
+            return;
           }
+
+          const ct = res.headers.get("content-type") || "";
+          if (!ct.includes("application/json")) {
+            console.warn("[testToken] expected JSON but got:", ct);
+            return;
+          }
+
+          const data = await res.json();
+          console.log("User revalidated:", data);
         } catch (err) {
           console.error("Token check failed:", err);
         }
