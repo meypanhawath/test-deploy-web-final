@@ -34,23 +34,7 @@ export default function LoginForm() {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  // Helper: try common token keys and nested shapes
-  const extractToken = (data) => {
-    if (!data) return null;
-    const candidates = [
-      data.token,
-      data.accessToken,
-      data.access_token,
-      data.jwt,
-      data?.data?.token,
-      data?.data?.accessToken,
-      data?.data?.access_token,
-      data?.result?.token,
-    ];
-    return candidates.find(Boolean) || null;
-  };
-
-  // Handle API Login (debug-friendly)
+  // Handle API Login
   const handleSubmit = async (e) => {
     e.preventDefault();
     setMessage(null);
@@ -102,43 +86,43 @@ export default function LoginForm() {
         return;
       }
 
-      // Flexible token extraction
-      const token = extractToken(data);
-      if (token) {
-        localStorage.setItem("token", token);
-        console.log("Saved token to localStorage:", token);
+      // ✅ PROPER TOKEN STORAGE WITH REFRESH TOKEN
+      if (data?.data?.access_token) {
+        localStorage.setItem("token", data.data.access_token);
+        console.log("✅ Saved access token to localStorage");
       } else {
         console.warn(
-          "No token found in response. Keys:",
+          "No access_token found in response. Keys:",
           Object.keys(data || {})
         );
+        setMessage("Login response missing access token");
+        setLoading(false);
+        return;
       }
 
-      // refreshToken (optional)
-      if (data.refreshToken || data.refresh_token || data?.data?.refreshToken) {
-        const rt =
-          data.refreshToken || data.refresh_token || data?.data?.refreshToken;
-        localStorage.setItem("refreshToken", rt);
-        console.log("Saved refreshToken:", rt);
+      // ✅ PROPER REFRESH TOKEN STORAGE
+      if (data?.data?.refresh_token) {
+        localStorage.setItem("refreshToken", data.data.refresh_token);
+        console.log("✅ Saved refresh token to localStorage");
+      } else {
+        console.warn("No refresh_token found in response");
+        setMessage("Login response missing refresh token");
+        setLoading(false);
+        return;
       }
 
-      // Save user object (flexible)
-      const userObj = data.user || data.data?.user || data?.userData || null;
-
-      if (userObj) {
+      // ✅ PROPER USER DATA STORAGE
+      if (data?.data?.user) {
         const userData = {
-          name:
-            userObj.name ||
-            userObj.username ||
-            userObj.fullName ||
-            form.email.split("@")[0],
-          email: userObj.email || form.email,
-          photoURL: userObj.photoURL || userObj.avatar || null,
+          id: data.data.user.id, // Important: we need the user ID
+          name: data.data.user.name || data.data.user.username || form.email.split("@")[0],
+          email: data.data.user.email || form.email,
+          photoURL: data.data.user.photoURL || null,
         };
         localStorage.setItem("user", JSON.stringify(userData));
-        console.log("Saved user:", userData);
+        console.log("✅ Saved user data:", userData);
       } else {
-        // If backend doesn't return user but you want something for navbar:
+        // Fallback user data
         const fallbackUser = {
           name: form.email.split("@")[0],
           email: form.email,
@@ -158,13 +142,78 @@ export default function LoginForm() {
     }
   };
 
-  // Handle social login with Firebase
+  // Handle social login with Firebase + Backend Registration
   const handleSocialLogin = async (provider) => {
     setLoading(true);
     setMessage(null);
     try {
       const result = await signInWithPopup(auth, provider);
       const user = result.user;
+
+      console.log("Firebase user:", user);
+
+      // ✅ REGISTER USER IN YOUR BACKEND SYSTEM
+      try {
+        const registerRes = await fetch(`${BASE_URL}/auth/register`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            username: user.displayName?.replace(/\s+/g, '') || user.email.split('@')[0],
+            email: user.email,
+            password: "social-auth-" + Date.now(), // Temporary password
+            confirm_password: "social-auth-" + Date.now(),
+          }),
+        });
+
+        const registerData = await registerRes.json();
+        console.log("Backend registration response:", registerData);
+
+        if (registerRes.ok) {
+          console.log("✅ User registered in backend successfully");
+          
+          // ✅ AUTO-LOGIN AFTER REGISTRATION WITH PROPER TOKEN STORAGE
+          const loginRes = await fetch(`${BASE_URL}/auth/login`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              email: user.email,
+              password: "social-auth-" + Date.now(),
+            }),
+          });
+
+          const loginData = await loginRes.json();
+          if (loginRes.ok && loginData?.data?.access_token) {
+            // ✅ STORE BOTH ACCESS AND REFRESH TOKENS
+            localStorage.setItem("token", loginData.data.access_token);
+            if (loginData?.data?.refresh_token) {
+              localStorage.setItem("refreshToken", loginData.data.refresh_token);
+            }
+            localStorage.setItem("user", JSON.stringify(loginData.data.user));
+            console.log("✅ Auto-login successful after social registration");
+          }
+        } else {
+          console.log("ℹ️ User might already exist in backend:", registerData.message);
+          // User exists, try to login
+          const loginRes = await fetch(`${BASE_URL}/auth/login`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              email: user.email,
+              password: "social-auth-" + Date.now(),
+            }),
+          });
+          
+          if (loginRes.ok) {
+            const loginData = await loginRes.json();
+            localStorage.setItem("token", loginData.data.access_token);
+            if (loginData?.data?.refresh_token) {
+              localStorage.setItem("refreshToken", loginData.data.refresh_token);
+            }
+          }
+        }
+      } catch (regError) {
+        console.log("ℹ️ Registration attempt:", regError.message);
+      }
 
       // Save user info to localStorage for Navbar
       const userData = {

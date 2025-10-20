@@ -75,6 +75,7 @@ export default function RegisterForm() {
 
     setLoading(true);
     try {
+      console.log("Registering user...");
       const res = await fetch(`${BASE_URL}/auth/register`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -87,29 +88,143 @@ export default function RegisterForm() {
       });
 
       const data = await res.json();
+      console.log("Register response:", data);
+      
       if (!res.ok) {
-        setMessage(data.message || "Registration failed");
+        setMessage(data.message || `Registration failed: ${res.status}`);
         setLoading(false);
         return;
       }
-      setMessage("Registration successful! Redirecting to login...");
-      setTimeout(() => navigate("/auth/login"), 1500);
-    } catch {
+      
+      // ✅ AUTO-LOGIN AFTER SUCCESSFUL REGISTRATION WITH PROPER TOKEN STORAGE
+      setMessage("Registration successful! Logging you in...");
+      
+      try {
+        const loginRes = await fetch(`${BASE_URL}/auth/login`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            email: form.email,
+            password: form.password,
+          }),
+        });
+
+        const loginData = await loginRes.json();
+        console.log("Auto-login response:", loginData);
+
+        if (loginRes.ok && loginData?.data?.access_token) {
+          // ✅ PROPER TOKEN STORAGE WITH REFRESH TOKEN
+          localStorage.setItem("token", loginData.data.access_token);
+          console.log("✅ Saved access token");
+          
+          if (loginData?.data?.refresh_token) {
+            localStorage.setItem("refreshToken", loginData.data.refresh_token);
+            console.log("✅ Saved refresh token");
+          } else {
+            console.warn("No refresh token in login response");
+          }
+          
+          if (loginData?.data?.user) {
+            const userData = {
+              id: loginData.data.user.id,
+              name: loginData.data.user.name || loginData.data.user.username || form.username,
+              email: loginData.data.user.email || form.email,
+              photoURL: loginData.data.user.photoURL || null,
+            };
+            localStorage.setItem("user", JSON.stringify(userData));
+            console.log("✅ Saved user data:", userData);
+          }
+          
+          setMessage("Registration successful! Redirecting...");
+          setTimeout(() => window.location.href = "/", 1000);
+        } else {
+          setMessage("Registration successful! Please login manually.");
+          setTimeout(() => navigate("/auth/login"), 1500);
+        }
+      } catch (loginError) {
+        console.error("Auto-login failed:", loginError);
+        setMessage("Registration successful! Please login manually.");
+        setTimeout(() => navigate("/auth/login"), 1500);
+      }
+    } catch (error) {
+      console.error("Registration error:", error);
       setMessage("Something went wrong. Please try again.");
     } finally {
       setLoading(false);
     }
   };
 
+  // Handle social register with Backend Registration
   const handleSocialRegister = async (provider) => {
     setLoading(true);
     setMessage(null);
     try {
-      await signInWithPopup(auth, provider);
-      setMessage("Registration/Login successful! Redirecting...");
-      setTimeout(() => navigate("/"), 1000);
+      const result = await signInWithPopup(auth, provider);
+      const user = result.user;
+
+      console.log("Firebase user:", user);
+
+      // ✅ REGISTER USER IN YOUR BACKEND SYSTEM
+      try {
+        const registerRes = await fetch(`${BASE_URL}/auth/register`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            username: user.displayName?.replace(/\s+/g, '') || user.email.split('@')[0],
+            email: user.email,
+            password: "social-auth-" + Date.now(),
+            confirm_password: "social-auth-" + Date.now(),
+          }),
+        });
+
+        const registerData = await registerRes.json();
+        console.log("Backend registration response:", registerData);
+
+        if (registerRes.ok) {
+          console.log("✅ User registered in backend successfully");
+          
+          // ✅ AUTO-LOGIN AFTER REGISTRATION WITH PROPER TOKEN STORAGE
+          const loginRes = await fetch(`${BASE_URL}/auth/login`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              email: user.email,
+              password: "social-auth-" + Date.now(),
+            }),
+          });
+
+          const loginData = await loginRes.json();
+          if (loginRes.ok && loginData?.data?.access_token) {
+            localStorage.setItem("token", loginData.data.access_token);
+            if (loginData?.data?.refresh_token) {
+              localStorage.setItem("refreshToken", loginData.data.refresh_token);
+            }
+            localStorage.setItem("user", JSON.stringify(loginData.data.user));
+            console.log("✅ Auto-login successful after social registration");
+          }
+        } else {
+          console.log("ℹ️ User might already exist in backend:", registerData.message);
+        }
+
+        // Save user info to localStorage
+        const userData = {
+          name: user.displayName || user.email.split("@")[0],
+          email: user.email,
+          photoURL: user.photoURL,
+          isFirebase: true,
+        };
+        localStorage.setItem("user", JSON.stringify(userData));
+
+        setMessage("Registration successful! Redirecting...");
+        setTimeout(() => window.location.href = "/", 1000);
+      } catch (regError) {
+        console.log("Registration attempt:", regError.message);
+        setMessage("Registration completed! Redirecting...");
+        setTimeout(() => window.location.href = "/", 1000);
+      }
     } catch (err) {
-      setMessage(err.message);
+      console.error("Social registration error:", err);
+      setMessage(err.message || "Social registration failed");
     } finally {
       setLoading(false);
     }
@@ -290,7 +405,9 @@ export default function RegisterForm() {
 
           {/* Error / success message */}
           {message && (
-            <div className="mt-4 text-center text-sm lg:text-base text-red-500">
+            <div className={`mt-4 text-center text-sm lg:text-base ${
+              message.includes("successful") ? "text-green-500" : "text-red-500"
+            }`}>
               {message}
             </div>
           )}
