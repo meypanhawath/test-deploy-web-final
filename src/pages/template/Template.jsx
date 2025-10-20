@@ -719,7 +719,7 @@ const Template = () => {
                 {currentTemplates.map((card) => (
                   <div
                     key={`${activeTab}-${card.id}`}
-                    onClick={() => navigate('/user/setup/template?id=${card.id}')}
+                    onClick={() => navigate(`/user/setup/template?id=${card.id}`)}
                     className="bg-white rounded-lg shadow-md pb-4 hover:scale-103 transform transition-transform duration-500"
                   >
                     <div className="relative w-full h-64 overflow-hidden rounded-t-lg border-gray-300 group cursor-pointer">
