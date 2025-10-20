@@ -9,12 +9,12 @@ import Support from "./pages/support/Support";
 import UserTemplate from "./pages/user/UserTemplate";
 import Template from "./pages/template/Template";
 import About from "./pages/about/About";
-import TestPage from "./pages/Test/TestPage";
+// import TestPage from "./pages/Test/TestPage";
 import PageNotFound from "./pages/notFoundPage/PageNotFound";
 import ProtectedRoute from "./routes/ProtectedRoute";
 
 // New import for Portfolio Editor
-import Editor from "./pages/Editor";
+// import Editor from "./pages/Editor";
 import UserDashboard from "./pages/dashboard/UserDashboard";
 import Draft from "./pages/dashboard/Draft";
 import Asset from "./pages/dashboard/Asset";
@@ -22,93 +22,97 @@ import SetupTemplate from "./pages/template/SetupTemplate";
 import PortfolioEditor from "./pages/template/PortfolioEditor";
 import Template1 from "./components/templatePortfolio/Template1";
 
+// Import PortfolioProvider
+import { PortfolioProvider } from "./contexts/PortfolioContext";
+
 function App() {
   return (
     <Router>
       <div className="bg-smoke min-h-screen">
         <Navbar />
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/auth/login" element={<Login />} />
-          <Route path="/auth/register" element={<Register />} />
-          <Route path="/templates" element={<Template />} />
-          <Route path="/test" element={<TestPage />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/support" element={<Support />} />
-          <Route path="/template/1" element={<Template1 />} />
+        <PortfolioProvider>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/auth/login" element={<Login />} />
+            <Route path="/auth/register" element={<Register />} />
+            <Route path="/templates" element={<Template />} />
+            {/* <Route path="/test" element={<TestPage />} /> */}
+            <Route path="/about" element={<About />} />
+            <Route path="/support" element={<Support />} />
+            <Route path="/template/1" element={<Template1 />} />
 
+            {/* Protected routes */}
+            <Route
+              path="/user/profile"
+              element={
+                <ProtectedRoute>
+                  <UserProfile />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/user/template"
+              element={
+                <ProtectedRoute>
+                  <UserTemplate />
+                </ProtectedRoute>
+              }
+            />
 
-          {/* Protected routes */}
-          <Route
-            path="/user/profile"
-            element={
-              <ProtectedRoute>
-                <UserProfile />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/user/template"
-            element={
-              <ProtectedRoute>
-                <UserTemplate />
-              </ProtectedRoute>
-            }
-          />
+            {/* Portfolio Editor (protected) */}
+            <Route
+              path="/editor"
+              element={
+                <ProtectedRoute>
+                  <PortfolioEditor />
+                </ProtectedRoute>
+              }
+            />
 
-          {/* Portfolio Editor (protected) */}
-          <Route
-            path="/editor"
-            element={
-              <ProtectedRoute>
-                <PortfolioEditor />
-              </ProtectedRoute>
-            }
-          />
+            {/* Protect setup template */}
+            <Route
+              path="/user/setup/template"
+              element={
+                <ProtectedRoute>
+                  <SetupTemplate />
+                </ProtectedRoute>
+              }
+            />
 
-          {/* Protect setup template */}
-          <Route
-            path="/user/setup/template"
-            element={
-              <ProtectedRoute>
-                <SetupTemplate />
-              </ProtectedRoute>
-            }
-          />
+            {/* Protect UserDashboard */}
+            <Route
+              path="/user/dashboard"
+              element={
+                <ProtectedRoute>
+                  <UserDashboard />
+                </ProtectedRoute>
+              }
+            />
 
-          {/* Protect UserDashboard */}
-          <Route
-            path="/user/dashboard"
-            element={
-              <ProtectedRoute>
-                <UserDashboard />
-              </ProtectedRoute>
-            }
-          />
+            {/* Protect Draft */}
+            <Route
+              path="/user/draft"
+              element={
+                <ProtectedRoute>
+                  <Draft />
+                </ProtectedRoute>
+              }
+            />
 
-          {/* Protect Draft */}
-          <Route
-            path="/user/draft"
-            element={
-              <ProtectedRoute>
-                <Draft />
-              </ProtectedRoute>
-            }
-          />
+            {/* Protect Asset */}
+            <Route
+              path="/user/asset"
+              element={
+                <ProtectedRoute>
+                  <Asset />
+                </ProtectedRoute>
+              }
+            />
 
-          {/* Protect Asset */}
-          <Route
-            path="/user/asset"
-            element={
-              <ProtectedRoute>
-                <Asset />
-              </ProtectedRoute>
-            }
-          />
-
-          {/* Catch all unknown routes */}
-          <Route path="*" element={<PageNotFound />} />
-        </Routes>
+            {/* Catch all unknown routes */}
+            <Route path="*" element={<PageNotFound />} />
+          </Routes>
+        </PortfolioProvider>
       </div>
     </Router>
   );

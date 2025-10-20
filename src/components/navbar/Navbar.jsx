@@ -44,26 +44,8 @@ const Navbar = () => {
     return () => unsubscribe();
   }, []);
 
-  // ✅ Optional: Test token on mount (this triggers refresh automatically if needed)
-  useEffect(() => {
-    const testToken = async () => {
-      const accessToken = localStorage.getItem("token");
-      if (accessToken) {
-        try {
-          const res = await fetchWithAuth("/api/user/me"); // 👈 example: use your real endpoint
-          if (res.ok) {
-            const data = await res.json();
-            console.log("User revalidated:", data);
-          } else {
-            console.log("Access token invalid");
-          }
-        } catch (err) {
-          console.error("Token check failed:", err);
-        }
-      }
-    };
-    testToken();
-  }, []);
+  // ✅ REMOVED the problematic token check - it's not needed
+  // The PortfolioContext already handles authentication
 
   // ✅ Dropdown click outside
   useEffect(() => {
@@ -198,12 +180,12 @@ const Navbar = () => {
                       </button>
                       <button
                         onClick={() => {
-                          navigate("/user/dashboard");
+                          navigate("/editor");
                           setDropdownOpen(false);
                         }}
                         className="w-full flex items-center gap-2 px-4 py-2 text-left hover:bg-gray-100"
                       >
-                        <MdDashboard /> Dashboard
+                        <MdDashboard /> Portfolio Editor
                       </button>
                       <button
                         onClick={confirmLogout}
@@ -278,6 +260,15 @@ const Navbar = () => {
                   className="text-[#6840CE]"
                 >
                   Profile
+                </button>
+                <button
+                  onClick={() => {
+                    navigate("/editor");
+                    setMobileMenu(false);
+                  }}
+                  className="text-[#6840CE]"
+                >
+                  Portfolio Editor
                 </button>
                 <button
                   onClick={confirmLogout}
