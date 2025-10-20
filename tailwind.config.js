@@ -1,14 +1,10 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  darkMode: 'class', // still 'class' for manual dark mode
+  darkMode: 'media',
   content: [
-    "./src/**/*.{js,jsx,ts,tsx,html}",
-    "node_modules/preline/dist/*.js"   // 👈 important!
+    "./index.html",
+    "./src/**/*.{js,jsx,ts,tsx}",
   ],
-  theme: {
-    extend: {},
-  },
-  plugins: [
-    require('preline/plugin'), // 👈 add plugin
-  ],
+  theme: { extend: {} },
+  plugins: [],
 };

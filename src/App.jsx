@@ -23,7 +23,7 @@ import SetupTemplate from "./pages/template/SetupTemplate";
 function App() {
   return (
     <Router>
-      <div className="bg-smoke min-h-screen">
+      <div className="min-h-screen bg-white dark:bg-gray-900 transition-colors duration-300">
         <Navbar />
         <Routes>
           <Route path="/" element={<Home />} />
