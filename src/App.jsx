@@ -19,6 +19,8 @@ import UserDashboard from "./pages/dashboard/UserDashboard";
 import Draft from "./pages/dashboard/Draft";
 import Asset from "./pages/dashboard/Asset";
 import SetupTemplate from "./pages/template/SetupTemplate";
+import PortfolioEditor from "./pages/template/PortfolioEditor";
+import Template1 from "./components/templatePortfolio/Template1";
 
 function App() {
   return (
@@ -33,6 +35,8 @@ function App() {
           <Route path="/test" element={<TestPage />} />
           <Route path="/about" element={<About />} />
           <Route path="/support" element={<Support />} />
+          <Route path="/template/1" element={<Template1 />} />
+
 
           {/* Protected routes */}
           <Route
@@ -57,7 +61,7 @@ function App() {
             path="/editor"
             element={
               <ProtectedRoute>
-                <Editor />
+                <PortfolioEditor />
               </ProtectedRoute>
             }
           />

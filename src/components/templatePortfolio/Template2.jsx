@@ -1,9 +1,552 @@
-import React from 'react'
+// import React, { useState } from "react";
+// import heroImage from "../../assets/Adri.jpg";
+// import workspaceImage from "../../assets/myApproach.jpg";
+// import contactImage from "../../assets/Clients.jpg";
 
-const Portfolio2 = () => {
-  return (
-    <div>Portfolio 2</div>
-  )
-}
+// const Template4 = () => {
+//   const [openFaq, setOpenFaq] = useState(null);
+//   const [formData, setFormData] = useState({
+//     firstName: "",
+//     lastName: "",
+//     email: "",
+//     message: "",
+//   });
 
-export default Portfolio2
+//   const scrollToSection = (sectionId) => {
+//     const element = document.getElementById(sectionId);
+//     if (element) {
+//       element.scrollIntoView({ behavior: "smooth" });
+//     }
+//   };
+
+//   const toggleFaq = (index) => {
+//     setOpenFaq(openFaq === index ? null : index);
+//   };
+
+//   const handleInputChange = (e) => {
+//     setFormData({
+//       ...formData,
+//       [e.target.name]: e.target.value,
+//     });
+//   };
+
+//   const handleSubmit = (e) => {
+//     e.preventDefault();
+//     console.log("Form submitted:", formData);
+//     alert("Thank you! Your message has been sent.");
+//     setFormData({ firstName: "", lastName: "", email: "", message: "" });
+//   };
+
+//   const faqs = [
+//     {
+//       question: "What is your design process?",
+//       answer:
+//         "My design process involves understanding your needs, creating concepts, refining based on feedback, and delivering the final product.",
+//     },
+//     {
+//       question: "How long does a project take?",
+//       answer:
+//         "Project timelines vary based on scope and complexity. Typically, small projects take 2-4 weeks, while larger ones may take 6-12 weeks.",
+//     },
+//     {
+//       question: "What are your rates?",
+//       answer:
+//         "Rates depend on project scope and requirements. I offer custom quotes after an initial consultation to understand your needs.",
+//     },
+//     {
+//       question: "Do you offer revisions?",
+//       answer:
+//         "Yes! I include multiple rounds of revisions in all my projects to ensure the final result aligns perfectly with your vision.",
+//     },
+//     {
+//       question: "What platforms do you work with?",
+//       answer:
+//         "I work with various platforms including WordPress, Shopify, Webflow, and custom-coded solutions depending on your needs.",
+//     },
+//     {
+//       question: "Do you provide ongoing support?",
+//       answer:
+//         "Absolutely! I offer maintenance packages and ongoing support to keep your website running smoothly after launch.",
+//     },
+//     {
+//       question: "Can you help with branding too?",
+//       answer:
+//         "Yes! I offer comprehensive branding services including logo design, color palettes, typography, and brand guidelines.",
+//     },
+//   ];
+
+//   return (
+//     <div className="min-h-screen bg-gray-200">
+//       {/* Header */}
+//       <header className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-8 py-6 bg-amber-50 shadow-sm">
+//         <div className="text-xl font-normal">Your Site Title</div>
+//         <nav className="flex items-center gap-8">
+//           <button
+//             onClick={() => scrollToSection("hero")}
+//             className="text-base text-gray-800 hover:text-gray-600 transition-colors"
+//           >
+//             Home
+//           </button>
+//           <button
+//             onClick={() => scrollToSection("approach")}
+//             className="text-base text-gray-800 hover:text-gray-600 transition-colors"
+//           >
+//             Approach
+//           </button>
+//           <button
+//             onClick={() => scrollToSection("services")}
+//             className="text-base text-gray-800 hover:text-gray-600 transition-colors"
+//           >
+//             Services
+//           </button>
+//           <button
+//             onClick={() => scrollToSection("case-studies")}
+//             className="text-base text-gray-800 hover:text-gray-600 transition-colors"
+//           >
+//             Case Studies
+//           </button>
+//           <button
+//             onClick={() => scrollToSection("clients")}
+//             className="text-base text-gray-800 hover:text-gray-600 transition-colors"
+//           >
+//             Clients
+//           </button>
+//           <button
+//             onClick={() => scrollToSection("faq")}
+//             className="text-base text-gray-800 hover:text-gray-600 transition-colors"
+//           >
+//             FAQ
+//           </button>
+//           <button
+//             onClick={() => scrollToSection("contact")}
+//             className="px-6 py-3 text-sm text-white bg-black rounded-full hover:bg-gray-900 transition-colors"
+//           >
+//             Book Consultation
+//           </button>
+//         </nav>
+//       </header>
+
+//       {/* Hero Section */}
+//       <main
+//         id="hero"
+//         className="min-h-screen flex items-center justify-between px-8 py-32 max-w-7xl mx-auto mt-20"
+//       >
+//         <div className="flex-1 pr-12">
+//           <h1 className="text-7xl font-bold text-gray-900 mb-8">
+//             Hey, I'm Adri.
+//           </h1>
+//           <p className="text-2xl text-gray-700 mb-12 leading-relaxed">
+//             I help small businesses and entrepreneurs
+//             <br />
+//             build meaningful digital experiences.
+//           </p>
+//           <button
+//             onClick={() => scrollToSection("contact")}
+//             className="px-12 py-4 text-lg text-gray-800 bg-amber-50 rounded-full hover:bg-amber-50 transition-colors border-2 border-black"
+//           >
+//             Work with Me
+//           </button>
+//         </div>
+//         <div className="flex-1 flex justify-end">
+//           <div className="relative w-full max-w-lg">
+//             <div className="absolute inset-0  rounded-3xl transform -rotate-2"></div>
+//             <img
+//               src={heroImage}
+//               alt="Adri"
+//               className="relative rounded-3xl w-full h-auto object-cover shadow-lg"
+//             />
+//           </div>
+//         </div>
+//       </main>
+
+//       {/* My Approach Section */}
+//       <section id="approach" className="px-8 py-24 bg-amber-50">
+//         <div className="max-w-7xl mx-auto">
+//           <div className="grid grid-cols-2 gap-16 items-center">
+//             <div>
+//               <img
+//                 src={workspaceImage}
+//                 alt="Workspace"
+//                 className="rounded-3xl w-full h-auto object-cover shadow-lg"
+//               />
+//             </div>
+//             <div>
+//               <h2 className="text-5xl font-bold text-gray-900 mb-12">
+//                 My Approach
+//               </h2>
+
+//               <div className="mb-10">
+//                 <h3 className="text-2xl font-semibold text-gray-900 mb-4">
+//                   Collaborative
+//                 </h3>
+//                 <p className="text-lg text-gray-700 leading-relaxed">
+//                   I believe in the power of collaboration to create exceptional
+//                   websites. As an extension of your team, I immerse myself in
+//                   your vision and goals. I work closely with you to develop a
+//                   website that not only reflects your brand but exceeds your
+//                   expectations.
+//                 </p>
+//               </div>
+
+//               <div>
+//                 <h3 className="text-2xl font-semibold text-gray-900 mb-4">
+//                   Iterative
+//                 </h3>
+//                 <p className="text-lg text-gray-700 leading-relaxed">
+//                   I take an iterative approach in my work to ensure the final
+//                   result aligns with your creative vision and reflects your
+//                   unique brand identity. We'll work together to refine and
+//                   fine-tune your site's design, leaving no detail overlooked.
+//                 </p>
+//               </div>
+//             </div>
+//           </div>
+//         </div>
+//       </section>
+
+//       {/* Services Section */}
+//       <section
+//         id="services"
+//         className="max-h-screen flex items-center px-8 py-37 bg-gray-800"
+//       >
+//         <div className="max-w-7xl mx-auto w-full">
+//           <div className="grid grid-cols-3 gap-16">
+//             <div className="text-center">
+//               <div className="w-32 h-32 border-4 border-white rounded-full mx-auto mb-8 flex items-center justify-center">
+//                 <svg
+//                   className="w-16 h-16 text-white"
+//                   fill="none"
+//                   stroke="currentColor"
+//                   viewBox="0 0 24 24"
+//                 >
+//                   <path
+//                     strokeLinecap="round"
+//                     strokeLinejoin="round"
+//                     strokeWidth={2}
+//                     d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"
+//                   />
+//                 </svg>
+//               </div>
+//               <h3 className="text-2xl font-bold text-white mb-4">
+//                 Over 5 Websites Made
+//               </h3>
+//               <p className="text-gray-300 text-lg">For 4 happy clients</p>
+//             </div>
+//             <div className="text-center">
+//               <div className="w-32 h-32 border-4 border-white rounded-full mx-auto mb-8 flex items-center justify-center">
+//                 <svg
+//                   className="w-16 h-16 text-white"
+//                   fill="none"
+//                   stroke="currentColor"
+//                   viewBox="0 0 24 24"
+//                 >
+//                   <path
+//                     strokeLinecap="round"
+//                     strokeLinejoin="round"
+//                     strokeWidth={2}
+//                     d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
+//                   />
+//                 </svg>
+//               </div>
+//               <h3 className="text-2xl font-bold text-white mb-4">
+//                 3+ Years of Design Experience
+//               </h3>
+//               <p className="text-gray-300 text-lg">
+//                 Across web, mobile, and print
+//               </p>
+//             </div>
+//             <div className="text-center">
+//               <div className="w-32 h-32 border-4 border-white rounded-full mx-auto mb-8 flex items-center justify-center">
+//                 <svg
+//                   className="w-16 h-16 text-white"
+//                   fill="none"
+//                   stroke="currentColor"
+//                   viewBox="0 0 24 24"
+//                 >
+//                   <path
+//                     strokeLinecap="round"
+//                     strokeLinejoin="round"
+//                     strokeWidth={2}
+//                     d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
+//                   />
+//                 </svg>
+//               </div>
+//               <h3 className="text-2xl font-bold text-white mb-4">
+//                 Community Advocate
+//               </h3>
+//               <p className="text-gray-300 text-lg">
+//                 For a more inclusive world
+//               </p>
+//             </div>
+//           </div>
+//         </div>
+//       </section>
+
+//       {/* Case Studies Section */}
+//       <section
+//         id="case-studies"
+//         className="min-h-screen flex items-center px-8 py-24 bg-amber-50"
+//       >
+//         <div className="max-w-7xl mx-auto w-full">
+//           <h2 className="text-6xl font-bold text-gray-900 mb-20 text-center">
+//             Case Studies
+//           </h2>
+//           <div className="grid grid-cols-3 gap-8">
+//             <div
+//               className="rounded-3xl p-10 flex flex-col justify-between"
+//               style={{ minHeight: "400px", backgroundColor: "#b8ad7a" }}
+//             >
+//               <div>
+//                 <h3 className="text-3xl font-bold text-gray-900 mb-3">
+//                   Collette Noll
+//                 </h3>
+//                 <p className="text-2xl text-gray-900 mb-16">Interior Design</p>
+//               </div>
+//               <div>
+//                 <p className="text-gray-800 text-base mb-6 leading-relaxed">
+//                   Concept and creation of interior designer Collette Noll's
+//                   website, with focus on her variety of client-forward services
+//                   and recent successful collaborations
+//                 </p>
+//                 <button className="text-gray-900 text-base underline font-medium">
+//                   View Project
+//                 </button>
+//               </div>
+//             </div>
+
+//             <div
+//               className="rounded-3xl p-10 flex flex-col justify-between"
+//               style={{ minHeight: "400px", backgroundColor: "#b8ad7a" }}
+//             >
+//               <div>
+//                 <h3 className="text-3xl font-bold text-gray-900 mb-3">
+//                   Sofia Pazari
+//                 </h3>
+//                 <p className="text-2xl text-gray-900 mb-16">Home Goods</p>
+//               </div>
+//               <div>
+//                 <p className="text-gray-800 text-base mb-6 leading-relaxed">
+//                   Website and packaging design for independent maker Sofia
+//                   Pazari's marketplace of original beauty, lifestyle, and home
+//                   goods
+//                 </p>
+//                 <button className="text-gray-900 text-base underline font-medium">
+//                   View Project
+//                 </button>
+//               </div>
+//             </div>
+
+//             <div
+//               className="rounded-3xl p-10 flex flex-col justify-between"
+//               style={{ minHeight: "400px", backgroundColor: "#b8ad7a" }}
+//             >
+//               <div>
+//                 <h3 className="text-3xl font-bold text-gray-900 mb-3">
+//                   Sauce & Slice
+//                 </h3>
+//                 <p className="text-2xl text-gray-900 mb-16">Pizzeria</p>
+//               </div>
+//               <div>
+//                 <p className="text-gray-800 text-base mb-6 leading-relaxed">
+//                   Brand identity development and website redesign for
+//                   family-owned and longstanding Brooklyn-based pizzeria Sauce &
+//                   Slice
+//                 </p>
+//                 <button className="text-gray-900 text-base underline font-medium">
+//                   View Project
+//                 </button>
+//               </div>
+//             </div>
+//           </div>
+//         </div>
+//       </section>
+
+//       {/* Clients Section */}
+//       <section id="clients" className="h-screen flex flex-col">
+//         {/* Testimonials Part */}
+//         <div className="h-1/2 flex items-center px-8 py-12 bg-gray-200">
+//           <div className="max-w-7xl mx-auto w-full">
+//             <h2 className="text-5xl font-bold text-gray-900 mb-12">
+//               What Clients are Saying
+//             </h2>
+//             <div className="grid grid-cols-2 gap-12">
+//               <div>
+//                 <p className="text-xl text-gray-900 mb-6 leading-relaxed">
+//                   "Adri is so patient and thoughtful. She helped me highlight my
+//                   work in a way that makes me so proud of my unique approach to
+//                   design."
+//                 </p>
+//                 <p className="text-base text-gray-900">
+//                   Collette Noll,{" "}
+//                   <span className="italic">Collete Noll Interior Design</span>
+//                 </p>
+//               </div>
+//               <div>
+//                 <p className="text-xl text-gray-900 mb-6 leading-relaxed">
+//                   "Being an e-commerce entrepreneur isn't easy, and Adri gave my
+//                   products the design direction they needed to become
+//                   bestsellers."
+//                 </p>
+//                 <p className="text-base text-gray-900">
+//                   Sofia Pazari,{" "}
+//                   <span className="italic">Sofia Pazari Home Goods</span>
+//                 </p>
+//               </div>
+//             </div>
+//           </div>
+//         </div>
+
+//         {/* Get in Touch Part */}
+//         <div className="h-1/2 flex items-center px-8 py-12 bg-gray-50">
+//           <div className="max-w-7xl mx-auto w-full">
+//             <div className="grid grid-cols-2 gap-12 items-center">
+//               <div>
+//                 <h2 className="text-5xl font-bold text-gray-900 mb-6">
+//                   Get in Touch!
+//                 </h2>
+//                 <p className="text-lg text-gray-900 mb-8 leading-relaxed">
+//                   Schedule a free 1:1 introductory session with me to discuss
+//                   your web design needs.
+//                 </p>
+//                 <button
+//                   onClick={() => scrollToSection("contact")}
+//                   className="px-12 py-4 text-lg text-gray-900 bg-white rounded-full hover:bg-gray-100 transition-colors border-2 border-gray-900"
+//                 >
+//                   Book Consultation
+//                 </button>
+//               </div>
+//               <div>
+//                 <img
+//                   src={contactImage}
+//                   alt="Contact"
+//                   className="rounded-3xl w-full h-full max-h-80 object-cover shadow-lg"
+//                 />
+//               </div>
+//             </div>
+//           </div>
+//         </div>
+//       </section>
+
+//       {/* FAQ Section */}
+//       <section id="faq" className="min-h-screen px-8 py-30 bg-gray-100">
+//         <div className="max-w-4xl mx-auto">
+//           <h2 className="text-5xl font-bold text-gray-900 mb-12 text-center">
+//             FAQ
+//           </h2>
+//           <div className="space-y-4">
+//             {faqs.map((faq, index) => (
+//               <div key={index} className="bg-white rounded-2xl overflow-hidden">
+//                 <button
+//                   onClick={() => toggleFaq(index)}
+//                   className="w-full flex items-center justify-between p-6 text-left hover:bg-gray-50 transition-colors"
+//                 >
+//                   <span className="text-xl font-semibold text-gray-900">
+//                     {faq.question}
+//                   </span>
+//                   <span className="text-2xl text-gray-600">
+//                     {openFaq === index ? "−" : "+"}
+//                   </span>
+//                 </button>
+//                 {openFaq === index && (
+//                   <div className="px-6 pb-6">
+//                     <p className="text-gray-700">{faq.answer}</p>
+//                   </div>
+//                 )}
+//               </div>
+//             ))}
+//           </div>
+//         </div>
+//       </section>
+
+//       {/* Contact Form Section */}
+//       <section
+//         id="contact"
+//         className="h-screen flex items-center px-8 py-16 bg-gray-100"
+//       >
+//         <div className="max-w-7xl mx-auto w-full">
+//           <h2 className="text-5xl font-bold text-gray-900 mb-12 text-center">
+//             Subscribe for Exclusive Updates
+//           </h2>
+//           <div
+//             className="rounded-3xl px-32 py-16"
+//             style={{ backgroundColor: "#b8ad7a" }}
+//           >
+//             <div className="mb-6">
+//               <label className="block text-gray-900 text-2xl font-semibold mb-4">
+//                 Name
+//               </label>
+//               <div className="grid grid-cols-2 gap-6">
+//                 <div>
+//                   <label className="block text-gray-800 text-base mb-2">
+//                     First Name
+//                   </label>
+//                   <input
+//                     type="text"
+//                     name="firstName"
+//                     value={formData.firstName}
+//                     onChange={handleInputChange}
+//                     className="w-full px-8 py-4 rounded-full bg-gray-100 text-gray-900 placeholder-gray-500 text-lg"
+//                   />
+//                 </div>
+//                 <div>
+//                   <label className="block text-gray-800 text-base mb-2">
+//                     Last Name
+//                   </label>
+//                   <input
+//                     type="text"
+//                     name="lastName"
+//                     value={formData.lastName}
+//                     onChange={handleInputChange}
+//                     className="w-full px-8 py-4 rounded-full bg-gray-100 text-gray-900 placeholder-gray-500 text-lg"
+//                   />
+//                 </div>
+//               </div>
+//             </div>
+//             <div className="mb-8">
+//               <label className="block text-gray-900 text-2xl font-semibold mb-2">
+//                 Email <span className="text-base font-normal">(required)</span>
+//               </label>
+//               <input
+//                 type="email"
+//                 name="email"
+//                 value={formData.email}
+//                 onChange={handleInputChange}
+//                 className="w-full px-8 py-4 rounded-full bg-gray-100 text-gray-900 placeholder-gray-500 text-lg"
+//               />
+//             </div>
+//             <button
+//               onClick={handleSubmit}
+//               className="w-full px-6 py-5 text-xl text-white bg-black rounded-full hover:bg-gray-800 transition-colors font-medium"
+//             >
+//               Submit
+//             </button>
+//           </div>
+//         </div>
+//       </section>
+
+//       {/* Footer */}
+//       <footer className="px-8 py-12 bg-gray-300">
+//         <div className="max-w-7xl mx-auto h-[200px] grid grid-cols-3 gap-8 items-center justify-between ">
+//           <div>
+//             <h3 className="text-4xl font-bold text-gray-900 ">Adri</h3>
+//           </div>
+//           <div className="text-center">
+//             <p className="text-gray-900 text-base mb-1">
+//               123 Demo Street, New York
+//             </p>
+//             <p className="text-gray-900 text-base mb-1">(555) 555-5555</p>
+//             <p className="text-gray-900 text-base">email@example.com</p>
+//           </div>
+//           <div className="text-right">
+//             <p className="text-gray-900 text-base font-semibold mb-1">Adri</p>
+//             <p className="text-gray-800 text-sm">
+//               Powered by <span className="underline">Squarespace Circle</span>
+//             </p>
+//           </div>
+//         </div>
+//       </footer>
+//     </div>
+//   );
+// };
+
+// export default Template4;
