@@ -1,7 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import GlassCard from '../glass/GlassCard';
-import GlassBG from '../glass/GlassBG';
 
 // Feature data
 const features = [

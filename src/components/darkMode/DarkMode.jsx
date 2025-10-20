@@ -1,38 +1,13 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { Moon, Sun } from 'lucide-react';
+import useDarkMode from '../../utils/useDarkMode';
 
 const DarkMode = () => {
-  const [darkMode, setDarkMode] = useState(false);
-
-  // Check for saved theme preference or default to system preference
-  useEffect(() => {
-    const savedTheme = localStorage.getItem('darkMode');
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    
-    if (savedTheme !== null) {
-      setDarkMode(JSON.parse(savedTheme));
-    } else {
-      setDarkMode(prefersDark);
-    }
-  }, []);
-
-  // Save theme preference and apply to document
-  useEffect(() => {
-    localStorage.setItem('darkMode', JSON.stringify(darkMode));
-    if (darkMode) {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
-  }, [darkMode]);
-
-  const toggleDarkMode = () => {
-    setDarkMode(!darkMode);
-  };
+  const { darkMode, setDarkMode } = useDarkMode();
 
   return (
     <button
-      onClick={toggleDarkMode}
+      onClick={() => setDarkMode(!darkMode)}
       className={`cursor-pointer relative p-3 rounded-2xl backdrop-blur-lg border transition-all duration-700 hover:scale-110  ${
         darkMode
           ? 'bg-slate-900/80 border-slate-700 shadow-2xl shadow-slate-900/50'

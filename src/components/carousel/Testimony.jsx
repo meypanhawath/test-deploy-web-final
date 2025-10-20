@@ -137,9 +137,9 @@ const Testimony = () => {
         {/* Carousel Container */}
         <div className="relative overflow-hidden">
           <div 
-            className={`flex transition-all h-100 duration-500 ease-in-out ${
-              isTransitioning ? 'opacity-70' : 'opacity-100'
-            }`}
+            className={`flex transition-all h-full duration-500 ease-in-out ${
+               isTransitioning ? 'opacity-70' : 'opacity-100'
+             }`}
             style={{
               transform: `translateX(-${currentSlide * (100 / slidesPerView)}%)`,
             }}

@@ -66,15 +66,15 @@ const cardVariants = {
 };
 
 const Home = () => {
-  // Auto-sync dark mode with OS preference (no button)
+  // Auto-sync dark mode with OS preference only if no saved preference exists
   useEffect(() => {
+    if (localStorage.getItem("darkMode") !== null) return; // Navbar controls theme if saved
     const mq = window.matchMedia("(prefers-color-scheme: dark)");
     const apply = () => {
       document.documentElement.classList.toggle("dark", mq.matches);
     };
     apply();
 
-    // Listen for changes
     if (mq.addEventListener) {
       mq.addEventListener("change", apply);
     } else {
@@ -93,7 +93,6 @@ const Home = () => {
   return (
     <div className="min-h-screen bg-white text-gray-900 dark:bg-gray-900 dark:text-gray-100 transition-colors duration-300">
       <section className="relative min-h-screen overflow-hidden flex items-center bg-gradient-to-br from-blue-50 to-white dark:from-gray-800 dark:to-gray-900">
-        {/* Enhanced floating background elements for dark mode */}
         <div className="absolute top-20 left-10 w-20 h-20 bg-blue-400/30 dark:bg-blue-600/20 rounded-full blur-xl animate-float"></div>
         <div className="absolute top-40 right-20 w-16 h-16 bg-purple-400/30 dark:bg-purple-600/20 rounded-xl [animation-delay:1s] animate-float"></div>
         <div className="absolute bottom-40 left-20 w-24 h-24 bg-blue-400/20 dark:bg-blue-500/10 rounded-full [animation-delay:2s] blur-xl animate-float"></div>
@@ -103,7 +102,7 @@ const Home = () => {
         <div className="absolute top-1/3 left-1/4 w-8 h-8 bg-orange-400/20 dark:bg-orange-500/10 rounded-full [animation-delay:0.5s] blur-lg animate-float"></div>
         <div className="absolute bottom-1/3 right-1/4 w-10 h-10 bg-pink-400/20 dark:bg-pink-500/10 rounded-full [animation-delay:1.2s] blur-lg animate-float"></div>
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-center justify-center gap-12 lg:gap-15 w-full">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-center justify-center gap-12 lg:gap-16 w-full">
           {/* hero content */}
           <motion.div
             className="flex-1 text-center lg:text-left mt-20 lg:mt-0 md:-mt-5"

@@ -8,15 +8,27 @@ import GlassBG from "../../components/glass/GlassBG";
 import Contact from "./Contact";
 import CrevoFooter from "../../components/footer/Footer";
 
-function ErrorBoundary({ children, fallback }) {
-  const [hasError, setHasError] = React.useState(false);
-  return hasError
-    ? fallback || (
+class ErrorBoundary extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = { hasError: false };
+  }
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+  componentDidCatch(error, info) {
+    console.error("ErrorBoundary caught:", error, info);
+  }
+  render() {
+    if (this.state.hasError) {
+      return this.props.fallback || (
         <div className="text-red-600 dark:text-red-400 text-center py-4 transition-colors duration-300">
           Something went wrong.
         </div>
-      )
-    : React.cloneElement(children, { onError: () => setHasError(true) });
+      );
+    }
+    return this.props.children;
+  }
 }
 
 const Support = () => {

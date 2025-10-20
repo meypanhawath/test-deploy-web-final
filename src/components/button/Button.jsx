@@ -6,7 +6,7 @@ function Btn({
   rounded = "rounded-xl",
   bgColor = "bg-primary dark:bg-primary/90",
   hoverBgColor = "hover:bg-hover-primary dark:hover:bg-primary/80",
-  textColor = "text-white dark:text-gray-100",
+  textColor = "text-white dark:text-gray-100", // Ensure proper contrast
   borderColor = "border-primary dark:border-primary/80",
   shadow = "shadow-lg dark:shadow-gray-900/50",
   transition = "transition-all duration-200",
@@ -50,7 +50,7 @@ export function PrimaryBtn(props) {
       {...props} 
       bgColor="bg-primary dark:bg-primary/90"
       hoverBgColor="hover:bg-hover-primary dark:hover:bg-primary/80"
-      textColor="text-white dark:text-gray-100"
+      textColor="text-white dark:text-gray-100" // Ensure proper contrast
       borderColor="border-primary dark:border-primary/80"
       shadow="shadow-lg dark:shadow-primary/20"
       className={`
@@ -67,7 +67,7 @@ export function SecondaryBtn(props) {
       {...props} 
       bgColor="bg-[#D0A236] dark:bg-amber-600/90"
       hoverBgColor="hover:bg-transparent dark:hover:bg-transparent"
-      textColor="text-white dark:text-amber-100"
+      textColor="text-black dark:text-amber-100" // Black in light mode, gold in dark mode
       borderColor="border-2 border-[#D0A236] dark:border-amber-500/80"
       className={`
         hover:text-[#D0A236] dark:hover:text-amber-400
@@ -85,7 +85,7 @@ export function DangerBtn(props) {
       {...props} 
       bgColor="bg-red-600 dark:bg-red-700/90"
       hoverBgColor="hover:bg-red-700 dark:hover:bg-red-600"
-      textColor="text-white dark:text-red-100"
+      textColor="text-black dark:text-red-100" // Ensure proper contrast
       borderColor="border-red-600 dark:border-red-600/80"
       shadow="shadow-lg dark:shadow-red-900/30"
       className={`
@@ -103,7 +103,7 @@ export function OutlineBtn(props) {
       {...props} 
       bgColor="bg-transparent dark:bg-transparent"
       hoverBgColor="hover:bg-gray-100 dark:hover:bg-gray-800"
-      textColor="text-gray-700 dark:text-gray-300"
+      textColor="text-gray-700 dark:text-gray-300" // Ensure proper contrast
       borderColor="border-2 border-gray-300 dark:border-gray-600"
       className={`
         hover:border-gray-400 dark:hover:border-gray-500
@@ -119,7 +119,7 @@ export function SuccessBtn(props) {
       {...props} 
       bgColor="bg-green-600 dark:bg-green-700/90"
       hoverBgColor="hover:bg-green-700 dark:hover:bg-green-600"
-      textColor="text-white dark:text-green-100"
+      textColor="text-white dark:text-green-100" // Ensure proper contrast
       borderColor="border-green-600 dark:border-green-600/80"
       shadow="shadow-lg dark:shadow-green-900/30"
       className={`
@@ -135,8 +135,8 @@ export function GhostBtn(props) {
     <Btn 
       {...props} 
       bgColor="bg-transparent dark:bg-transparent"
-      hoverBgColor="hover:bg-gray-100 dark:hover:bg-gray-800/50"
-      textColor="text-gray-600 dark:text-gray-400"
+      hoverBgColor="hover:bg-gray-100 dark:hover:bg-gray-800"
+      textColor="text-gray-600 dark:text-gray-400" // Ensure proper contrast
       borderColor="border border-transparent"
       shadow="shadow-none"
       className={`

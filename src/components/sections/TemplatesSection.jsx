@@ -8,21 +8,21 @@ const templates = [
     id: 1,
     title: "CLASSIC DARK MODE",
     description: "Suitable for professionals who prefer a sleek, timeless look.",
-    image: "/path/to/homePreview1.jpg",
+    image: "https://brandpacks.com/wp-content/uploads/edd/2024/01/portfolio-template-indd-00.jpg",
     size: "medium"
   },
   {
     id: 2,
     title: "MODERN PORTFOLIO",
     description: "Perfect for creatives showcasing visual projects with style.",
-    image: "/path/to/homePreview2.jpg",
+    image: "https://brandpacks.com/wp-content/uploads/edd/2024/01/portfolio-template-indd-00.jpg",
     size: "large"
   },
   {
     id: 3,
     title: "MINIMAL ELEGANCE",
     description: "Clean and simple design for those who value clarity.",
-    image: "/path/to/homePreview3.jpg",
+    image: "https://brandpacks.com/wp-content/uploads/edd/2024/01/portfolio-template-indd-00.jpg",
     size: "medium"
   }
 ];

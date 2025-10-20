@@ -83,22 +83,22 @@ const UserProfile = () => {
 
   if (loading)
     return (
-      <div className="min-h-screen flex items-center justify-center">
+      <div className="min-h-screen flex items-center justify-center bg-white dark:bg-gray-900 text-gray-900 dark:text-white">
         Loading...
       </div>
     );
 
   if (error)
     return (
-      <div className="min-h-screen flex items-center justify-center text-red-500">
+      <div className="min-h-screen flex items-center justify-center text-red-500 dark:text-red-400 bg-white dark:bg-gray-900">
         {error}
       </div>
     );
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 py-10 px-4 sm:px-6">
-      <div className="w-full max-w-6xl bg-white p-6 sm:p-8 rounded-xl shadow-lg">
-        <h2 className="text-2xl sm:text-3xl font-bold mb-6 text-center text-gray-800">
+    <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-900 py-10 px-4 sm:px-6">
+      <div className="w-full max-w-6xl bg-white dark:bg-gray-800 p-6 sm:p-8 rounded-xl shadow-lg">
+        <h2 className="text-2xl sm:text-3xl font-bold mb-6 text-center text-gray-800 dark:text-white">
           User Profile
         </h2>
 
@@ -108,13 +108,13 @@ const UserProfile = () => {
 
           {/* Profile Info */}
           <section className="flex-1">
-            <h3 className="text-lg font-semibold text-gray-700 mb-3 mt-4">
+            <h3 className="text-lg font-semibold text-gray-700 dark:text-gray-300 mb-3 mt-4">
               Profile Info
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {["first_name", "last_name"].map((field) => (
                 <div key={field}>
-                  <label className="text-gray-600 capitalize">
+                  <label className="text-gray-600 dark:text-gray-400 capitalize">
                     {field.replace("_", " ")}
                   </label>
                   <input
@@ -124,22 +124,22 @@ const UserProfile = () => {
                     onChange={handleChange}
                     onDoubleClick={enableEditMode}
                     readOnly={!editMode}
-                    className={`w-full p-2 mt-1 rounded-lg border ${
+                    className={`w-full p-2 mt-1 rounded-lg border transition-colors ${
                       editMode
-                        ? "border-blue-500 bg-white"
-                        : "border-gray-300 bg-gray-100 cursor-pointer"
+                        ? "border-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                        : "border-gray-300 dark:border-gray-600 bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-white cursor-pointer"
                     }`}
                   />
                 </div>
               ))}
             </div>
 
-            <h3 className="text-lg font-semibold text-gray-700 mb-3 mt-8">
+            <h3 className="text-lg font-semibold text-gray-700 dark:text-gray-300 mb-3 mt-8">
               Account Customization
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="text-gray-600">Display Name</label>
+                <label className="text-gray-600 dark:text-gray-400">Display Name</label>
                 <input
                   type="text"
                   name="username"
@@ -147,25 +147,25 @@ const UserProfile = () => {
                   onChange={handleChange}
                   onDoubleClick={enableEditMode}
                   readOnly={!editMode}
-                  className={`w-full p-2 mt-1 rounded-lg border ${
+                  className={`w-full p-2 mt-1 rounded-lg border transition-colors ${
                     editMode
-                      ? "border-blue-500 bg-white"
-                      : "border-gray-300 bg-gray-100 cursor-pointer"
+                      ? "border-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                      : "border-gray-300 dark:border-gray-600 bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-white cursor-pointer"
                   }`}
                 />
               </div>
               <div>
-                <label className="text-gray-600">Email</label>
+                <label className="text-gray-600 dark:text-gray-400">Email</label>
                 <input
                   type="email"
                   name="email"
                   value={formData.email}
                   readOnly
-                  className="w-full p-2 mt-1 rounded-lg border border-gray-300 bg-gray-100"
+                  className="w-full p-2 mt-1 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-white"
                 />
               </div>
               <div className="col-span-2">
-                <label className="text-gray-600">Bio</label>
+                <label className="text-gray-600 dark:text-gray-400">Bio</label>
                 <textarea
                   name="about_me"
                   value={formData.about_me}
@@ -173,10 +173,10 @@ const UserProfile = () => {
                   onDoubleClick={enableEditMode}
                   readOnly={!editMode}
                   rows={3}
-                  className={`w-full p-2 mt-1 rounded-lg border ${
+                  className={`w-full p-2 mt-1 rounded-lg border transition-colors ${
                     editMode
-                      ? "border-blue-500 bg-white"
-                      : "border-gray-300 bg-gray-100 cursor-pointer"
+                      ? "border-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                      : "border-gray-300 dark:border-gray-600 bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-white cursor-pointer"
                   }`}
                 />
               </div>
@@ -186,15 +186,17 @@ const UserProfile = () => {
               <div className="mt-6 flex justify-end gap-3">
                 <button
                   onClick={handleCancel}
-                  className="px-4 py-2 bg-gray-400 text-white rounded-lg hover:bg-gray-500 transition"
+                  className="px-4 py-2 bg-gray-400 dark:bg-gray-600 text-white rounded-lg hover:bg-gray-500 dark:hover:bg-gray-500 transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   onClick={handleSave}
                   disabled={saving}
-                  className={`px-4 py-2 rounded-lg text-white transition ${
-                    saving ? "bg-blue-400" : "bg-blue-600 hover:bg-blue-700"
+                  className={`px-4 py-2 rounded-lg text-white transition-colors ${
+                    saving 
+                      ? "bg-blue-400 dark:bg-blue-500" 
+                      : "bg-blue-600 dark:bg-blue-700 hover:bg-blue-700 dark:hover:bg-blue-600"
                   }`}
                 >
                   {saving ? "Saving..." : "Save"}

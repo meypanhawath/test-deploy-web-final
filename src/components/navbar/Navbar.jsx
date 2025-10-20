@@ -8,6 +8,7 @@ import { motion } from "framer-motion";
 
 // ✅ Import your fetch helper
 import { fetchWithAuth } from "../../utils/fetchWithAuth"; // <-- adjust path to your file
+import useDarkMode from "../../utils/useDarkMode";
 
 const Navbar = () => {
   const [show, setShow] = useState(true);
@@ -15,7 +16,7 @@ const Navbar = () => {
   const [user, setUser] = useState(null);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [mobileMenu, setMobileMenu] = useState(false);
-  const [darkMode, setDarkMode] = useState(false);
+  const { darkMode, setDarkMode } = useDarkMode();
 
   const navigate = useNavigate();
   const dropdownRef = useRef(null);
@@ -97,20 +98,6 @@ const Navbar = () => {
     return () => window.removeEventListener("scroll", controlNavbar);
   }, [lastScrollY]);
 
-  // ✅ Initialize theme from storage or system preference
-  useEffect(() => {
-    const saved = localStorage.getItem("darkMode");
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const initial = saved !== null ? JSON.parse(saved) : prefersDark;
-    setDarkMode(initial);
-  }, []);
-
-  // ✅ Apply/remove the .dark class on <html> and persist
-  useEffect(() => {
-    document.documentElement.classList.toggle("dark", darkMode);
-    localStorage.setItem("darkMode", JSON.stringify(darkMode));
-  }, [darkMode]);
-
   // ✅ Logout — clear tokens too
   const confirmLogout = () => {
     const auth = getAuth();
@@ -129,6 +116,7 @@ const Navbar = () => {
     )}&background=6366f1&color=fff&bold=true&size=128`;
 
   const menuLinks = [
+    { label: "Home", path: "/" },
     { label: "Templates", path: "/templates" },
     { label: "About", path: "/about" },
     { label: "Support", path: "/support" },
@@ -140,7 +128,9 @@ const Navbar = () => {
         initial={{ y: -80, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.8, ease: "easeOut" }}
-        className={`transition-transform duration-700 ${show ? "translate-y-0" : "-translate-y-40"} bg-white/80 dark:bg-slate-900/80 backdrop-blur-lg shadow-md border-b border-gray-200 dark:border-gray-800`}
+        className={`transition-transform duration-700 ${
+          show ? "translate-y-0" : "-translate-y-40"
+        } bg-white/80 dark:bg-slate-900/80 backdrop-blur-lg shadow-md border-b border-gray-200 dark:border-gray-800`}
       >
         <div className="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
           {/* Logo */}
@@ -222,7 +212,7 @@ const Navbar = () => {
                       </button>
                       <button
                         onClick={() => {
-                          navigate("/dashboard");
+                          navigate("/user/dashboard");
                           setDropdownOpen(false);
                         }}
                         className="w-full flex items-center gap-2 px-4 py-2 text-left hover:bg-gray-100 dark:hover:bg-slate-700 text-gray-700 dark:text-white transition-colors duration-200"
@@ -308,7 +298,7 @@ const Navbar = () => {
                 </button>
                 <button
                   onClick={() => {
-                    navigate("/dashboard");
+                    navigate("/user/dashboard");
                     setMobileMenu(false);
                   }}
                   className="text-[#6840CE] dark:text-white hover:text-purple-600 dark:hover:text-white text-left py-2 px-2 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-800 transition-colors duration-200"

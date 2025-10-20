@@ -98,14 +98,6 @@ const Contact = () => {
         <h1 className="text-3xl sm:text-4xl md:text-5xl font-title font-bold text-gray-800 dark:text-white mb-3 sm:mb-4 tracking-tight drop-shadow-lg dark:drop-shadow-gray-900 transition-colors duration-300">
           Contact Us
         </h1>
-        <p className="text-sm sm:text-base md:text-lg text-gray-700 dark:text-gray-300 max-w-2xl mx-auto mb-4 sm:mb-6 font-desc leading-relaxed transition-colors duration-300">
-          Still have questions? We're here to help!
-          <br />
-          Get in touch with our support team.
-        </p>
-        <PrimaryBtn className="mt-2 text-sm sm:text-base">
-          CHECK OUT OUR FAQs
-        </PrimaryBtn>
       </div>
 
       {/* Glass Card Wrapper */}
@@ -176,8 +168,8 @@ const Contact = () => {
                   onChange={handleChange}
                   placeholder="Enter username"
                   className={`w-full px-3 sm:px-4 py-2 sm:py-3 bg-white/60 dark:bg-gray-700/60 border rounded-lg focus:outline-none focus:border-purple-500 dark:focus:border-purple-400 text-gray-700 dark:text-white text-xs sm:text-sm md:text-base transition-all duration-300 placeholder-gray-500 dark:placeholder-gray-400 ${
-                    fieldErrors.username 
-                      ? "border-red-400 dark:border-red-500" 
+                    fieldErrors.username
+                      ? "border-red-400 dark:border-red-500"
                       : "border-gray-300 dark:border-gray-600"
                   }`}
                   required
@@ -213,8 +205,8 @@ const Contact = () => {
                   onChange={handleChange}
                   placeholder="Enter email"
                   className={`w-full px-3 sm:px-4 py-2 sm:py-3 bg-white/60 dark:bg-gray-700/60 border rounded-lg focus:outline-none focus:border-purple-500 dark:focus:border-purple-400 text-gray-700 dark:text-white text-xs sm:text-sm md:text-base transition-all duration-300 placeholder-gray-500 dark:placeholder-gray-400 ${
-                    fieldErrors.email 
-                      ? "border-red-400 dark:border-red-500" 
+                    fieldErrors.email
+                      ? "border-red-400 dark:border-red-500"
                       : "border-gray-300 dark:border-gray-600"
                   }`}
                   required
@@ -248,8 +240,8 @@ const Contact = () => {
                   placeholder="Message"
                   rows={4}
                   className={`w-full mt-1 sm:mt-2 px-3 sm:px-4 py-2 sm:py-3 bg-white/60 dark:bg-gray-700/60 border rounded-lg focus:outline-none focus:border-purple-500 dark:focus:border-purple-400 focus:bg-white/80 dark:focus:bg-gray-700/80 text-gray-700 dark:text-white text-xs sm:text-sm md:text-base resize-none transition-all duration-300 placeholder-gray-500 dark:placeholder-gray-400 ${
-                    fieldErrors.message 
-                      ? "border-red-400 dark:border-red-500" 
+                    fieldErrors.message
+                      ? "border-red-400 dark:border-red-500"
                       : "border-gray-300 dark:border-gray-600"
                   }`}
                   required

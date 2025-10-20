@@ -12,9 +12,6 @@ import About from "./pages/about/About";
 import TestPage from "./pages/Test/TestPage";
 import PageNotFound from "./pages/notFoundPage/PageNotFound";
 import ProtectedRoute from "./routes/ProtectedRoute";
-
-// New import for Portfolio Editor
-// import Editor from "./pages/Editor";
 import UserDashboard from "./pages/dashboard/UserDashboard";
 import Draft from "./pages/dashboard/Draft";
 import Asset from "./pages/dashboard/Asset";
@@ -26,6 +23,7 @@ function App() {
       <div className="min-h-screen bg-white dark:bg-gray-900 transition-colors duration-300">
         <Navbar />
         <Routes>
+          {/* Public Routes */}
           <Route path="/" element={<Home />} />
           <Route path="/auth/login" element={<Login />} />
           <Route path="/auth/register" element={<Register />} />
@@ -34,7 +32,7 @@ function App() {
           <Route path="/about" element={<About />} />
           <Route path="/support" element={<Support />} />
 
-          {/* Protected routes */}
+          {/* Protected Routes */}
           <Route
             path="/user/profile"
             element={
@@ -51,18 +49,6 @@ function App() {
               </ProtectedRoute>
             }
           />
-
-          {/* Portfolio Editor (protected) */}
-          {/* <Route
-            path="/editor"
-            element={
-              <ProtectedRoute>
-                <Editor />
-              </ProtectedRoute>
-            }
-          /> */}
-
-          {/* Protect setup template */}
           <Route
             path="/user/setup/template"
             element={
@@ -71,8 +57,6 @@ function App() {
               </ProtectedRoute>
             }
           />
-
-          {/* Protect UserDashboard */}
           <Route
             path="/user/dashboard"
             element={
@@ -81,8 +65,6 @@ function App() {
               </ProtectedRoute>
             }
           />
-
-          {/* Protect Draft */}
           <Route
             path="/user/draft"
             element={
@@ -91,8 +73,6 @@ function App() {
               </ProtectedRoute>
             }
           />
-
-          {/* Protect Asset */}
           <Route
             path="/user/asset"
             element={
@@ -102,7 +82,7 @@ function App() {
             }
           />
 
-          {/* Catch all unknown routes */}
+          {/* Catch-all Route */}
           <Route path="*" element={<PageNotFound />} />
         </Routes>
       </div>
