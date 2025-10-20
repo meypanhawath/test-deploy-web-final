@@ -50,10 +50,7 @@ import GlassBG from "../../components/glass/GlassBG";
 import Test from "../../components/glass/Test";
 import { PrimaryBtn, SecondaryBtn } from "../../components/button/Button";
 import Testimony from "../../components/carousel/Testimony";
-import LiquidGlassCard, { GlassCardExamples } from "../../components/glass/LiquidGlass";
-import AdvancedLiquidGlassCard from "../../components/glass/LiquidGlass";
-import TypingHero from "../../components/typingHero/TypingHero";
-import GlassCardDemo from "../../components/glass/LiquidGlass";
+
 import CrevoFooter from "../../components/footer/Footer";
 import FeaturesSection from "../../components/sections/FeaturesSection";
 import TemplatesSection from "../../components/sections/TemplatesSection";
