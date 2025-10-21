@@ -1,12 +1,5 @@
-@import "tailwindcss";
-
-/* #sampleBG {
-      background-image: url('./assets/sampleHome.jpg');
-      background-size: cover;
-      background-position: center;
-      filter: blur(10px);
-
-} */
+/* Tailwind is imported in index.css; avoid duplicate import that can affect style order */
+/* @import "tailwindcss"; */
 
 @keyframes orbit {
   0%   { transform: rotate(0deg) translateX(120px) rotate(0deg); }

@@ -1,4 +1,7 @@
 export async function fetchWithAuth(url, options = {}) {
+  // default to no-cache for API calls to avoid 304 responses from caches
+  options = { cache: "no-store", ...options };
+
   const accessToken = localStorage.getItem("token");
 
   console.log('🔐 Fetching with auth:', url);
@@ -11,9 +14,13 @@ export async function fetchWithAuth(url, options = {}) {
     ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
   };
 
+  console.debug("[fetchWithAuth] request:", url, { accessTokenPresent: !!accessToken, options });
+
   let response = await fetch(url, {
     ...options,
     headers,
+    // include credentials in case your backend uses cookies/sessions
+    credentials: options.credentials || "same-origin",
   });
 
   console.log('🔐 Response status:', response.status);
@@ -36,6 +43,7 @@ export async function fetchWithAuth(url, options = {}) {
       response = await fetch(url, {
         ...options,
         headers: retryHeaders,
+        credentials: options.credentials || "same-origin",
       });
       console.log('🔐 Retry response status:', response.status);
     } else {
@@ -47,6 +55,7 @@ export async function fetchWithAuth(url, options = {}) {
     }
   }
 
+  console.debug("[fetchWithAuth] response status:", response.status, "url:", url);
   return response;
 }
 

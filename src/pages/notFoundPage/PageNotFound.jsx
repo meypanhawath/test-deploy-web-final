@@ -37,7 +37,7 @@ const PageNotFound = () => {
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
           <Link
             to="/"
-            className="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-lg text-white bg-primary hover:bg-hover-primary transition-all duration-200 transform hover:-translate-y-0.5 shadow-lg hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-offset-2 animate__animated animate__fadeIn animate__delay-4s"
+            className="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-lg text-white bg-primary hover:bg-hover-primary transition-all duration-200 transform hover:-translate-y-0.5 shadow-lg hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-offset-2"
           >
             <svg
               className="w-5 h-5 mr-2"
@@ -55,9 +55,9 @@ const PageNotFound = () => {
             Go to Homepage
           </Link>
 
-          <button
-            onClick={() => window.history.back()}
-            className="inline-flex items-center px-6 py-3 border border-gray-300 text-base font-medium rounded-lg text-gray-700 bg-white hover:bg-gray-50 transition-all duration-200 transform hover:-translate-y-0.5 shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-400 animate__animated animate__fadeIn animate__delay-4s"
+          <Link
+            to="/support"
+            className="inline-flex items-center px-6 py-3 border border-gray-300 text-base font-medium rounded-lg text-gray-700 bg-white hover:bg-gray-50 transition-all duration-200 transform hover:-translate-y-0.5 shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2"
           >
             <svg
               className="w-5 h-5 mr-2"
@@ -72,8 +72,8 @@ const PageNotFound = () => {
                 d="M10 19l-7-7m0 0l7-7m-7 7h18"
               />
             </svg>
-            Go Back
-          </button>
+            Contact Support
+          </Link>
         </div>
 
         {/* Additional Help */}

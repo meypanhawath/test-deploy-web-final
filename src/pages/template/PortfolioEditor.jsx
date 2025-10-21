@@ -60,20 +60,18 @@ const PortfolioEditor = () => {
   }
 
   return (
-    <div className="flex h-screen pt-16 bg-gray-50">
-      {/* Left Sidebar - Style Controls */}
-      <div className="w-80 border-r border-gray-200 bg-white overflow-y-auto">
-        <StyleSidebar />
-      </div>
+    <div className="flex h-screen pt-25 bg-gray-50">
+      {/* Main content area with 3:1 ratio */}
+      <div className="flex-1 flex">
+        {/* Preview Area - 3 parts */}
+        <div className="flex-1 overflow-y-auto bg-gray-100 p-6">
+          <PreviewArea />
+        </div>
 
-      {/* Center - Portfolio Preview */}
-      <div className="flex-1 overflow-y-auto bg-gray-100 p-6">
-        <PreviewArea />
-      </div>
-
-      {/* Right Sidebar - Content Management */}
-      <div className="w-96 border-l border-gray-200 bg-white overflow-y-auto">
-        <ContentSidebar />
+        {/* Content Sidebar - 1 part */}
+        <div className="w-1/4 border-l border-gray-200 bg-white overflow-y-auto">
+          <ContentSidebar />
+        </div>
       </div>
     </div>
   );

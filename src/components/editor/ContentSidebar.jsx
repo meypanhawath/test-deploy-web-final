@@ -17,7 +17,7 @@ const ContentSidebar = () => {
   return (
     <div className="h-full flex flex-col">
       {/* Section Tabs */}
-      <div className="flex border-b border-gray-200">
+      <div className="flex border-b border-gray-200 flex-wrap">
         {sections.map((section) => (
           <button
             key={section.id}

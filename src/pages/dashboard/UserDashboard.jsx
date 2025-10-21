@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import Sidebar from "../../components/sidebar/Sidebar"; // Import the new Sidebar component
+import CrevoFooter from "../../components/footer/Footer";
 
 const UserDashboard = () => {
   const navigate = useNavigate();
@@ -64,210 +66,233 @@ const UserDashboard = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-50 to-slate-100 p-8">
-      <div className="max-w-7xl mx-auto bg-white rounded-2xl shadow-lg overflow-hidden flex">
-        {/* Sidebar */}
-        <div className="w-64 bg-white border-r border-gray-200 p-6 flex flex-col">
-          <div className="flex flex-col items-center text-center mb-8">
-            <img
-              src="https://png.pngtree.com/png-vector/20231019/ourmid/pngtree-user-profile-avatar-png-image_10211467.png"
-              alt="Profile"
-              className="w-20 h-20 rounded-full shadow-md mb-3"
-            />
-            <h2 className="text-xl font-bold text-gray-900">Theoun</h2>
-            <span className="text-base text-gray-600">Seyha</span>
-          </div>
-
-          <nav className="space-y-1 mb-8">
-            <Link
-              to="/dashboard"
-              className="block w-full text-left px-4 py-2 rounded-lg bg-gray-900 text-white text-sm font-medium"
-            >
-              Dashboard
-            </Link>
-            <Link
-              to="/domain"
-              className="block w-full text-left px-4 py-2 rounded-lg text-gray-700 hover:bg-gray-50 text-sm font-medium"
-            >
-              Domain
-            </Link>
-            <Link
-              to="/user/profile"
-              className="block w-full text-left px-4 py-2 rounded-lg text-gray-700 hover:bg-gray-50 text-sm font-medium"
-            >
-              Account Setting
-            </Link>
-            <Link
-              to="/draft"
-              className="block w-full text-left px-4 py-2 rounded-lg text-gray-700 hover:bg-gray-50 text-sm font-medium"
-            >
-              Draft
-            </Link>
-            <Link
-              to="/dashboard/asset"
-              className="block w-full text-left px-4 py-2 rounded-lg text-gray-700 hover:bg-gray-50 text-sm font-medium"
-            >
-              Asset
-            </Link>
-          </nav>
-
-          <div className="mt-auto pt-8">
-            <button
-              onClick={() => {
-                localStorage.removeItem("token");
-                navigate("/auth/login");
-              }}
-              className="flex items-center w-full px-4 py-2 hover:bg-gray-50 rounded-lg text-gray-700 font-medium text-sm"
-            >
-              Logout
-              <svg
-                className="w-4 h-4 ml-2"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"
-                />
-              </svg>
-            </button>
-          </div>
-        </div>
-
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 pt-20">
+      <div className="flex">
+        {/* Use the new Sidebar component */}
+        <Sidebar />
+        
         {/* Main Content */}
-        <div className="flex-1 p-8 bg-gray-50">
-          <div className="mb-6">
-            <h1 className="text-2xl font-bold text-gray-900 mb-1">Dashboard</h1>
-            <p className="text-gray-500 text-sm">Published site</p>
+        <div className="flex-1 lg:ml-0">
+          <div className="p-6 lg:p-8">
+            {/* Header */}
+            <div className="mb-8">
+              <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
+                Dashboard
+              </h1>
+              <p className="text-gray-600 dark:text-gray-400">
+                Manage your published sites and projects
+              </p>
+            </div>
+
+            {/* Projects Section */}
+            <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden">
+              <div className="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
+                <h2 className="text-lg font-semibold text-gray-900 dark:text-white">
+                  Published Sites
+                </h2>
+              </div>
+              
+              <div className="p-6">
+                {loading ? (
+                  <div className="flex flex-col items-center justify-center py-12">
+                    <div className="w-12 h-12 border-4 border-blue-500 border-t-transparent rounded-full animate-spin mb-4"></div>
+                    <span className="text-gray-500 dark:text-gray-400">Loading projects...</span>
+                  </div>
+                ) : error ? (
+                  <div className="text-red-500 dark:text-red-400 text-center p-6 bg-red-50 dark:bg-red-900/20 rounded-lg">
+                    <div className="flex items-center justify-center mb-2">
+                      <svg className="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                      </svg>
+                      <span className="font-medium">Error loading projects</span>
+                    </div>
+                    <p className="text-sm">{error}</p>
+                  </div>
+                ) : projects.length === 0 ? (
+                  // Show static demo projects if no projects
+                  <div className="space-y-6">
+                    {demoProjects.map((demoProject) => (
+                      <div
+                        key={demoProject.id}
+                        className="flex flex-col lg:flex-row items-start gap-6 bg-gray-50 dark:bg-gray-700/50 rounded-lg p-6 border border-gray-200 dark:border-gray-600"
+                      >
+                        <img
+                          src={demoProject.thumbnail}
+                          alt="Site Preview"
+                          className="w-full lg:w-48 h-40 lg:h-32 object-cover rounded-lg border border-gray-300 dark:border-gray-600 flex-shrink-0"
+                        />
+                        <div className="flex-1 min-w-0">
+                          <div className="font-semibold text-lg text-gray-900 dark:text-white mb-2">
+                            {demoProject.name}
+                          </div>
+                          <div className="text-gray-600 dark:text-gray-300 text-sm mb-2 truncate">
+                            {demoProject.project_url}
+                          </div>
+                          <div className="text-gray-500 dark:text-gray-400 text-sm mb-4">
+                            Website trial expires on{" "}
+                            <span className="font-medium text-gray-700 dark:text-gray-300">Sep 3, 2025</span>
+                          </div>
+                          <div className="flex flex-wrap gap-3">
+                            <a
+                              href={demoProject.project_url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="bg-primary hover:bg-blue-700 text-white px-6 py-2.5 rounded-lg font-medium text-sm transition-colors flex items-center gap-2"
+                            >
+                              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                              </svg>
+                              VISIT WEBSITE
+                            </a>
+                            <a
+                              href={demoProject.github_url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="bg-white dark:bg-gray-600 border border-gray-300 dark:border-gray-500 text-gray-700 dark:text-gray-300 px-6 py-2.5 rounded-lg font-medium text-sm hover:bg-gray-50 dark:hover:bg-gray-500 transition-colors flex items-center gap-2"
+                            >
+                              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                              </svg>
+                              EDIT PROJECT
+                            </a>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="space-y-6">
+                    {projects.map((project) => (
+                      <div
+                        key={project.id}
+                        className="flex flex-col lg:flex-row items-start gap-6 bg-gray-50 dark:bg-gray-700/50 rounded-lg p-6 border border-gray-200 dark:border-gray-600"
+                      >
+                        <img
+                          src={
+                            project.thumbnail ||
+                            "https://via.placeholder.com/200x120.png?text=No+Preview"
+                          }
+                          alt="Site Preview"
+                          className="w-full lg:w-48 h-40 lg:h-32 object-cover rounded-lg border border-gray-300 dark:border-gray-600 flex-shrink-0"
+                        />
+                        <div className="flex-1 min-w-0">
+                          <div className="font-semibold text-lg text-gray-900 dark:text-white mb-2">
+                            {project.name || "Your Site Title"}
+                          </div>
+                          <div className="text-gray-600 dark:text-gray-300 text-sm mb-2 truncate">
+                            {project.project_url ||
+                              "bronze-chinchilla-t6d8.squarespace.com"}
+                          </div>
+                          <div className="text-gray-500 dark:text-gray-400 text-sm mb-4">
+                            Website trial expires on{" "}
+                            <span className="font-medium text-gray-700 dark:text-gray-300">Sep 3, 2025</span>
+                          </div>
+                          <div className="flex flex-wrap gap-3">
+                            {project.project_url && (
+                              <a
+                                href={project.project_url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="bg-primary hover:bg-blue-700 text-white px-6 py-2.5 rounded-lg font-medium text-sm transition-colors flex items-center gap-2"
+                              >
+                                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                                </svg>
+                                VISIT WEBSITE
+                              </a>
+                            )}
+                            <a
+                              href={project.github_url || "#"}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="bg-white dark:bg-gray-600 border border-gray-300 dark:border-gray-500 text-gray-700 dark:text-gray-300 px-6 py-2.5 rounded-lg font-medium text-sm hover:bg-gray-50 dark:hover:bg-gray-500 transition-colors flex items-center gap-2"
+                            >
+                              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                              </svg>
+                              EDIT PROJECT
+                            </a>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {/* Pagination */}
+                {!loading && !error && projects.length > 0 && (
+                  <div className="flex justify-center items-center mt-8 gap-2">
+                    <button className="w-10 h-10 flex items-center justify-center rounded-lg border border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+                      </svg>
+                    </button>
+                    <span className="w-10 h-10 flex items-center justify-center rounded-lg bg-primary text-white text-sm font-medium">
+                      1
+                    </span>
+                    <button className="w-10 h-10 flex items-center justify-center rounded-lg border border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                      </svg>
+                    </button>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* Quick Stats */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+              <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Total Projects</p>
+                    <p className="text-2xl font-bold text-gray-900 dark:text-white mt-1">
+                      {loading ? "..." : projects.length}
+                    </p>
+                  </div>
+                  <div className="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-lg flex items-center justify-center">
+                    <svg className="w-6 h-6 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+
+              <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Active Sites</p>
+                    <p className="text-2xl font-bold text-gray-900 dark:text-white mt-1">
+                      {loading ? "..." : projects.filter(p => p.project_url).length}
+                    </p>
+                  </div>
+                  <div className="w-12 h-12 bg-green-100 dark:bg-green-900/30 rounded-lg flex items-center justify-center">
+                    <svg className="w-6 h-6 text-green-600 dark:text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+
+              <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-sm font-medium text-gray-600 dark:text-gray-400">In Draft</p>
+                    <p className="text-2xl font-bold text-gray-900 dark:text-white mt-1">0</p>
+                  </div>
+                  <div className="w-12 h-12 bg-orange-100 dark:bg-orange-900/30 rounded-lg flex items-center justify-center">
+                    <svg className="w-6 h-6 text-orange-600 dark:text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
-
-          {loading ? (
-            <div className="flex justify-center items-center h-40">
-              <div className="w-10 h-10 border-4 border-purple-500 border-t-transparent rounded-full animate-spin"></div>
-              <span className="ml-4 text-gray-500">Loading projects...</span>
-            </div>
-          ) : error ? (
-            <div className="text-red-500 text-center p-4 bg-red-50 rounded-lg">
-              {error}
-            </div>
-          ) : projects.length === 0 ? (
-            // Show static demo projects if no projects
-            <div className="space-y-4">
-              {demoProjects.map((demoProject) => (
-                <div
-                  key={demoProject.id}
-                  className="flex items-start gap-4 bg-white rounded-lg shadow-sm border border-gray-200 p-4"
-                >
-                  <img
-                    src={demoProject.thumbnail}
-                    alt="Site Preview"
-                    className="w-48 h-28 object-cover rounded-lg border border-gray-200 flex-shrink-0"
-                  />
-                  <div className="flex-1 min-w-0">
-                    <div className="font-semibold text-base text-gray-900 mb-1">
-                      {demoProject.name}
-                    </div>
-                    <div className="text-gray-600 text-sm mb-1 truncate">
-                      {demoProject.project_url}
-                    </div>
-                    <div className="text-gray-500 text-xs mb-3">
-                      Website trial expires on{" "}
-                      <span className="font-medium">Sep 3, 2025</span>
-                    </div>
-                    <div className="flex gap-3">
-                      <a
-                        href={demoProject.project_url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="bg-purple-600 hover:bg-purple-700 text-white px-5 py-1.5 rounded-md font-medium text-sm transition-colors"
-                      >
-                        WEBSITE
-                      </a>
-                      <a
-                        href={demoProject.github_url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="bg-white border border-gray-300 text-gray-700 px-5 py-1.5 rounded-md font-medium text-sm hover:bg-gray-50 transition-colors"
-                      >
-                        EDIT
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <div className="space-y-4">
-              {projects.map((project) => (
-                <div
-                  key={project.id}
-                  className="flex items-start gap-4 bg-white rounded-lg shadow-sm border border-gray-200 p-4"
-                >
-                  <img
-                    src={
-                      project.thumbnail ||
-                      "https://via.placeholder.com/200x120.png?text=No+Preview"
-                    }
-                    alt="Site Preview"
-                    className="w-48 h-28 object-cover rounded-lg border border-gray-200 flex-shrink-0"
-                  />
-                  <div className="flex-1 min-w-0">
-                    <div className="font-semibold text-base text-gray-900 mb-1">
-                      {project.name || "Your Site Title"}
-                    </div>
-                    <div className="text-gray-600 text-sm mb-1 truncate">
-                      {project.project_url ||
-                        "bronze-chinchilla-t6d8.squarespace.com"}
-                    </div>
-                    <div className="text-gray-500 text-xs mb-3">
-                      Website trial expires on{" "}
-                      <span className="font-medium">Sep 3, 2025</span>
-                    </div>
-                    <div className="flex gap-3">
-                      {project.project_url && (
-                        <a
-                          href={project.project_url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="bg-purple-600 hover:bg-purple-700 text-white px-5 py-1.5 rounded-md font-medium text-sm transition-colors"
-                        >
-                          WEBSITE
-                        </a>
-                      )}
-                      <a
-                        href={project.github_url || "#"}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="bg-white border border-gray-300 text-gray-700 px-5 py-1.5 rounded-md font-medium text-sm hover:bg-gray-50 transition-colors"
-                      >
-                        EDIT
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-
-          {/* Pagination */}
-          {!loading && !error && projects.length > 0 && (
-            <div className="flex justify-center items-center mt-8 gap-2">
-              <button className="w-8 h-8 flex items-center justify-center rounded-full border border-gray-300 text-gray-600 hover:bg-gray-50 transition-colors">
-                &lt;
-              </button>
-              <span className="w-8 h-8 flex items-center justify-center rounded-full bg-gray-900 text-white text-sm font-medium">
-                1
-              </span>
-              <button className="w-8 h-8 flex items-center justify-center rounded-full border border-gray-300 text-gray-600 hover:bg-gray-50 transition-colors">
-                &gt;
-              </button>
-            </div>
-          )}
         </div>
       </div>
+
+      <CrevoFooter />
     </div>
   );
 };

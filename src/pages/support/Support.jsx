@@ -8,15 +8,27 @@ import GlassBG from "../../components/glass/GlassBG";
 import Contact from "./Contact";
 import CrevoFooter from "../../components/footer/Footer";
 
-function ErrorBoundary({ children, fallback }) {
-  const [hasError, setHasError] = React.useState(false);
-  return hasError
-    ? fallback || (
-        <div className="text-red-600 text-center py-4">
+class ErrorBoundary extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = { hasError: false };
+  }
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+  componentDidCatch(error, info) {
+    console.error("ErrorBoundary caught:", error, info);
+  }
+  render() {
+    if (this.state.hasError) {
+      return this.props.fallback || (
+        <div className="text-red-600 dark:text-red-400 text-center py-4 transition-colors duration-300">
           Something went wrong.
         </div>
-      )
-    : React.cloneElement(children, { onError: () => setHasError(true) });
+      );
+    }
+    return this.props.children;
+  }
 }
 
 const Support = () => {
@@ -73,50 +85,49 @@ const Support = () => {
   const displayedFAQs = showAllFAQs ? faqItems : faqItems.slice(0, 3);
 
   return (
-    <div className="relative min-h-0 md:min-h-screen flex flex-col sm:pt-10 md:pt-25 lg:pt-20 pt-25">
+    <div className="relative min-h-0 md:min-h-screen flex flex-col sm:pt-10 md:pt-25 lg:pt-20 pt-25 bg-white dark:bg-gray-900 transition-colors duration-300">
       {/* Header Section */}
-      <div className="text-center py-4 sm:py-6 md:py-10 lg:py-12 xl:py-16 px-4 sm:px-6 lg:px-8">
-        <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-5xl font-title font-bold text-accent mb-3 sm:mb-4 md:mb-5 tracking-tight drop-shadow-lg">
+      <div className="text-center py-4 sm:py-6 md:py-10 lg:py-12 xl:py-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-white to-gray-50 dark:from-gray-900 dark:to-gray-800 transition-colors duration-300">
+        <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-5xl font-title font-bold text-gray-800 dark:text-white mb-3 sm:mb-4 md:mb-5 tracking-tight drop-shadow-lg dark:drop-shadow-gray-900 transition-colors duration-300">
           Frequently Asked Questions
         </h1>
-        <p className="text-xs sm:text-sm md:text-base lg:text-lg text-gray-700 max-w-full sm:max-w-lg md:max-w-xl lg:max-w-2xl xl:max-w-3xl mx-auto mb-4 sm:mb-5 md:mb-6 font-desc leading-relaxed px-2 sm:px-4">
+        <p className="text-xs sm:text-sm md:text-base lg:text-lg text-gray-700 dark:text-gray-300 max-w-full sm:max-w-lg md:max-w-xl lg:max-w-2xl xl:max-w-3xl mx-auto mb-4 sm:mb-5 md:mb-6 font-desc leading-relaxed px-2 sm:px-4 transition-colors duration-300">
           Find answers to common questions about Crevo templates and getting
           started.
         </p>
 
         {/* Quick Stats - Hidden on mobile, visible on tablet+ */}
         <div className="hidden sm:flex flex-wrap justify-center gap-4 md:gap-6 lg:gap-8 mt-6 md:mt-8">
-  {/* Card 1 */}
-  <div className="bg-white/50 backdrop-blur-md rounded-xl px-6 py-5 shadow-lg transform transition duration-500 hover:scale-105 hover:shadow-2xl animate-fadeIn w-36 sm:w-40 md:w-44 lg:w-48">
-    <div className="text-2xl md:text-3xl lg:text-4xl font-extrabold text-purple-600 text-center">
-      {faqItems.length}+
-    </div>
-    <div className="text-sm md:text-base text-gray-700 mt-2 text-center tracking-wide">
-      FAQs
-    </div>
-  </div>
+          {/* Card 1 */}
+          <div className="bg-white/50 dark:bg-gray-800/70 backdrop-blur-md rounded-xl px-6 py-5 shadow-lg dark:shadow-gray-900/50 transform transition duration-500 hover:scale-105 hover:shadow-2xl dark:hover:shadow-purple-900/30 animate-fadeIn w-36 sm:w-40 md:w-44 lg:w-48 border border-gray-100 dark:border-gray-700/50 hover:border-purple-200 dark:hover:border-purple-500/30 transition-all duration-300">
+            <div className="text-2xl md:text-3xl lg:text-4xl font-extrabold text-purple-600 dark:text-purple-400 text-center transition-colors duration-300">
+              {faqItems.length}+
+            </div>
+            <div className="text-sm md:text-base text-gray-700 dark:text-gray-300 mt-2 text-center tracking-wide transition-colors duration-300">
+              FAQs
+            </div>
+          </div>
 
-  {/* Card 2 */}
-  <div className="bg-white/50 backdrop-blur-md rounded-xl px-6 py-5 shadow-lg transform transition duration-500 hover:scale-105 hover:shadow-2xl animate-fadeIn delay-150 w-36 sm:w-40 md:w-44 lg:w-48">
-    <div className="text-2xl md:text-3xl lg:text-4xl font-extrabold text-purple-600 text-center">
-      24/7
-    </div>
-    <div className="text-sm md:text-base text-gray-700 mt-2 text-center tracking-wide">
-      Support
-    </div>
-  </div>
+          {/* Card 2 */}
+          <div className="bg-white/50 dark:bg-gray-800/70 backdrop-blur-md rounded-xl px-6 py-5 shadow-lg dark:shadow-gray-900/50 transform transition duration-500 hover:scale-105 hover:shadow-2xl dark:hover:shadow-purple-900/30 animate-fadeIn delay-150 w-36 sm:w-40 md:w-44 lg:w-48 border border-gray-100 dark:border-gray-700/50 hover:border-purple-200 dark:hover:border-purple-500/30 transition-all duration-300">
+            <div className="text-2xl md:text-3xl lg:text-4xl font-extrabold text-purple-600 dark:text-purple-400 text-center transition-colors duration-300">
+              24/7
+            </div>
+            <div className="text-sm md:text-base text-gray-700 dark:text-gray-300 mt-2 text-center tracking-wide transition-colors duration-300">
+              Support
+            </div>
+          </div>
 
-  {/* Card 3 */}
-  <div className="bg-white/50 backdrop-blur-md rounded-xl px-6 py-5 shadow-lg transform transition duration-500 hover:scale-105 hover:shadow-2xl animate-fadeIn delay-300 w-36 sm:w-40 md:w-44 lg:w-48">
-    <div className="text-2xl md:text-3xl lg:text-4xl font-extrabold text-purple-600 text-center">
-      ASAP
-    </div>
-    <div className="text-sm md:text-base text-gray-700 mt-2 text-center tracking-wide">
-      Response Time
-    </div>
-  </div>
-</div>
-
+          {/* Card 3 */}
+          <div className="bg-white/50 dark:bg-gray-800/70 backdrop-blur-md rounded-xl px-6 py-5 shadow-lg dark:shadow-gray-900/50 transform transition duration-500 hover:scale-105 hover:shadow-2xl dark:hover:shadow-purple-900/30 animate-fadeIn delay-300 w-36 sm:w-40 md:w-44 lg:w-48 border border-gray-100 dark:border-gray-700/50 hover:border-purple-200 dark:hover:border-purple-500/30 transition-all duration-300">
+            <div className="text-2xl md:text-3xl lg:text-4xl font-extrabold text-purple-600 dark:text-purple-400 text-center transition-colors duration-300">
+              ASAP
+            </div>
+            <div className="text-sm md:text-base text-gray-700 dark:text-gray-300 mt-2 text-center tracking-wide transition-colors duration-300">
+              Response Time
+            </div>
+          </div>
+        </div>
       </div>
 
       {/* FAQ Section */}
@@ -127,10 +138,10 @@ const Support = () => {
             {/* <input
               type="text"
               placeholder="Search FAQs..."
-              className="w-full px-4 sm:px-5 md:px-6 py-3 sm:py-3.5 md:py-4 text-sm sm:text-base bg-white/80 backdrop-blur-sm border border-gray-200 rounded-full shadow-md focus:outline-none focus:ring-2 focus:ring-purple-400 focus:border-transparent transition-all duration-300"
+              className="w-full px-4 sm:px-5 md:px-6 py-3 sm:py-3.5 md:py-4 text-sm sm:text-base bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm border border-gray-200 dark:border-gray-600 rounded-full shadow-md focus:outline-none focus:ring-2 focus:ring-purple-400 dark:focus:ring-purple-500 focus:border-transparent transition-all duration-300 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400"
             />
             <svg
-              className="absolute right-4 sm:right-5 md:right-6 top-1/2 -translate-y-1/2 w-5 h-5 sm:w-6 sm:h-6 text-gray-400"
+              className="absolute right-4 sm:right-5 md:right-6 top-1/2 -translate-y-1/2 w-5 h-5 sm:w-6 sm:h-6 text-gray-400 dark:text-gray-500"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -149,23 +160,23 @@ const Support = () => {
         {displayedFAQs.map((item, index) => (
           <div
             key={item.id}
-            className="bg-white bg-opacity-80 backdrop-blur-sm rounded-xl sm:rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 border-l-4 sm:border-l-6 md:border-l-8 border-primary animate-fade-in"
+            className="bg-white dark:bg-gray-800 bg-opacity-80 dark:bg-opacity-80 backdrop-blur-sm rounded-xl sm:rounded-2xl shadow-md dark:shadow-gray-900/50 hover:shadow-xl dark:hover:shadow-gray-800/50 transition-all duration-300 border-l-4 sm:border-l-6 md:border-l-8 border-purple-500 dark:border-purple-400 animate-fade-in"
             style={{ animationDelay: `${index * 100}ms` }}
           >
             <button
               onClick={() => toggleItem(item.id)}
-              className="w-full px-3 sm:px-4 md:px-5 lg:px-6 xl:px-8 py-3 sm:py-4 md:py-5 lg:py-6 text-left flex items-start sm:items-center justify-between hover:bg-white hover:bg-opacity-50 rounded-xl sm:rounded-2xl transition-all duration-200 group"
+              className="w-full px-3 sm:px-4 md:px-5 lg:px-6 xl:px-8 py-3 sm:py-4 md:py-5 lg:py-6 text-left flex items-start sm:items-center justify-between hover:bg-white dark:hover:bg-gray-700 hover:bg-opacity-50 dark:hover:bg-opacity-50 rounded-xl sm:rounded-2xl transition-all duration-200 group"
               aria-expanded={openItems.has(item.id)}
               aria-controls={`faq-answer-${item.id}`}
             >
-              <span className="text-xs sm:text-sm md:text-base lg:text-lg font-medium text-gray-800 pr-3 sm:pr-4 leading-snug sm:leading-normal group-hover:text-purple-700 transition-colors duration-200">
+              <span className="text-xs sm:text-sm md:text-base lg:text-lg font-medium text-gray-800 dark:text-gray-200 pr-3 sm:pr-4 leading-snug sm:leading-normal group-hover:text-purple-700 dark:group-hover:text-purple-300 transition-colors duration-200">
                 {item.question}
               </span>
-              <div className="flex-shrink-0 w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 bg-purple-100 rounded-full flex items-center justify-center transition-all duration-200 group-hover:bg-purple-200 group-hover:scale-110">
+              <div className="flex-shrink-0 w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 bg-purple-100 dark:bg-purple-900/50 rounded-full flex items-center justify-center transition-all duration-200 group-hover:bg-purple-200 dark:group-hover:bg-purple-800 group-hover:scale-110">
                 {openItems.has(item.id) ? (
-                  <Minus className="w-3 h-3 sm:w-4 sm:h-4 md:w-5 md:h-5 text-purple-600" />
+                  <Minus className="w-3 h-3 sm:w-4 sm:h-4 md:w-5 md:h-5 text-purple-600 dark:text-purple-400" />
                 ) : (
-                  <Plus className="w-3 h-3 sm:w-4 sm:h-4 md:w-5 md:h-5 text-purple-600" />
+                  <Plus className="w-3 h-3 sm:w-4 sm:h-4 md:w-5 md:h-5 text-purple-600 dark:text-purple-400" />
                 )}
               </div>
             </button>
@@ -178,7 +189,7 @@ const Support = () => {
               }`}
             >
               <div className="px-3 sm:px-4 md:px-5 lg:px-6 xl:px-8 pb-3 sm:pb-4 md:pb-5 lg:pb-6 pt-1 sm:pt-2">
-                <p className="text-xs sm:text-sm md:text-base text-gray-700 leading-relaxed">
+                <p className="text-xs sm:text-sm md:text-base text-gray-700 dark:text-gray-300 leading-relaxed transition-colors duration-300">
                   {item.answer}
                 </p>
               </div>
@@ -191,7 +202,7 @@ const Support = () => {
           <div className="flex justify-center mt-4 sm:mt-6 md:hidden">
             <button
               onClick={() => setShowAllFAQs(!showAllFAQs)}
-              className="px-6 py-2.5 bg-purple-600 text-white text-sm font-medium rounded-full shadow-md hover:bg-purple-700 hover:shadow-lg transition-all duration-300 flex items-center gap-2"
+              className="px-6 py-2.5 bg-purple-600 dark:bg-purple-700 text-white text-sm font-medium rounded-full shadow-md hover:bg-purple-700 dark:hover:bg-purple-600 hover:shadow-lg transition-all duration-300 flex items-center gap-2"
             >
               {showAllFAQs ? (
                 <>
@@ -214,23 +225,23 @@ const Support = () => {
             {faqItems.slice(3).map((item, index) => (
               <div
                 key={item.id}
-                className="bg-white bg-opacity-80 backdrop-blur-sm rounded-xl sm:rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 border-l-4 sm:border-l-6 md:border-l-8 border-primary mt-3 sm:mt-4 animate-fade-in"
+                className="bg-white dark:bg-gray-800 bg-opacity-80 dark:bg-opacity-80 backdrop-blur-sm rounded-xl sm:rounded-2xl shadow-md dark:shadow-gray-900/50 hover:shadow-xl dark:hover:shadow-gray-800/50 transition-all duration-300 border-l-4 sm:border-l-6 md:border-l-8 border-purple-500 dark:border-purple-400 mt-3 sm:mt-4 animate-fade-in"
                 style={{ animationDelay: `${(index + 3) * 100}ms` }}
               >
                 <button
                   onClick={() => toggleItem(item.id)}
-                  className="w-full px-3 sm:px-4 md:px-5 lg:px-6 xl:px-8 py-3 sm:py-4 md:py-5 lg:py-6 text-left flex items-start sm:items-center justify-between hover:bg-white hover:bg-opacity-50 rounded-xl sm:rounded-2xl transition-all duration-200 group"
+                  className="w-full px-3 sm:px-4 md:px-5 lg:px-6 xl:px-8 py-3 sm:py-4 md:py-5 lg:py-6 text-left flex items-start sm:items-center justify-between hover:bg-white dark:hover:bg-gray-700 hover:bg-opacity-50 dark:hover:bg-opacity-50 rounded-xl sm:rounded-2xl transition-all duration-200 group"
                   aria-expanded={openItems.has(item.id)}
                   aria-controls={`faq-answer-${item.id}`}
                 >
-                  <span className="text-xs sm:text-sm md:text-base lg:text-lg font-medium text-gray-800 pr-3 sm:pr-4 leading-snug sm:leading-normal group-hover:text-purple-700 transition-colors duration-200">
+                  <span className="text-xs sm:text-sm md:text-base lg:text-lg font-medium text-gray-800 dark:text-gray-200 pr-3 sm:pr-4 leading-snug sm:leading-normal group-hover:text-purple-700 dark:group-hover:text-purple-300 transition-colors duration-200">
                     {item.question}
                   </span>
-                  <div className="flex-shrink-0 w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 bg-purple-100 rounded-full flex items-center justify-center transition-all duration-200 group-hover:bg-purple-200 group-hover:scale-110">
+                  <div className="flex-shrink-0 w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 bg-purple-100 dark:bg-purple-900/50 rounded-full flex items-center justify-center transition-all duration-200 group-hover:bg-purple-200 dark:group-hover:bg-purple-800 group-hover:scale-110">
                     {openItems.has(item.id) ? (
-                      <Minus className="w-3 h-3 sm:w-4 sm:h-4 md:w-5 md:h-5 text-purple-600" />
+                      <Minus className="w-3 h-3 sm:w-4 sm:h-4 md:w-5 md:h-5 text-purple-600 dark:text-purple-400" />
                     ) : (
-                      <Plus className="w-3 h-3 sm:w-4 sm:h-4 md:w-5 md:h-5 text-purple-600" />
+                      <Plus className="w-3 h-3 sm:w-4 sm:h-4 md:w-5 md:h-5 text-purple-600 dark:text-purple-400" />
                     )}
                   </div>
                 </button>
@@ -243,7 +254,7 @@ const Support = () => {
                   }`}
                 >
                   <div className="px-3 sm:px-4 md:px-5 lg:px-6 xl:px-8 pb-3 sm:pb-4 md:pb-5 lg:pb-6 pt-1 sm:pt-2">
-                    <p className="text-xs sm:text-sm md:text-base text-gray-700 leading-relaxed">
+                    <p className="text-xs sm:text-sm md:text-base text-gray-700 dark:text-gray-300 leading-relaxed transition-colors duration-300">
                       {item.answer}
                     </p>
                   </div>
@@ -255,12 +266,12 @@ const Support = () => {
       </div>
 
       {/* Still Have Questions Section */}
-      <div className="bg-gradient-to-r from-purple-100 to-blue-100 py-8 sm:py-10 md:py-12 lg:py-16 px-4 sm:px-6 lg:px-8 mb-8 sm:mb-10 md:mb-12">
+      <div className="bg-gradient-to-r from-purple-100 to-blue-100 dark:from-purple-900/20 dark:to-blue-900/20 py-8 sm:py-10 md:py-12 lg:py-16 px-4 sm:px-6 lg:px-8 mb-8 sm:mb-10 md:mb-12 transition-colors duration-300">
         <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-gray-800 mb-3 sm:mb-4">
+          <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-gray-800 dark:text-white mb-3 sm:mb-4 transition-colors duration-300">
             Still Have Questions?
           </h2>
-          <p className="text-xs sm:text-sm md:text-base lg:text-lg text-gray-700 mb-4 sm:mb-6 md:mb-8 max-w-2xl mx-auto px-4">
+          <p className="text-xs sm:text-sm md:text-base lg:text-lg text-gray-700 dark:text-gray-300 mb-4 sm:mb-6 md:mb-8 max-w-2xl mx-auto px-4 transition-colors duration-300">
             Our support team is here to help you with any questions or concerns
             you may have.
           </p>
@@ -274,7 +285,7 @@ const Support = () => {
       <div className="w-full px-2 sm:px-4 lg:px-6 xl:px-8 my-6 sm:my-8 md:my-10">
         <ErrorBoundary
           fallback={
-            <div className="text-red-600 text-center py-4 px-4 text-sm sm:text-base">
+            <div className="text-red-600 dark:text-red-400 text-center py-4 px-4 text-sm sm:text-base transition-colors duration-300">
               Contact form failed to load. Please refresh or try again later.
             </div>
           }
@@ -287,7 +298,7 @@ const Support = () => {
       <ErrorBoundary
         fallback={
           <div className="fixed bottom-3 right-3 sm:bottom-4 sm:right-4 md:bottom-6 md:right-6 z-50">
-            <div className="bg-red-100 text-red-700 rounded-lg px-3 sm:px-4 py-2 shadow text-xs sm:text-sm">
+            <div className="bg-red-100 dark:bg-red-900/20 text-red-700 dark:text-red-400 rounded-lg px-3 sm:px-4 py-2 shadow text-xs sm:text-sm transition-colors duration-300">
               ChatBot unavailable
             </div>
           </div>

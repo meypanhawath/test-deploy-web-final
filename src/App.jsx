@@ -12,9 +12,6 @@ import About from "./pages/about/About";
 // import TestPage from "./pages/Test/TestPage";
 import PageNotFound from "./pages/notFoundPage/PageNotFound";
 import ProtectedRoute from "./routes/ProtectedRoute";
-
-// New import for Portfolio Editor
-// import Editor from "./pages/Editor";
 import UserDashboard from "./pages/dashboard/UserDashboard";
 import Draft from "./pages/dashboard/Draft";
 import Asset from "./pages/dashboard/Asset";
@@ -28,7 +25,7 @@ import { PortfolioProvider } from "./contexts/PortfolioContext";
 function App() {
   return (
     <Router>
-      <div className="bg-smoke min-h-screen">
+      <div className="min-h-screen bg-white dark:bg-gray-900 transition-colors duration-300">
         <Navbar />
         <PortfolioProvider>
           <Routes>

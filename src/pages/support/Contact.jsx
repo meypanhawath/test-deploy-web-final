@@ -92,20 +92,12 @@ const Contact = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-gradient-to-br from-white via-blue-50 to-blue-100">
+    <div className="min-h-screen flex flex-col bg-gradient-to-br from-white via-blue-50 to-blue-100 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 transition-colors duration-300">
       {/* Header Section */}
       <div className="text-center py-6 sm:py-8 md:py-10 px-4 sm:px-6 md:px-8">
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-title font-bold text-accent mb-3 sm:mb-4 tracking-tight drop-shadow-lg">
+        <h1 className="text-3xl sm:text-4xl md:text-5xl font-title font-bold text-gray-800 dark:text-white mb-3 sm:mb-4 tracking-tight drop-shadow-lg dark:drop-shadow-gray-900 transition-colors duration-300">
           Contact Us
         </h1>
-        <p className="text-sm sm:text-base md:text-lg text-gray-700 max-w-2xl mx-auto mb-4 sm:mb-6 font-desc leading-relaxed">
-          Still have questions? We're here to help!
-          <br />
-          Get in touch with our support team.
-        </p>
-        <PrimaryBtn className="mt-2 text-sm sm:text-base">
-          CHECK OUT OUR FAQs
-        </PrimaryBtn>
       </div>
 
       {/* Glass Card Wrapper */}
@@ -117,22 +109,22 @@ const Contact = () => {
               <img
                 src={Support}
                 alt="Support"
-                className="w-full h-auto object-contain"
+                className="w-full h-auto object-contain filter dark:brightness-90 dark:contrast-110 transition-all duration-300"
               />
             </div>
           </div>
 
           {/* RIGHT SIDE - Contact Form */}
-          <div className="flex-1 w-full max-w-md bg-white/80 rounded-xl shadow-xl p-4 sm:p-6 md:p-8">
+          <div className="flex-1 w-full max-w-md bg-white/80 dark:bg-gray-800/80 backdrop-blur-lg rounded-xl shadow-xl dark:shadow-gray-900/50 p-4 sm:p-6 md:p-8 border border-white/50 dark:border-gray-700/50 transition-all duration-300">
             <div className="text-center mb-6 sm:mb-8">
               <div className="w-16 sm:w-20 h-10 sm:h-12 mx-auto mb-3 sm:mb-4">
                 <img
                   src={Logo}
                   alt="Logo"
-                  className="w-full h-full object-contain"
+                  className="w-full h-full object-contain filter dark:invert dark:brightness-0 dark:hue-rotate-180 transition-all duration-300"
                 />
               </div>
-              <h2 className="text-lg sm:text-xl md:text-2xl font-disc text-gray-800 font-semibold leading-tight drop-shadow-lg">
+              <h2 className="text-lg sm:text-xl md:text-2xl font-disc text-gray-800 dark:text-white font-semibold leading-tight drop-shadow-lg dark:drop-shadow-gray-900 transition-colors duration-300">
                 Feel Free To Share Your Concern!
               </h2>
             </div>
@@ -146,12 +138,12 @@ const Contact = () => {
             >
               <div aria-live="polite" className="min-h-[44px]">
                 {errorMsg && (
-                  <div className="text-red-600 text-xs sm:text-sm text-center font-semibold bg-red-50 border border-red-200 rounded-lg py-2 px-3">
+                  <div className="text-red-600 dark:text-red-400 text-xs sm:text-sm text-center font-semibold bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg py-2 px-3 transition-colors duration-300">
                     {errorMsg}
                   </div>
                 )}
                 {successMsg && (
-                  <div className="text-green-700 text-xs sm:text-sm text-center font-semibold bg-green-50 border border-green-200 rounded-lg py-2 px-3">
+                  <div className="text-green-700 dark:text-green-400 text-xs sm:text-sm text-center font-semibold bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg py-2 px-3 transition-colors duration-300">
                     {successMsg}
                   </div>
                 )}
@@ -161,10 +153,10 @@ const Contact = () => {
               <div>
                 <label
                   htmlFor="username"
-                  className="block text-gray-700 font-disc mb-1 sm:mb-2 text-xs sm:text-sm md:text-base font-semibold"
+                  className="block text-gray-700 dark:text-gray-300 font-disc mb-1 sm:mb-2 text-xs sm:text-sm md:text-base font-semibold transition-colors duration-300"
                 >
                   Username{" "}
-                  <span className="text-gray-500 text-opacity-60">
+                  <span className="text-gray-500 dark:text-gray-400 text-opacity-60 transition-colors duration-300">
                     (required)
                   </span>
                 </label>
@@ -175,8 +167,10 @@ const Contact = () => {
                   value={formData.username}
                   onChange={handleChange}
                   placeholder="Enter username"
-                  className={`w-full px-3 sm:px-4 py-2 sm:py-3 bg-white/60 border rounded-lg focus:outline-none focus:border-accent text-gray-700 text-xs sm:text-sm md:text-base transition-all duration-300 ${
-                    fieldErrors.username ? "border-red-400" : "border-gray-300"
+                  className={`w-full px-3 sm:px-4 py-2 sm:py-3 bg-white/60 dark:bg-gray-700/60 border rounded-lg focus:outline-none focus:border-purple-500 dark:focus:border-purple-400 text-gray-700 dark:text-white text-xs sm:text-sm md:text-base transition-all duration-300 placeholder-gray-500 dark:placeholder-gray-400 ${
+                    fieldErrors.username
+                      ? "border-red-400 dark:border-red-500"
+                      : "border-gray-300 dark:border-gray-600"
                   }`}
                   required
                   disabled={isSubmitting}
@@ -186,7 +180,7 @@ const Contact = () => {
                   }
                 />
                 {fieldErrors.username && (
-                  <div id="err-username" className="text-red-600 text-xs mt-1">
+                  <div id="err-username" className="text-red-600 dark:text-red-400 text-xs mt-1 transition-colors duration-300">
                     {fieldErrors.username}
                   </div>
                 )}
@@ -196,10 +190,10 @@ const Contact = () => {
               <div>
                 <label
                   htmlFor="email"
-                  className="block text-gray-700 font-disc mb-1 sm:mb-2 text-xs sm:text-sm md:text-base font-semibold"
+                  className="block text-gray-700 dark:text-gray-300 font-disc mb-1 sm:mb-2 text-xs sm:text-sm md:text-base font-semibold transition-colors duration-300"
                 >
                   Email{" "}
-                  <span className="text-gray-500 text-opacity-60">
+                  <span className="text-gray-500 dark:text-gray-400 text-opacity-60 transition-colors duration-300">
                     (required)
                   </span>
                 </label>
@@ -210,8 +204,10 @@ const Contact = () => {
                   value={formData.email}
                   onChange={handleChange}
                   placeholder="Enter email"
-                  className={`w-full px-3 sm:px-4 py-2 sm:py-3 bg-white/60 border rounded-lg focus:outline-none focus:border-accent text-gray-700 text-xs sm:text-sm md:text-base transition-all duration-300 ${
-                    fieldErrors.email ? "border-red-400" : "border-gray-300"
+                  className={`w-full px-3 sm:px-4 py-2 sm:py-3 bg-white/60 dark:bg-gray-700/60 border rounded-lg focus:outline-none focus:border-purple-500 dark:focus:border-purple-400 text-gray-700 dark:text-white text-xs sm:text-sm md:text-base transition-all duration-300 placeholder-gray-500 dark:placeholder-gray-400 ${
+                    fieldErrors.email
+                      ? "border-red-400 dark:border-red-500"
+                      : "border-gray-300 dark:border-gray-600"
                   }`}
                   required
                   disabled={isSubmitting}
@@ -219,7 +215,7 @@ const Contact = () => {
                   aria-describedby={fieldErrors.email ? "err-email" : undefined}
                 />
                 {fieldErrors.email && (
-                  <div id="err-email" className="text-red-600 text-xs mt-1">
+                  <div id="err-email" className="text-red-600 dark:text-red-400 text-xs mt-1 transition-colors duration-300">
                     {fieldErrors.email}
                   </div>
                 )}
@@ -229,10 +225,10 @@ const Contact = () => {
               <div>
                 <label
                   htmlFor="message"
-                  className="block text-gray-700 font-disc text-xs sm:text-sm md:text-base font-semibold"
+                  className="block text-gray-700 dark:text-gray-300 font-disc text-xs sm:text-sm md:text-base font-semibold transition-colors duration-300"
                 >
                   Message{" "}
-                  <span className="text-gray-500 text-opacity-60">
+                  <span className="text-gray-500 dark:text-gray-400 text-opacity-60 transition-colors duration-300">
                     (required)
                   </span>
                 </label>
@@ -243,8 +239,10 @@ const Contact = () => {
                   onChange={handleChange}
                   placeholder="Message"
                   rows={4}
-                  className={`w-full mt-1 sm:mt-2 px-3 sm:px-4 py-2 sm:py-3 bg-white/60 border rounded-lg focus:outline-none focus:border-accent focus:bg-white/80 text-gray-700 text-xs sm:text-sm md:text-base resize-none transition-all duration-300 ${
-                    fieldErrors.message ? "border-red-400" : "border-gray-300"
+                  className={`w-full mt-1 sm:mt-2 px-3 sm:px-4 py-2 sm:py-3 bg-white/60 dark:bg-gray-700/60 border rounded-lg focus:outline-none focus:border-purple-500 dark:focus:border-purple-400 focus:bg-white/80 dark:focus:bg-gray-700/80 text-gray-700 dark:text-white text-xs sm:text-sm md:text-base resize-none transition-all duration-300 placeholder-gray-500 dark:placeholder-gray-400 ${
+                    fieldErrors.message
+                      ? "border-red-400 dark:border-red-500"
+                      : "border-gray-300 dark:border-gray-600"
                   }`}
                   required
                   disabled={isSubmitting}
@@ -254,7 +252,7 @@ const Contact = () => {
                   }
                 />
                 {fieldErrors.message && (
-                  <div id="err-message" className="text-red-600 text-xs mt-1">
+                  <div id="err-message" className="text-red-600 dark:text-red-400 text-xs mt-1 transition-colors duration-300">
                     {fieldErrors.message}
                   </div>
                 )}
@@ -265,7 +263,7 @@ const Contact = () => {
                 <PrimaryBtn
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full py-2 sm:py-3 text-xs sm:text-sm md:text-lg rounded-lg font-semibold disabled:opacity-60 disabled:cursor-not-allowed"
+                  className="w-full py-2 sm:py-3 text-xs sm:text-sm md:text-lg rounded-lg font-semibold disabled:opacity-60 disabled:cursor-not-allowed transition-all duration-300"
                 >
                   {isSubmitting ? "Sending..." : "Send"}
                 </PrimaryBtn>
