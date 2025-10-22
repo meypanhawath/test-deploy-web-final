@@ -1,43 +1,46 @@
 import { useState, useEffect } from 'react';
 import { Star } from 'lucide-react';
 
-import yanut from '../../assets/Yanut.png';
+import yanut from '../../assets/yanut1.jpg';
 import endy from '../../assets/Endy.png';
-import nit from '../../assets/cher.png';
+import nit from '../../assets/sreynit.jpg';
+import neang from '../../assets/sreyneang.jpg';
+import seyha from '../../assets/seyha2.jpg';
+import ratana from '../../assets/ratana.jpg';
 
 const testimonials = [
   {
     img: yanut,
-    name: "Elon Mask",
-    role: "CEO of Tesla & SpaceX",
+    name: "Seoung Yanut",
+    role: "Photographer",
     text: `"Crevo made my portfolio look world-class for free. Truly impressive."`,
   },
   {
     img: endy,
-    name: "Creed Bratton",
-    role: "Quality Assurance",
+    name: "Ong Endy",
+    role: "Freelance Developer",
     text: `"Sleek, fast, and effortless. My site looks more professional than ever."`,
   },
   {
     img: nit,
-    name: "Xavier Wilson",
-    role: "Supportive Uncle & Advisor",
+    name: "Hiem Sreynit",
+    role: "Graphic Designer",
     text: `"Modern design and easy setup. I'm blown away by the quality!"`,
   },
   {
-    img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop",
-    name: "John Doe",
+    img: neang,
+    name: "Moung Meyneang",
     role: "UI Designer",
     text: `"Elevated my portfolio for free. A game-changer."`,
   },
   {
-    img: "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=200&h=200&fit=crop",
-    name: "Sarah Chen",
+    img: seyha,
+    name: "Theoun Seyha",
     role: "Creative Director",
     text: `"The templates are stunning and so professional. Absolutely love it!"`
   },
   {
-    img: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&h=200&fit=crop",
+    img: ratana,
     name: "Marcus Johnson",
     role: "UX Designer",
     text: `"Incredibly intuitive platform. My portfolio has never looked better."`
@@ -177,7 +180,7 @@ const Testimony = () => {
                     <img
                       src={item.img}
                       alt={item.name}
-                      className="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover shadow-md border-2 border-white dark:border-gray-700 transition-colors duration-300"
+                      className="w-50 h-50 sm:w-40 sm:h-40 rounded-full object-cover shadow-md border-2 border-white dark:border-gray-700 transition-colors duration-300"
                     />
                     <div className="text-center">
                       <h3 className="font-bold text-lg text-gray-900 dark:text-white transition-colors duration-300">
