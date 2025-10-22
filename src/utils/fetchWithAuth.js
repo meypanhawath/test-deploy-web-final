@@ -7,14 +7,23 @@ export async function fetchWithAuth(url, options = {}) {
   console.log('🔐 Fetching with auth:', url);
   console.log('🔐 Token exists:', !!accessToken);
 
-  // Add Authorization header if accessToken exists
+  // Create headers object
   const headers = {
-    "Content-Type": "application/json",
     ...(options.headers || {}),
     ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
   };
 
-  console.debug("[fetchWithAuth] request:", url, { accessTokenPresent: !!accessToken, options });
+  // Only set Content-Type to JSON if body is not FormData
+  // If body is FormData, let browser set Content-Type automatically with boundary
+  if (!(options.body instanceof FormData)) {
+    headers["Content-Type"] = "application/json";
+  }
+
+  console.debug("[fetchWithAuth] request:", url, { 
+    accessTokenPresent: !!accessToken, 
+    isFormData: options.body instanceof FormData,
+    options 
+  });
 
   let response = await fetch(url, {
     ...options,
@@ -108,11 +117,11 @@ function logoutUser() {
   console.log('🚪 Logging out user...');
   
   // Only redirect if we're not already on the login page
-  const currentPath = window.location.pathname;
-  if (!currentPath.includes('/auth/login')) {
-    localStorage.removeItem("token");
-    localStorage.removeItem("refreshToken");
-    localStorage.removeItem("user");
-    window.location.href = "/auth/login";
-  }
+  // const currentPath = window.location.pathname;
+  // if (!currentPath.includes('/auth/login')) {
+  //   localStorage.removeItem("token");
+  //   localStorage.removeItem("refreshToken");
+  //   localStorage.removeItem("user");
+  //   window.location.href = "/auth/login";
+  // }
 }

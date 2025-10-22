@@ -48,9 +48,9 @@ const Sidebar = () => {
       const data = await res.json();
       setUser(data.data);
       
-      // If user has a profile picture ID, fetch the actual image
-      if (data.data.profile_picture_id) {
-        fetchProfilePicture(data.data.profile_picture_id);
+      // If user has a profile picture URL, use it directly
+      if (data.data.profile) {
+        setProfilePicture(data.data.profile);
       }
     } catch (err) {
       console.error("Error fetching user profile:", err);
@@ -59,43 +59,8 @@ const Sidebar = () => {
     }
   };
 
-  // 🔹 Fetch profile picture
-  const fetchProfilePicture = async (fileId) => {
-    try {
-      const res = await fetchWithAuth(
-        `https://portbuild-api.srengchipor.dev/files/${fileId}`
-      );
-      
-      if (res.ok) {
-        const blob = await res.blob();
-        const imageUrl = URL.createObjectURL(blob);
-        setProfilePicture(imageUrl);
-      }
-    } catch (err) {
-      console.error("Error fetching profile picture:", err);
-    }
-  };
-
-  // 🔹 Fetch user's files to check for existing profile picture
-  const fetchMyFiles = async () => {
-    try {
-      const res = await fetchWithAuth(
-        `https://portbuild-api.srengchipor.dev/files/my-files`
-      );
-      
-      if (res.ok) {
-        const data = await res.json();
-        // You might want to handle existing files here if needed
-        console.log("User files:", data);
-      }
-    } catch (err) {
-      console.error("Error fetching user files:", err);
-    }
-  };
-
   useEffect(() => {
     fetchUserProfile();
-    fetchMyFiles();
   }, []);
 
   const isActive = (path) => location.pathname === path;
@@ -104,6 +69,11 @@ const Sidebar = () => {
   const handleProfilePictureUpload = async (event) => {
     const file = event.target.files[0];
     if (!file) return;
+
+    console.log('=== SIDEBAR UPLOAD STARTED ===');
+    console.log('File:', file.name, file.type, file.size);
+    console.log('User:', user);
+    console.log('User ID:', user?.id);
 
     // Validate file type and size
     if (!file.type.startsWith('image/')) {
@@ -116,13 +86,19 @@ const Sidebar = () => {
       return;
     }
 
+    // Check if user data is available
+    if (!user || !user.id) {
+      console.error('❌ User data not available:', user);
+      alert('User information not loaded. Please refresh the page.');
+      return;
+    }
+
     setUploading(true);
 
     try {
       // Create FormData for file upload
       const formData = new FormData();
       formData.append('file', file);
-      formData.append('type', 'profile_picture'); // You can add additional metadata
       
       // Upload file to /files/upload
       const uploadRes = await fetchWithAuth(
@@ -130,7 +106,6 @@ const Sidebar = () => {
         {
           method: 'POST',
           body: formData,
-          // Don't set Content-Type header for FormData, let browser set it
         }
       );
 
@@ -140,19 +115,27 @@ const Sidebar = () => {
       }
 
       const uploadResult = await uploadRes.json();
-      const fileId = uploadResult.data?.id;
-
-      if (!fileId) {
-        throw new Error('No file ID returned from upload');
+      console.log('=== UPLOAD RESPONSE ===');
+      console.log('Full response:', uploadResult);
+      console.log('Files array:', uploadResult.files);
+      console.log('First file:', uploadResult.files?.[0]);
+      console.log('URL:', uploadResult.files?.[0]?.url);
+      
+      // Get the file URL instead of file ID
+      const fileUrl = uploadResult.files?.[0]?.url;
+      
+      if (!fileUrl) {
+        console.error('❌ No file URL found in upload result:', uploadResult);
+        throw new Error('No file URL returned from upload');
       }
 
-      // Now update user profile with the new file ID
+      // Now update user profile with the new file URL
       const updateRes = await fetchWithAuth(
         `https://portbuild-api.srengchipor.dev/users/${user.id}`,
         {
           method: "PUT",
           body: JSON.stringify({
-            profile_picture_id: fileId,
+            profile: fileUrl, // Use 'profile' field
             // Include other fields to avoid overwriting
             first_name: user.first_name,
             last_name: user.last_name,
@@ -171,12 +154,13 @@ const Sidebar = () => {
       // Update local state
       setUser(updateResult.data);
       
-      // Create and set the new profile picture URL
-      const newImageUrl = URL.createObjectURL(file);
-      setProfilePicture(newImageUrl);
+      // Set the new profile picture URL directly
+      setProfilePicture(fileUrl);
       
       alert('Profile picture updated successfully!');
     } catch (error) {
+      console.log('=== UPLOAD ERROR ===');
+      console.error('Full error:', error);
       console.error('Error uploading profile picture:', error);
       alert(`Error uploading profile picture: ${error.message}`);
     } finally {
@@ -390,7 +374,15 @@ const Sidebar = () => {
           </nav>
 
           {/* Bottom Actions */}
-          {/*  */}
+          <div className="p-6 border-t border-gray-200 dark:border-gray-700">
+            <button
+              onClick={handleLogoutClick}
+              className="w-full flex items-center gap-3 px-4 py-3 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors"
+            >
+              <FiLogOut className="w-5 h-5" />
+              <span className="font-medium">Log Out</span>
+            </button>
+          </div>
         </div>
       </aside>
     </>

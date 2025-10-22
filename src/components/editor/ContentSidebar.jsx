@@ -61,7 +61,7 @@ const ContentSidebar = () => {
         return (
           <>
             <FontAwesomeIcon icon={faSave} className="w-4 h-4" />
-            <span>Save Template & Go to Dashboard</span>
+            <span>Save Template</span>
           </>
         );
     }
@@ -119,7 +119,7 @@ const ContentSidebar = () => {
         
         {/* Helper text */}
         <p className="text-xs text-gray-500 text-center mt-2">
-          {saveStatus === 'success' ? 'Redirecting to dashboard...' : 'Your changes are auto-saved as you work'}
+          {saveStatus === 'success' ? 'Redirecting to dashboard...' : ''}
         </p>
       </div>
     </div>

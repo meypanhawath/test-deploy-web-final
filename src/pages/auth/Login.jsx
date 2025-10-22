@@ -96,88 +96,105 @@ export default function LoginForm() {
   const extractToken = (data) => {
     if (!data) return null;
     const candidates = [
-      data.token,
-      data.accessToken,
-      data.access_token,
-      data.jwt,
-      data?.data?.token,
-      data?.data?.accessToken,
-      data?.data?.access_token,
-      data?.result?.token,
+    data?.data?.access_token,  // ← Your API format
+    data?.access_token,
+    data?.data?.accessToken,
+    data?.accessToken,
+    data?.data?.token,
+    data?.token,
+    data?.jwt,
     ];
     return candidates.find(Boolean) || null;
   };
 
   const handleSubmit = async (e) => {
-    e.preventDefault();
-    setMessage(null);
+  e.preventDefault();
+  setMessage(null);
 
-    setTouched({ email: true, password: true });
-    const ok = validateForm();
-    if (!ok) return;
+  setTouched({ email: true, password: true });
+  const ok = validateForm();
+  if (!ok) return;
 
-    setLoading(true);
+  setLoading(true);
+  try {
+    const url = `${BASE_URL}/auth/login`;
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(form),
+    });
+
+    const text = await res.text();
+    let data;
     try {
-      const url = `${BASE_URL}/auth/login`;
-      const res = await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
-      });
-
-      const text = await res.text();
-      let data;
-      try {
-        data = text ? JSON.parse(text) : {};
-      } catch {
-        data = { raw: text };
-      }
-
-      if (!res.ok) {
-        const serverMessage =
-          data?.message || data?.error || data?.errors?.[0] || "Login failed";
-        setMessage(serverMessage);
-        setLoading(false);
-        return;
-      }
-
-      const token = extractToken(data);
-      if (token) localStorage.setItem("token", token);
-
-      if (data.refreshToken || data.refresh_token || data?.data?.refreshToken) {
-        const rt = data.refreshToken || data.refresh_token || data?.data?.refreshToken;
-        localStorage.setItem("refreshToken", rt);
-      }
-
-      const userObj = data.user || data.data?.user || data?.userData || null;
-      if (userObj) {
-        const userData = {
-          name:
-            userObj.name ||
-            userObj.username ||
-            userObj.fullName ||
-            form.email.split("@")[0],
-          email: userObj.email || form.email,
-          photoURL: userObj.photoURL || userObj.avatar || null,
-        };
-        localStorage.setItem("user", JSON.stringify(userData));
-      } else {
-        const fallbackUser = {
-          name: form.email.split("@")[0],
-          email: form.email,
-        };
-        localStorage.setItem("user", JSON.stringify(fallbackUser));
-      }
-
-      setMessage("Login successful! Redirecting...");
-      window.location.href = "/";
-    } catch (err) {
-      console.error(err);
-      setMessage("Something went wrong. Please try again.");
-    } finally {
-      setLoading(false);
+      data = text ? JSON.parse(text) : {};
+    } catch {
+      data = { raw: text };
     }
-  };
+
+    console.log('🔐 Login API Response:', data); // Debug log
+
+    if (!res.ok) {
+      const serverMessage = data?.message || data?.error || data?.errors?.[0] || "Login failed";
+      setMessage(serverMessage);
+      setLoading(false);
+      return;
+    }
+
+    // Extract access token
+    const accessToken = data?.data?.access_token;
+    if (accessToken) {
+      localStorage.setItem("token", accessToken);
+      console.log('✅ Access token stored');
+    } else {
+      console.warn('⚠️ No access token found in response');
+    }
+
+    // Extract refresh token - FIXED VERSION
+    const refreshToken = data?.data?.refresh_token;
+    if (refreshToken) {
+      localStorage.setItem("refreshToken", refreshToken);
+      console.log('✅ Refresh token stored:', refreshToken.substring(0, 10) + '...');
+    } else {
+      console.warn('⚠️ No refresh token found in response');
+      console.log('🔍 Available data.data keys:', Object.keys(data.data || {}));
+    }
+
+    // Extract user data
+    const userObj = data?.data?.user;
+    if (userObj) {
+      const userData = {
+        id: userObj.id,
+        name: userObj.first_name + ' ' + userObj.last_name,
+        username: userObj.username,
+        email: userObj.email,
+        role: userObj.role,
+        about_me: userObj.about_me,
+        profile: userObj.profile,
+        created_at: userObj.created_at,
+        updated_at: userObj.updated_at
+      };
+      localStorage.setItem("user", JSON.stringify(userData));
+      console.log('✅ User data stored');
+    }
+
+    setMessage("Login successful! Redirecting...");
+    
+    // Verify storage before redirect
+    console.log('🔍 LocalStorage verification:', {
+      token: !!localStorage.getItem("token"),
+      refreshToken: !!localStorage.getItem("refreshToken"),
+      user: !!localStorage.getItem("user")
+    });
+    
+    window.location.href = "/";
+  } catch (err) {
+    console.error("❌ Login error:", err);
+    setMessage("Something went wrong. Please try again.");
+  } finally {
+    setLoading(false);
+  }
+};
 
   // Firebase social login
   const handleSocialLogin = async (provider) => {
@@ -369,7 +386,7 @@ export default function LoginForm() {
             Don't have an account?{" "}
             <button
               type="button"
-              className="text-purple-600 dark:text-purple-400 hover:underline font-medium"
+              className="text-purple-600 dark:text-purple-400 hover:underline font-medium cursor-pointer"
               onClick={() => navigate("/auth/register")}
             >
               Sign Up

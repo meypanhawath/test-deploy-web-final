@@ -116,7 +116,6 @@ const Navbar = () => {
     )}&background=6366f1&color=fff&bold=true&size=128`;
 
   const menuLinks = [
-    { label: "Home", path: "/" },
     { label: "Templates", path: "/templates" },
     { label: "About", path: "/about" },
     { label: "Support", path: "/support" },
@@ -137,7 +136,7 @@ const Navbar = () => {
           <img
             src={logo}
             alt="logo"
-            className="w-28 cursor-pointer filter dark:invert dark:brightness-0 dark:hue-rotate-180 transition-all duration-300"
+            className="w-28 cursor-pointer filter dark:invert dark:brightness-0 dark:hue-rotate-180 transition-all duration-300 hover:scale-110"
             onClick={() => navigate("/")}
           />
 
@@ -146,7 +145,7 @@ const Navbar = () => {
             {menuLinks.map((link) => (
               <h2
                 key={link.label}
-                className="cursor-pointer text-lg font-medium text-[#6840CE] dark:text-white hover:underline hover:underline-offset-4 transition-colors duration-200"
+                className="cursor-pointer text-lg font-medium text-[#6840CE] dark:text-white hover:underline hover:underline-offset-4 transition hover:scale-110 duration-500"
                 onClick={() => navigate(link.path)}
               >
                 {link.label}
@@ -235,7 +234,7 @@ const Navbar = () => {
               <div className="flex items-center gap-3">
                 <button
                   onClick={() => navigate("/auth/login")}
-                  className="px-6 py-2 text-white rounded-full bg-primary hover:bg-hover-primary dark:bg-purple-600 dark:hover:bg-purple-700 transition-all duration-300 shadow-lg hover:shadow-xl"
+                  className="px-6 py-2 text-white rounded-full bg-primary hover:bg-hover-primary dark:bg-purple-600 dark:hover:bg-purple-700 transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-110 cursor-pointer"
                 >
                   Log in
                 </button>

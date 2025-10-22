@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import Sidebar from "../../components/sidebar/Sidebar"; // Import the new Sidebar component
+import Sidebar from "../../components/sidebar/Sidebar";
 import CrevoFooter from "../../components/footer/Footer";
 
 const UserDashboard = () => {
@@ -68,12 +68,12 @@ const UserDashboard = () => {
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900 pt-20">
       <div className="flex">
-        {/* Use the new Sidebar component */}
+        {/* Sidebar */}
         <Sidebar />
         
-        {/* Main Content */}
-        <div className="flex-1 lg:ml-0">
-          <div className="p-6 lg:p-8">
+        {/* Main Content - Updated to match UserProfile structure */}
+        <main className="flex-1 lg:ml-80 min-h-screen">
+          <div className="p-4 sm:p-6 lg:p-8">
             {/* Header */}
             <div className="mb-8">
               <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
@@ -289,7 +289,7 @@ const UserDashboard = () => {
               </div>
             </div>
           </div>
-        </div>
+        </main>
       </div>
 
       <CrevoFooter />

@@ -27,7 +27,7 @@ import { useNavigate } from "react-router-dom";
 import CrevoFooter from "../../components/footer/Footer";
 
 const templateCards = {
-  latest: [
+  Latest: [
     {
       id: 1,
       title: "Adri",
@@ -62,7 +62,7 @@ const templateCards = {
   popular: [
     {
       id: 1,
-      title: "Trending Portfolio",
+      title: "Trending Portfolio - Adri",
       desc: "Most downloaded template this month with modern animations.",
       image: template1,
     },
@@ -124,7 +124,7 @@ const templateCards = {
   recommend: [
     {
       id: 1,
-      title: "AI Recommended",
+      title: "Recommended - Adri",
       desc: "Personalized pick based on your industry and preferences.",
       image: template1,
     },
@@ -175,7 +175,7 @@ const templateCards = {
 
 const Template = () => {
   const [currentPage, setCurrentPage] = useState(1);
-  const [activeTab, setActiveTab] = useState("latest");
+  const [activeTab, setActiveTab] = useState("Latest");
   const [favorites, setFavorites] = useState([]);
   const [searchTerm, setSearchTerm] = useState("");
   const itemsPerPage = 6;
@@ -269,238 +269,379 @@ const Template = () => {
   return (
     <>
       <section className="relative h-screen overflow-hidden lg:pt-[12.5rem] bg-white dark:bg-gray-900 transition-colors duration-300 dark:bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-gray-900 via-gray-800 to-gray-900">
-        <GlassBG />
-        <section className="min-h-screen relative overflow-hidden">
-          {/* Floating background elements */}
-          <div className="absolute inset-0 overflow-hidden pointer-events-none">
-            <div className="absolute top-10 left-10 w-20 h-20 bg-blue-400/10 dark:bg-blue-600/5 rounded-full blur-2xl animate-float"></div>
-            <div className="absolute top-1/4 right-20 w-16 h-16 bg-purple-400/10 dark:bg-purple-600/5 rounded-full blur-2xl animate-float [animation-delay:1s]"></div>
-            <div className="absolute bottom-20 left-16 w-24 h-24 bg-green-400/10 dark:bg-green-600/5 rounded-full blur-2xl animate-float [animation-delay:2s]"></div>
-          </div>
+  <GlassBG />
+  <section className="min-h-screen relative overflow-hidden">
+    {/* Floating background elements */}
+    <div className="absolute inset-0 overflow-hidden pointer-events-none">
+      <div className="absolute top-10 left-10 w-20 h-20 bg-blue-400/10 dark:bg-blue-600/5 rounded-full blur-2xl animate-float"></div>
+      <div className="absolute top-1/4 right-20 w-16 h-16 bg-purple-400/10 dark:bg-purple-600/5 rounded-full blur-2xl animate-float [animation-delay:1s]"></div>
+      <div className="absolute bottom-20 left-16 w-24 h-24 bg-green-400/10 dark:bg-green-600/5 rounded-full blur-2xl animate-float [animation-delay:2s]"></div>
+    </div>
 
-          <section className="relative w-full h-screen flex flex-col items-center">
-            <section className="relative w-full z-10 max-w-screen-xl container mx-auto py-20 flex flex-row gap-0 md:gap-20">
-              {/* Left floating elements */}
-              <section className="relative flex-1 flex flex-col justify-center gap-20 -top-[4.5rem] md:-top-5 md:gap-[7.5rem] lg:gap-40 left-2 md:left-7 lg:-left-20">
-                <img
-                  className="w-10 md:w-60 lg:w-[25rem] rounded-sm animate-drift filter dark:brightness-110 dark:contrast-110 transition-all duration-300"
-                  src={MobileFloating}
-                  alt="personal"
-                />
-                <img
-                  className="w-10 md:w-60 lg:w-80 absolute rounded-sm left-5 md:left-20 lg:left-[7.5rem] animate-wobble delay-500 filter dark:brightness-110 dark:contrast-110 transition-all duration-300"
-                  src={Element2}
-                  alt="inspire"
-                />
-                <img
-                  className="w-10 md:w-60 opacity-0 md:opacity-100 lg:opacity-100 lg:w-80 rounded-sm md:animate-pulse lg:animate-pulse filter dark:brightness-110 dark:contrast-110 transition-all duration-300"
-                  src={Element1}
-                  alt="professional"
-                />
-                <img
-                  className="w-3 md:w-5 lg:w-10 absolute left-3 md:left-12 lg:left-40 top-7 md:top-12 lg:top-0 animate-pulse delay-500 filter dark:brightness-125 transition-all duration-300"
-                  src={Element_1}
-                  alt="inspire"
-                />
-                <img
-                  className="w-2 sm:w-0 md:w-4 lg:w-9 absolute left-[3.75rem] md:left-[3.75rem] lg:-left-10 top-3 md:top-0 lg:top-[13.75rem] animate-drift delay-300 filter dark:brightness-125 transition-all duration-300"
-                  src={Element_2}
-                  alt="inspire"
-                />
-              </section>
+    {/* Desktop Layout - Your Original Exact Code */}
+    <section className="hidden lg:block relative w-full h-screen flex flex-col items-center">
+      <section className="relative w-full z-10 max-w-screen-xl container mx-auto py-20 flex flex-row gap-0 md:gap-20">
+        {/* Left floating elements */}
+        <section className="relative flex-1 flex flex-col justify-center gap-20 -top-[4.5rem] md:-top-5 md:gap-[7.5rem] lg:gap-40 left-2 md:left-7 lg:-left-20">
+          <img
+            className="w-10 md:w-60 lg:w-[25rem] rounded-sm animate-drift filter dark:brightness-110 dark:contrast-110 transition-all duration-300"
+            src={MobileFloating}
+            alt="personal"
+          />
+          <img
+            className="w-10 md:w-60 lg:w-80 absolute rounded-sm left-5 md:left-20 lg:left-[7.5rem] animate-wobble delay-500 filter dark:brightness-110 dark:contrast-110 transition-all duration-300"
+            src={Element2}
+            alt="inspire"
+          />
+          <img
+            className="w-10 md:w-60 opacity-0 md:opacity-100 lg:opacity-100 lg:w-80 rounded-sm md:animate-pulse lg:animate-pulse filter dark:brightness-110 dark:contrast-110 transition-all duration-300"
+            src={Element1}
+            alt="professional"
+          />
+          <img
+            className="w-3 md:w-5 lg:w-10 absolute left-3 md:left-12 lg:left-40 top-7 md:top-12 lg:top-0 animate-pulse delay-500 filter dark:brightness-125 transition-all duration-300"
+            src={Element_1}
+            alt="inspire"
+          />
+          <img
+            className="w-2 sm:w-0 md:w-4 lg:w-9 absolute left-[3.75rem] md:left-[3.75rem] lg:-left-10 top-3 md:top-0 lg:top-[13.75rem] animate-drift delay-300 filter dark:brightness-125 transition-all duration-300"
+            src={Element_2}
+            alt="inspire"
+          />
+        </section>
 
-              {/* Center content */}
-              <section className="flex flex-col gap-0 md:gap-4 w-fit">
-                <h1 className="text-center text-2xl line-clamp-3 md:line-clamp-2 md:text-5xl lg:text-7xl font-heading text-gray-900 dark:text-white leading-tight transition-colors duration-300">
-                  Launching Your Portfolio <br />
-                  in Minutes
-                </h1>
-                <p className="line-clamp-2 text-xs md:text-xl text-center text-gray-800 dark:text-gray-300 transition-colors duration-300">
-                  Pick a template, personalize it, and share <br />
-                  your story with the world.
-                </p>
-              </section>
+        {/* Center content */}
+        <section className="flex flex-col gap-0 md:gap-4 w-fit">
+          <h1 className="text-center text-2xl line-clamp-3 md:line-clamp-2 md:text-5xl lg:text-7xl font-heading text-gray-900 dark:text-white leading-tight transition-colors duration-300">
+            Launching Your Portfolio <br />
+            in Minutes
+          </h1>
+          <p className="line-clamp-2 text-xs md:text-xl text-center text-gray-800 dark:text-gray-300 transition-colors duration-300">
+            Pick a template, personalize it, and share <br />
+            your story with the world.
+          </p>
+        </section>
 
-              {/* Right floating elements */}
-              <section className="relative right-2 md:right-5 lg:-right-20 -top-10 flex-1 flex flex-col justify-center items-end gap-12 md:gap-30 lg:gap-60">
-                <img
-                  className="w-10 md:w-60 lg:w-80 rounded-sm animate-float delay-200 filter dark:brightness-110 dark:contrast-110 transition-all duration-300"
-                  src={Element3}
-                  alt="personal"
-                />
-                <img
-                  className="w-10 md:w-60 lg:w-80 rounded-sm animate-wobble delay-500 filter dark:brightness-110 dark:contrast-110 transition-all duration-300"
-                  src={TabletFloating}
-                  alt="professional"
-                />
-                <img
-                  className="w-3 md:w-6 lg:w-8 absolute right-[3.75rem] md:right-20 lg:-right-[3.75rem] top-7 lg:top-[7.5rem] animate-bounce delay-[10s] filter dark:brightness-125 transition-all duration-300"
-                  src={Element_4}
-                  alt="inspire"
-                />
-                <img
-                  className="w-2 sm:w-20 md:w-6 lg:w-9 absolute right-4 md:right-10 md:top-[7.5rem] lg:top-[12.5rem] animate-pulse delay-300 filter dark:brightness-125 transition-all duration-300"
-                  src={Element_3}
-                  alt="inspire"
-                />
-              </section>
-            </section>
-
-            {/* CTA Section */}
-            <section className="absolute mt-0 md:mt-10 lg:mt-20 flex flex-col gap-5 w-fit top-2/5 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
-              <a
-                href="#templateSection"
-                className="text-center text-sm md:text-lg text-gray-600 dark:text-gray-400 transition-colors duration-300"
-              >
-                <button
-                  onClick={() => scrollToSection(templateSection)}
-                  className="w-fit md:w-32 lg:w-40 py-2 px-6 md:py-3 bg-primary dark:bg-purple-600 text-white rounded-full shadow-lg hover:scale-[1.02] transition-all duration-300 hover:shadow-xl hover:bg-hover-primary dark:hover:bg-purple-700"
-                >
-                  Explore
-                </button>
-              </a>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
-                strokeWidth={3}
-                stroke="currentColor"
-                className="w-4 md:w-8 lg:w-10 self-center opacity-70 text-primary dark:text-purple-400 animate-bow shadow-gray-300 dark:shadow-gray-700 shadow-md rounded-full transition-colors duration-300"
-              >
-                <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m0 0l-6-6m6 6l6-6" />
-              </svg>
-            </section>
-          </section>
-
-          <style>{`
-            @media (min-width: 768px) {
-              .templates-grid {
-                grid-template-rows: repeat(2, 1fr);
-              }
-            }
-            @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-12px); } 100% { transform: translateY(0px); } }
-            .animate-float { animation: float 5s ease-in-out infinite; }
-            .delay-200 { animation-delay: 2s; }
-            .delay-500 { animation-delay: 5s; }
-            @keyframes spin-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-            @keyframes wobble { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(8deg); } }
-            .animate-spin-slow { animation: spin-slow 20s linear infinite; }
-            .animate-wobble { animation: wobble 3s ease-in-out infinite; }
-            @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.1); opacity: 0.7; } }
-            .animate-pulse-slow { animation: pulse 4s ease-in-out infinite; }
-            @keyframes drift {
-              0% { transform: translate(0,0); }
-              25% { transform: translate(10px, -10px); }
-              50% { transform: translate(0, -20px); }
-              75% { transform: translate(-10px, -10px); }
-              100% { transform: translate(0,0); }
-            }
-            .animate-drift { animation: drift 8s ease-in-out infinite; }
-            @keyframes bow { 0%, 100% { transform: translateY(0); opacity: 0.6; } 50% { transform: translateY(60px); opacity: 1; } }
-            .animate-bow { animation: bow 5s infinite; }
-          `}</style>
+        {/* Right floating elements */}
+        <section className="relative right-2 md:right-5 lg:-right-20 -top-10 flex-1 flex flex-col justify-center items-end gap-12 md:gap-30 lg:gap-60">
+          <img
+            className="w-10 md:w-60 lg:w-80 rounded-sm animate-float delay-200 filter dark:brightness-110 dark:contrast-110 transition-all duration-300"
+            src={Element3}
+            alt="personal"
+          />
+          <img
+            className="w-10 md:w-60 lg:w-80 rounded-sm animate-wobble delay-500 filter dark:brightness-110 dark:contrast-110 transition-all duration-300"
+            src={TabletFloating}
+            alt="professional"
+          />
+          <img
+            className="w-3 md:w-6 lg:w-8 absolute right-[3.75rem] md:right-20 lg:-right-[3.75rem] top-7 lg:top-[7.5rem] animate-bounce delay-[10s] filter dark:brightness-125 transition-all duration-300"
+            src={Element_4}
+            alt="inspire"
+          />
+          <img
+            className="w-2 sm:w-20 md:w-6 lg:w-9 absolute right-4 md:right-10 md:top-[7.5rem] lg:top-[12.5rem] animate-pulse delay-300 filter dark:brightness-125 transition-all duration-300"
+            src={Element_3}
+            alt="inspire"
+          />
         </section>
       </section>
 
+      {/* CTA Section */}
+      <section className="absolute mt-0 md:mt-10 lg:mt-20 flex flex-col gap-5 w-fit top-2/5 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
+        <a
+          href="#templateSection"
+          className="text-center text-sm md:text-lg text-gray-600 dark:text-gray-400 transition-colors duration-300"
+        >
+          <button
+            onClick={() => scrollToSection(templateSection)}
+            className="w-fit md:w-32 lg:w-40 py-2 px-6 md:py-3 bg-primary dark:bg-purple-600 text-white rounded-full shadow-lg hover:scale-[1.02] transition-all duration-300 hover:shadow-xl hover:bg-hover-primary dark:hover:bg-purple-700"
+          >
+            Explore
+          </button>
+        </a>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          strokeWidth={3}
+          stroke="currentColor"
+          className="w-4 md:w-8 lg:w-10 self-center opacity-70 text-primary dark:text-purple-400 animate-bow shadow-gray-300 dark:shadow-gray-700 shadow-md rounded-full transition-colors duration-300"
+        >
+          <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m0 0l-6-6m6 6l6-6" />
+        </svg>
+      </section>
+    </section>
+
+    {/* Tablet & Mobile Layout - Clean without floating elements */}
+    <section className="lg:hidden relative w-full h-screen flex flex-col items-center justify-center px-6 sm:px-8">
+      <div className="flex flex-col items-center text-center w-full max-w-2xl mx-auto pt-20">
+        <h1 className="text-4xl sm:text-5xl md:text-6xl font-heading text-gray-900 dark:text-white leading-tight transition-colors duration-300 mb-6">
+          Launching Your Portfolio <br />
+          in Minutes
+        </h1>
+        <p className="text-lg sm:text-xl md:text-2xl text-gray-800 dark:text-gray-300 transition-colors duration-300 mb-8 leading-relaxed">
+          Pick a template, personalize it, and share <br />
+          your story with the world.
+        </p>
+
+        {/* CTA Section */}
+        <div className="flex flex-col items-center gap-6">
+          <button
+            onClick={() => scrollToSection(templateSection)}
+            className="px-10 py-4 bg-primary dark:bg-purple-600 text-white text-lg font-semibold rounded-full shadow-lg hover:scale-105 transition-all duration-300 hover:shadow-xl hover:bg-hover-primary dark:hover:bg-purple-700 min-w-[180px]"
+          >
+            Explore
+          </button>
+          
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            strokeWidth={2.5}
+            stroke="currentColor"
+            className="w-8 h-8 opacity-70 text-primary dark:text-purple-400 animate-bounce"
+          >
+            <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m0 0l6.5-6.5M12 19.5l-6.5-6.5" />
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <style>{`
+      @media (min-width: 768px) {
+        .templates-grid {
+          grid-template-rows: repeat(2, 1fr);
+        }
+      }
+      @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-12px); } 100% { transform: translateY(0px); } }
+      .animate-float { animation: float 5s ease-in-out infinite; }
+      .delay-200 { animation-delay: 2s; }
+      .delay-500 { animation-delay: 5s; }
+      @keyframes spin-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+      @keyframes wobble { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(8deg); } }
+      .animate-spin-slow { animation: spin-slow 20s linear infinite; }
+      .animate-wobble { animation: wobble 3s ease-in-out infinite; }
+      @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.1); opacity: 0.7; } }
+      .animate-pulse-slow { animation: pulse 4s ease-in-out infinite; }
+      @keyframes drift {
+        0% { transform: translate(0,0); }
+        25% { transform: translate(10px, -10px); }
+        50% { transform: translate(0, -20px); }
+        75% { transform: translate(-10px, -10px); }
+        100% { transform: translate(0,0); }
+      }
+      .animate-drift { animation: drift 8s ease-in-out infinite; }
+      @keyframes bow { 0%, 100% { transform: translateY(0); opacity: 0.6; } 50% { transform: translateY(60px); opacity: 1; } }
+      .animate-bow { animation: bow 5s infinite; }
+    `}</style>
+  </section>
+</section>
+
+
+{/* Second section */}
       <section
-        ref={templateSection}
-        id="templateSection"
-        className="max-w-screen-xl container mx-auto flex flex-col gap-8 md:gap-10 py-6 md:py-8 px-4 sm:px-6 lg:px-8 bg-white dark:bg-gray-900 transition-colors duration-300"
+  ref={templateSection}
+  id="templateSection"
+  className="max-w-screen-xl container mx-auto flex flex-col gap-8 md:gap-10 py-6 md:py-8 px-4 sm:px-6 lg:px-8 bg-white dark:bg-gray-900 transition-colors duration-300"
+>
+  {/* Header Section */}
+  <article className="flex flex-col gap-4 md:gap-5 text-center">
+    <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold relative text-gray-900 dark:text-white transition-colors duration-300">
+      Your{" "}
+      <span className="text-purple-600 dark:text-purple-400 transition-colors duration-300">
+        portfolio
+      </span>{" "}
+      start here
+      {/* Desktop Underline */}
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 200 20"
+        className="absolute top-10 sm:top-12 hidden md:block -bottom-1 w-40 sm:w-46 h-5 sm:h-6"
+        transform="scale(1,-1)"
       >
-        {/* Header Section */}
-        <article className="flex flex-col gap-4 md:gap-5 text-center">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold relative text-gray-900 dark:text-white transition-colors duration-300">
-            Your{" "}
-            <span className="text-purple-600 dark:text-purple-400 transition-colors duration-300">
-              portfolio
-            </span>{" "}
-            start here
-            {/* Desktop Underline */}
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 200 20"
-              className="absolute top-10 sm:top-12 hidden md:block -bottom-1 w-40 sm:w-46 h-5 sm:h-6"
-              transform="scale(1,-1)"
-            >
-              <path
-                d="M 0 10 Q 100 30 200 10"
-                stroke="#A78BFA"
-                strokeWidth="4"
-                fill="transparent"
-                className="dark:stroke-purple-500 transition-colors duration-300"
-              />
-            </svg>
-            {/* Mobile Underline */}
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 200 50"
-              className="absolute top-8 sm:top-10 md:hidden -bottom-2 w-40 sm:w-46 h-5 sm:h-6"
-              transform="scale(1,-1)"
-            >
-              <path
-                d="M 0 10 Q 100 30 200 10"
-                stroke="#A78BFA"
-                strokeWidth="4"
-                fill="transparent"
-                className="dark:stroke-purple-500 transition-colors duration-300"
-              />
-            </svg>
-          </h2>
-          <p className="text-sm sm:text-base md:text-lg text-gray-600 dark:text-gray-300 transition-colors duration-300 max-w-2xl mx-auto leading-relaxed">
-            Pick a template, customize it in minutes and launch your personal
-            brand.
-          </p>
-        </article>
+        <path
+          d="M 0 10 Q 100 30 200 10"
+          stroke="#A78BFA"
+          strokeWidth="4"
+          fill="transparent"
+          className="dark:stroke-purple-500 transition-colors duration-300"
+        />
+      </svg>
+      {/* Mobile Underline */}
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 200 50"
+        className="absolute top-8 sm:top-10 md:hidden -bottom-2 w-40 sm:w-46 h-5 sm:h-6"
+        transform="scale(1,-1)"
+      >
+        <path
+          d="M 0 10 Q 100 30 200 10"
+          stroke="#A78BFA"
+          strokeWidth="4"
+          fill="transparent"
+          className="dark:stroke-purple-500 transition-colors duration-300"
+        />
+      </svg>
+    </h2>
+    <p className="text-sm sm:text-base md:text-lg text-gray-600 dark:text-gray-300 transition-colors duration-300 max-w-2xl mx-auto leading-relaxed">
+      Pick a template, customize it in minutes and launch your personal brand.
+    </p>
+  </article>
 
-        {/* Filter & Search Section */}
-        <section className="flex flex-col lg:flex-row justify-between items-center gap-4 sm:gap-6 w-full px-4 sm:px-6 md:px-8 lg:px-12 py-4 sm:py-6 bg-white/60 dark:bg-gray-800/90 backdrop-blur-sm rounded-xl sm:rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 transition-all duration-300">
-          {/* Left Buttons */}
-          <div className="flex flex-wrap justify-center lg:justify-start gap-2 sm:gap-3 w-full lg:w-auto">
-            {[
-              { label: "latest", type: "latest" },
-              { label: "Popular", type: "popular" },
-              { label: "Recommend", type: "recommend" },
-            ].map((btn) => (
-              <SecondaryBtn
-                key={btn.type}
-                className="rounded-full px-4 sm:px-6 py-2 sm:py-2.5 text-xs sm:text-sm font-medium hover:bg-purple-100 dark:hover:bg-purple-900/40 text-gray-900 dark:text-gray-200 border border-gray-200 dark:border-gray-600 hover:border-purple-300 dark:hover:border-purple-500 transition-all duration-200 hover:shadow-sm dark:hover:shadow-purple-900/20 min-w-[100px] sm:min-w-[120px] bg-white dark:bg-gray-800"
-                onClick={() => handleFilter(btn.type)}
-              >
-                {btn.label}
-              </SecondaryBtn>
-            ))}
-          </div>
+  {/* Filter & Search Section - Improved Responsive Layout */}
+  <section className="flex flex-col gap-4 sm:gap-6 w-full px-2 sm:px-4 md:px-8 lg:px-12 py-4 sm:py-6 bg-white/60 dark:bg-gray-800/90 backdrop-blur-sm rounded-xl sm:rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 transition-all duration-300">
+    
+    {/* Mobile Layout: 3 buttons in first row, search + favorite in second row */}
+    <div className="flex flex-col gap-3 md:hidden">
+      {/* First Row: Latest, Popular, Recommend */}
+      <div className="flex gap-2 w-full">
+        {[
+          { label: "Latest", type: "Latest" },
+          { label: "Popular", type: "popular" },
+          { label: "Recommend", type: "recommend" },
+        ].map((btn) => (
+          <SecondaryBtn
+            key={btn.type}
+            className="rounded-full px-4 py-2.5 text-xs font-medium hover:bg-purple-100 dark:hover:bg-purple-900/40 text-gray-900 dark:text-gray-200 border border-gray-200 dark:border-gray-600 hover:border-purple-300 dark:hover:border-purple-500 transition-all duration-200 hover:shadow-sm dark:hover:shadow-purple-900/20 flex-1 min-w-0 bg-white dark:bg-gray-800 text-center flex items-center justify-center"
+            onClick={() => handleFilter(btn.type)}
+          >
+            {btn.label}
+          </SecondaryBtn>
+        ))}
+      </div>
 
-          {/* Right Search + Favorite */}
-          <div className="flex flex-col sm:flex-row gap-3 justify-center lg:justify-end items-center w-full lg:w-auto">
-            <div className="relative w-full sm:w-[280px] md:w-[320px] lg:w-[380px]">
-              <FaSearch className="absolute left-4 sm:left-5 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500 text-base sm:text-lg transition-colors duration-300" />
-              <input
-                type="text"
-                id="template-search"
-                placeholder="Search templates..."
-                value={searchTerm}
-                onChange={(e) => {
-                  setSearchTerm(e.target.value);
-                  setCurrentPage(1);
-                }}
-                className="w-full h-10 sm:h-12 pl-10 sm:pl-12 pr-4 sm:pr-5 border border-gray-200 dark:border-gray-600 rounded-full focus:ring-2 focus:ring-purple-400 focus:border-purple-400 dark:focus:ring-purple-500 dark:focus:border-purple-500 transition-all text-sm sm:text-base bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-600 dark:placeholder-gray-400 shadow-sm dark:shadow-gray-900/50"
-              />
-            </div>
+      {/* Second Row: Search + Favorite */}
+      <div className="flex gap-2 w-full">
+        <div className="relative flex-1">
+          <FaSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500 text-base transition-colors duration-300" />
+          <input
+            type="text"
+            id="template-search"
+            placeholder="Search templates..."
+            value={searchTerm}
+            onChange={(e) => {
+              setSearchTerm(e.target.value);
+              setCurrentPage(1);
+            }}
+            className="w-full h-10 pl-10 pr-4 border border-gray-200 dark:border-gray-600 rounded-full focus:ring-2 focus:ring-purple-400 focus:border-purple-400 dark:focus:ring-purple-500 dark:focus:border-purple-500 transition-all text-sm bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-600 dark:placeholder-gray-400 shadow-sm dark:shadow-gray-900/50"
+          />
+        </div>
 
-            <SecondaryBtn
-              className="relative rounded-full px-4 sm:px-6 py-2 sm:py-2.5 text-xs sm:text-sm font-medium hover:bg-purple-100 dark:hover:bg-purple-900/40 text-gray-900 dark:text-gray-200 border border-gray-200 dark:border-gray-600 hover:border-purple-300 dark:hover:border-purple-500 transition-all duration-200 hover:shadow-sm dark:hover:shadow-purple-900/20 group min-w-[100px] sm:min-w-[120px] bg-white dark:bg-gray-800"
-              onClick={() => handleFilter("favorites")}
-            >
-              Favorite
-              {favorites.length > 0 && (
-                <span className="absolute -top-1.5 sm:-top-2 -right-1.5 sm:-right-2 bg-red-500 text-white text-xs font-semibold rounded-full w-4 h-4 sm:w-5 sm:h-5 flex items-center justify-center shadow-sm dark:shadow-gray-900 group-hover:scale-110 transition-transform duration-200 text-[10px] sm:text-xs">
-                  {favorites.length}
-                </span>
-              )}
-            </SecondaryBtn>
-          </div>
-        </section>
+        <SecondaryBtn
+          className="relative rounded-full px-4 py-2.5 text-xs font-medium hover:bg-purple-100 dark:hover:bg-purple-900/40 text-gray-900 dark:text-gray-200 border border-gray-200 dark:border-gray-600 hover:border-purple-300 dark:hover:border-purple-500 transition-all duration-200 hover:shadow-sm dark:hover:shadow-purple-900/20 group min-w-[100px] bg-white dark:bg-gray-800 text-center"
+          onClick={() => handleFilter("favorites")}
+        >
+          Favorite
+          {favorites.length > 0 && (
+            <span className="absolute -top-1.5 -right-1.5 bg-red-500 text-white text-xs font-semibold rounded-full w-4 h-4 flex items-center justify-center shadow-sm dark:shadow-gray-900 group-hover:scale-110 transition-transform duration-200 text-[10px]">
+              {favorites.length}
+            </span>
+          )}
+        </SecondaryBtn>
+      </div>
+    </div>
+
+    {/* Tablet Layout: 3 buttons in first row, search + favorite in second row */}
+    <div className="hidden md:flex lg:hidden flex-col gap-3">
+      {/* First Row: Latest, Popular, Recommend */}
+      <div className="flex gap-3 w-full">
+        {[
+          { label: "Latest", type: "Latest" },
+          { label: "Popular", type: "popular" },
+          { label: "Recommend", type: "recommend" },
+        ].map((btn) => (
+          <SecondaryBtn
+            key={btn.type}
+            className="rounded-full px-5 py-2.5 text-sm font-medium hover:bg-purple-100 dark:hover:bg-purple-900/40 text-gray-900 dark:text-gray-200 border border-gray-200 dark:border-gray-600 hover:border-purple-300 dark:hover:border-purple-500 transition-all duration-200 hover:shadow-sm dark:hover:shadow-purple-900/20 flex-1 min-w-0 bg-white dark:bg-gray-800 text-center flex items-center justify-center"
+            onClick={() => handleFilter(btn.type)}
+          >
+            {btn.label}
+          </SecondaryBtn>
+        ))}
+      </div>
+
+      {/* Second Row: Search + Favorite */}
+      <div className="flex gap-3 w-full">
+        <div className="relative flex-1">
+          <FaSearch className="absolute left-5 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500 text-lg transition-colors duration-300" />
+          <input
+            type="text"
+            id="template-search"
+            placeholder="Search templates..."
+            value={searchTerm}
+            onChange={(e) => {
+              setSearchTerm(e.target.value);
+              setCurrentPage(1);
+            }}
+            className="w-full h-12 pl-12 pr-5 border border-gray-200 dark:border-gray-600 rounded-full focus:ring-2 focus:ring-purple-400 focus:border-purple-400 dark:focus:ring-purple-500 dark:focus:border-purple-500 transition-all text-base bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-600 dark:placeholder-gray-400 shadow-sm dark:shadow-gray-900/50"
+          />
+        </div>
+
+        <SecondaryBtn
+          className="relative rounded-full px-5 py-2.5 text-sm font-medium hover:bg-purple-100 dark:hover:bg-purple-900/40 text-gray-900 dark:text-gray-200 border border-gray-200 dark:border-gray-600 hover:border-purple-300 dark:hover:border-purple-500 transition-all duration-200 hover:shadow-sm dark:hover:shadow-purple-900/20 group min-w-[120px] bg-white dark:bg-gray-800 text-center flex items-center justify-center"
+          onClick={() => handleFilter("favorites")}
+        >
+          Favorite
+          {favorites.length > 0 && (
+            <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs font-semibold rounded-full w-5 h-5 flex items-center justify-center shadow-sm dark:shadow-gray-900 group-hover:scale-110 transition-transform duration-200">
+              {favorites.length}
+            </span>
+          )}
+        </SecondaryBtn>
+      </div>
+    </div>
+
+    {/* Desktop Layout: Original horizontal layout */}
+    <div className="hidden lg:flex flex-row justify-between items-center gap-6 w-full">
+      {/* Left Buttons */}
+      <div className="flex gap-3">
+        {[
+          { label: "Latest", type: "Latest" },
+          { label: "Popular", type: "popular" },
+          { label: "Recommend", type: "recommend" },
+        ].map((btn) => (
+          <SecondaryBtn
+            key={btn.type}
+            className="rounded-full px-6 py-2.5 text-sm font-medium hover:bg-purple-100 dark:hover:bg-purple-900/40 text-gray-900 dark:text-gray-200 border border-gray-200 dark:border-gray-600 hover:border-purple-300 dark:hover:border-purple-500 transition-all duration-200 hover:shadow-sm dark:hover:shadow-purple-900/20 min-w-[120px] bg-white dark:bg-gray-800 text-center flex items-center justify-center"
+            onClick={() => handleFilter(btn.type)}
+          >
+            {btn.label}
+          </SecondaryBtn>
+        ))}
+      </div>
+
+      {/* Right Search + Favorite */}
+      <div className="flex gap-3">
+        <div className="relative w-[380px]">
+          <FaSearch className="absolute left-5 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500 text-lg transition-colors duration-300" />
+          <input
+            type="text"
+            id="template-search"
+            placeholder="Search templates..."
+            value={searchTerm}
+            onChange={(e) => {
+              setSearchTerm(e.target.value);
+              setCurrentPage(1);
+            }}
+            className="w-full h-12 pl-12 pr-5 border border-gray-200 dark:border-gray-600 rounded-full focus:ring-2 focus:ring-purple-400 focus:border-purple-400 dark:focus:ring-purple-500 dark:focus:border-purple-500 transition-all text-base bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-600 dark:placeholder-gray-400 shadow-sm dark:shadow-gray-900/50"
+          />
+        </div>
+
+        <SecondaryBtn
+          className="relative rounded-full px-6 py-2.5 text-sm font-medium hover:bg-purple-100 dark:hover:bg-purple-900/40 text-gray-900 dark:text-gray-200 border border-gray-200 dark:border-gray-600 hover:border-purple-300 dark:hover:border-purple-500 transition-all duration-200 hover:shadow-sm dark:hover:shadow-purple-900/20 group min-w-[120px] bg-white dark:bg-gray-800 text-center flex items-center justify-center"
+          onClick={() => handleFilter("favorites")}
+        >
+          Favorite
+          {favorites.length > 0 && (
+            <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs font-semibold rounded-full w-5 h-5 flex items-center justify-center shadow-sm dark:shadow-gray-900 group-hover:scale-110 transition-transform duration-200">
+              {favorites.length}
+            </span>
+          )}
+        </SecondaryBtn>
+      </div>
+    </div>
+  </section>
 
         {/* Templates Grid Section */}
         <section className="w-full min-h-screen flex flex-col gap-6 md:gap-8">

@@ -194,7 +194,7 @@ export default function RegisterForm() {
     !!firstInvalidField;
 
   return (
-    <div className="relative min-h-screen flex items-center justify-center bg-gradient-to-br from-indigo-100 via-purple-100 to-pink-100 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 overflow-hidden p-4">
+    <div className="relative min-h-screen flex items-center justify-center bg-gradient-to-br from-indigo-100 via-purple-100 to-pink-100 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 overflow-hidden p-4 pt-20">
       <GlassBG />
       <div className="relative z-10 flex w-full max-w-4xl bg-white/10 backdrop-blur-2xl rounded-3xl shadow-2xl overflow-hidden dark:bg-gray-800/30">
         {/* Left Illustration */}
@@ -436,7 +436,7 @@ export default function RegisterForm() {
             Already have an account?{" "}
             <button
               type="button"
-              className="text-purple-600 dark:text-purple-400 hover:underline font-medium"
+              className="text-purple-600 dark:text-purple-400 hover:underline font-medium cursor-pointer"
               onClick={() => navigate("/auth/login")}
             >
               Login
