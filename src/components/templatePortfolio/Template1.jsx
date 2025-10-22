@@ -3,6 +3,7 @@ import heroImage from "../../assets/Adri.jpg";
 import workspaceImage from "../../assets/myApproach.jpg";
 import contactImage from "../../assets/Clients.jpg";
 import { Navigate, useNavigate } from "react-router-dom";
+import { Edit3, Sparkles, ArrowRight, Zap } from "lucide-react";
 
 const Template1 = () => {
   const [openFaq, setOpenFaq] = useState(null);
@@ -12,6 +13,7 @@ const Template1 = () => {
     email: "",
     message: "",
   });
+  const [isHoveringEdit, setIsHoveringEdit] = useState(false);
 
   const scrollToSection = (sectionId) => {
     const element = document.getElementById(sectionId);
@@ -134,7 +136,59 @@ const Template1 = () => {
         id="hero"
         className="min-h-screen flex items-center justify-between px-8 py-32 max-w-7xl mx-auto mt-20"
       >
-        <div onClick={() => navigate(`/editor`)} className="bg-primary text-white px-8 py-5 rounded-full font-bold text-xl left-220 fixed bottom-15 hover:scale-110 transition duration-500 cursor-pointer">Edit Template</div>
+        {/* Premium Edit Template Button */}
+        <div className="fixed bottom-15 left-220 z-40">
+          <div 
+            onClick={() => navigate('/editor')}
+            onMouseEnter={() => setIsHoveringEdit(true)}
+            onMouseLeave={() => setIsHoveringEdit(false)}
+            className="relative group cursor-pointer"
+          >
+            {/* Main Button */}
+            <div className="relative bg-primary text-white px-8 py-5 rounded-2xl font-bold text-xl shadow-2xl hover:shadow-3xl transition-all duration-500 hover:scale-105 border-2 border-white/20 backdrop-blur-sm">
+              <div className="flex items-center justify-center space-x-3">
+                <Edit3 className="w-6 h-6" />
+                <span>Edit Template</span>
+                <ArrowRight className="w-5 h-5 transform group-hover:translate-x-1 transition-transform" />
+              </div>
+              
+              {/* Sparkle Effects */}
+              <div className="absolute -top-1 -left-1">
+                <Sparkles className="w-4 h-4 text-yellow-300 animate-pulse" />
+              </div>
+              <div className="absolute -bottom-1 -right-1">
+                <Sparkles className="w-3 h-3 text-cyan-300 animate-pulse delay-75" />
+              </div>
+            </div>
+
+            {/* Hover Overlay Effect */}
+            {isHoveringEdit && (
+              <div className="absolute inset-0 bg-gradient-to-r from-purple-500/20 to-indigo-500/20 rounded-2xl blur-xl -z-10 animate-pulse"></div>
+            )}
+
+            {/* Floating Particles on Hover */}
+            {isHoveringEdit && (
+              <>
+                <div className="absolute -top-2 -right-2 w-3 h-3 bg-yellow-400 rounded-full animate-bounce delay-75"></div>
+                <div className="absolute -bottom-2 -left-2 w-2 h-2 bg-cyan-400 rounded-full animate-bounce delay-150"></div>
+                <div className="absolute top-1/2 -right-3 w-1.5 h-1.5 bg-pink-400 rounded-full animate-bounce delay-200"></div>
+              </>
+            )}
+
+            {/* Tooltip */}
+            <div className={`absolute -top-16 left-1/2 transform -translate-x-1/2 bg-gray-900 text-white px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-all duration-300 ${
+              isHoveringEdit ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2 pointer-events-none'
+            }`}>
+              <div className="flex items-center space-x-2">
+                <Zap className="w-4 h-4 text-yellow-400" />
+                <span>Customize this template</span>
+              </div>
+              {/* Tooltip arrow */}
+              <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-1 w-2 h-2 bg-gray-900 rotate-45"></div>
+            </div>
+          </div>
+        </div>
+
         <div className="flex-1 pr-12">
           <h1 className="text-7xl font-bold text-gray-900 mb-8">
             Hey, I'm Adri.
@@ -163,6 +217,7 @@ const Template1 = () => {
         </div>
       </main>
 
+      {/* Rest of your existing sections remain exactly the same */}
       {/* My Approach Section */}
       <section id="approach" className="px-8 py-24 bg-amber-50">
         <div className="max-w-7xl mx-auto">

@@ -9,6 +9,8 @@ import { faBriefcase, faUserGraduate, faCamera, faUpload } from '@fortawesome/fr
 const ModernTemplate = ({ data, styles, isEditing }) => {
   const { updateUser, updateEducation, updateJob, updateSkill, updateProject, updateSocialAccount } = usePortfolio();
   const [uploading, setUploading] = useState(false);
+  const [localProfileImage, setLocalProfileImage] = useState(null);
+  const [localWorkspaceImage, setLocalWorkspaceImage] = useState(null);
   const fileInputRef = useRef(null);
 
   if (!data) {
@@ -17,7 +19,7 @@ const ModernTemplate = ({ data, styles, isEditing }) => {
 
   const { user, education, jobs, skills, projects, social_accounts } = data;
 
-  // Handle profile picture upload
+  // Handle profile picture upload - Static version
   const handleImageUpload = async (event) => {
     const file = event.target.files[0];
     if (!file) return;
@@ -37,21 +39,20 @@ const ModernTemplate = ({ data, styles, isEditing }) => {
     setUploading(true);
 
     try {
-      // Option 1: Upload to your backend and get URL
-      // const imageUrl = await uploadToBackend(file);
-      
-      // Option 2: Create object URL for immediate preview (temporary)
+      // Create object URL for immediate preview
       const objectUrl = URL.createObjectURL(file);
       
-      // Update user profile picture
-      updateUser(user.id, { profile_picture: objectUrl });
+      // Store locally for immediate display
+      setLocalProfileImage(objectUrl);
       
-      // If you have backend upload, you would use:
-      // updateUser(user.id, { profile_picture: imageUrl });
+      // Optional: You can still call your updateUser if you want to persist it
+      // updateUser(user.id, { profile_picture: objectUrl });
+      
+      console.log('Profile image updated locally:', objectUrl);
       
     } catch (error) {
-      console.error('Error uploading image:', error);
-      alert('Error uploading image. Please try again.');
+      console.error('Error processing image:', error);
+      alert('Error processing image. Please try again.');
     } finally {
       setUploading(false);
       // Reset file input
@@ -61,7 +62,7 @@ const ModernTemplate = ({ data, styles, isEditing }) => {
     }
   };
 
-  // Handle workspace image upload
+  // Handle workspace image upload - Static version
   const handleWorkspaceImageUpload = async (event) => {
     const file = event.target.files[0];
     if (!file) return;
@@ -80,14 +81,14 @@ const ModernTemplate = ({ data, styles, isEditing }) => {
 
     try {
       const objectUrl = URL.createObjectURL(file);
-      // You might want to store this in a separate state or context
-      // For now, we'll just update a local state or you can extend your data structure
-      console.log('Workspace image uploaded:', objectUrl);
-      // If you have a way to store workspace images, update it here
+      // Store locally for immediate display
+      setLocalWorkspaceImage(objectUrl);
+      
+      console.log('Workspace image updated locally:', objectUrl);
       
     } catch (error) {
-      console.error('Error uploading workspace image:', error);
-      alert('Error uploading image. Please try again.');
+      console.error('Error processing image:', error);
+      alert('Error processing image. Please try again.');
     } finally {
       setUploading(false);
     }
@@ -98,6 +99,15 @@ const ModernTemplate = ({ data, styles, isEditing }) => {
       fileInputRef.current.setAttribute('data-type', type);
       fileInputRef.current.click();
     }
+  };
+
+  // Get the current image to display
+  const getProfileImage = () => {
+    return localProfileImage || user?.profile_picture || heroImage;
+  };
+
+  const getWorkspaceImage = () => {
+    return localWorkspaceImage || workspaceImage;
   };
 
   return (
@@ -229,19 +239,11 @@ const ModernTemplate = ({ data, styles, isEditing }) => {
           <div className="relative w-full max-w-lg">
             <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 via-purple-500/10 to-cyan-500/10 rounded-3xl transform -rotate-2"></div>
             <div className="relative rounded-3xl w-full h-96 bg-gradient-to-br from-blue-500/20 to-purple-500/20 shadow-lg flex items-center justify-center overflow-hidden group">
-              {user?.profile_picture ? (
-                <img
-                  src={user.profile_picture}
-                  alt={`${user.first_name} ${user.last_name}`}
-                  className="w-full h-full object-cover"
-                />
-              ) : (
-                <img
-                  src={heroImage}
-                  alt="Profile"
-                  className="relative rounded-3xl w-full h-full object-cover shadow-lg"
-                />
-              )}
+              <img
+                src={getProfileImage()}
+                alt={`${user?.first_name || ''} ${user?.last_name || ''}`}
+                className="w-full h-full object-cover"
+              />
               
               {/* Upload Overlay - Only show when editing */}
               {isEditing && (
@@ -276,7 +278,7 @@ const ModernTemplate = ({ data, styles, isEditing }) => {
           <div className="grid grid-cols-2 gap-16 items-center">
             <div className="relative group">
               <img
-                src={workspaceImage}
+                src={getWorkspaceImage()}
                 alt="Workspace"
                 className="rounded-3xl w-full h-auto object-cover shadow-lg"
               />

@@ -10,8 +10,8 @@ import MobileFloating from "../../assets/mobile-element1.svg";
 import TabletFloating from "../../assets/tablet-element.svg";
 import { SecondaryBtn } from "../../components/button/Button";
 import { FaSearch } from "react-icons/fa";
-import { HeartIcon } from "lucide-react";
-import template1 from "../../assets/Adri.jpg";
+import { HeartIcon, Lock, Wrench } from "lucide-react";
+import template1 from "../../assets/adri-2.png";
 import template2 from "../../assets/card-img2.png";
 import template3 from "../../assets/card-img3.png";
 import template4 from "../../assets/card-img4.png";
@@ -27,10 +27,10 @@ import { useNavigate } from "react-router-dom";
 import CrevoFooter from "../../components/footer/Footer";
 
 const templateCards = {
-  templates: [
+  latest: [
     {
       id: 1,
-      title: "Modern Portfolio",
+      title: "Adri",
       desc: "Suitable for professionals who prefer a sleek, timeless look.",
       image: template1,
     },
@@ -57,180 +57,6 @@ const templateCards = {
       title: "Bold & Bright",
       desc: "Designed for those who want to make a statement with vibrant colors.",
       image: template5,
-    },
-    {
-      id: 6,
-      title: "Dark Mode",
-      desc: "Modern look that's easy on the eyes, especially in low-light environments.",
-      image: template6,
-    },
-    {
-      id: 7,
-      title: "Corporate Blue",
-      desc: "Professional template perfect for business professionals.",
-      image: template6,
-    },
-    {
-      id: 8,
-      title: "Artistic Vision",
-      desc: "Express your creativity with this vibrant artistic template.",
-      image: template5,
-    },
-    {
-      id: 9,
-      title: "Tech Innovator",
-      desc: "Modern tech-focused design for developers and engineers.",
-      image: template4,
-    },
-    {
-      id: 10,
-      title: "Elegant Simplicity",
-      desc: "A clean and simple design for those who value minimalism.",
-      image: template3,
-    },
-    {
-      id: 11,
-      title: "Vibrant Portfolio",
-      desc: "Showcase your work with bold colors and dynamic layouts.",
-      image: template2,
-    },
-    {
-      id: 12,
-      title: "Classic Resume",
-      desc: "A timeless design that highlights your professional journey.",
-      image: template1,
-    },
-    {
-      id: 13,
-      title: "Creative Burst",
-      desc: "A lively and colorful template for creative professionals.",
-      image: template1,
-    },
-    {
-      id: 14,
-      title: "Sleek & Modern",
-      desc: "A contemporary design for those who want to stand out.",
-      image: template7,
-    },
-    {
-      id: 15,
-      title: "Professional Edge",
-      desc: "A sharp and professional look for career-focused individuals.",
-      image: template8,
-    },
-    {
-      id: 16,
-      title: "Artistic Flair",
-      desc: "A unique and artistic design to showcase your creativity.",
-      image: template9,
-    },
-    {
-      id: 17,
-      title: "Tech Savvy",
-      desc: "A modern and tech-oriented template for IT professionals.",
-      image: template10,
-    },
-    {
-      id: 18,
-      title: "Modern Portfolio",
-      desc: "Suitable for professionals who prefer a sleek, timeless look.",
-      image: template1,
-    },
-    {
-      id: 19,
-      title: "Creative Showcase",
-      desc: "Ideal for artists and designers looking to showcase their work.",
-      image: template2,
-    },
-    {
-      id: 20,
-      title: "Professional Resume",
-      desc: "Perfect for job seekers wanting to highlight their skills and experience.",
-      image: template3,
-    },
-    {
-      id: 21,
-      title: "Minimalist Design",
-      desc: "Great for those who appreciate simplicity and elegance.",
-      image: template4,
-    },
-    {
-      id: 22,
-      title: "Bold & Bright",
-      desc: "Designed for those who want to make a statement with vibrant colors.",
-      image: template5,
-    },
-    {
-      id: 23,
-      title: "Dark Mode",
-      desc: "Modern look that's easy on the eyes, especially in low-light environments.",
-      image: template6,
-    },
-    {
-      id: 24,
-      title: "Corporate Blue",
-      desc: "Professional template perfect for business professionals.",
-      image: template6,
-    },
-    {
-      id: 25,
-      title: "Artistic Vision",
-      desc: "Express your creativity with this vibrant artistic template.",
-      image: template5,
-    },
-    {
-      id: 26,
-      title: "Tech Innovator",
-      desc: "Modern tech-focused design for developers and engineers.",
-      image: template4,
-    },
-    {
-      id: 27,
-      title: "Elegant Simplicity",
-      desc: "A clean and simple design for those who value minimalism.",
-      image: template3,
-    },
-    {
-      id: 28,
-      title: "Vibrant Portfolio",
-      desc: "Showcase your work with bold colors and dynamic layouts.",
-      image: template2,
-    },
-    {
-      id: 29,
-      title: "Classic Resume",
-      desc: "A timeless design that highlights your professional journey.",
-      image: template1,
-    },
-    {
-      id: 30,
-      title: "Creative Burst",
-      desc: "A lively and colorful template for creative professionals.",
-      image: template1,
-    },
-    {
-      id: 31,
-      title: "Sleek & Modern",
-      desc: "A contemporary design for those who want to stand out.",
-      image: template7,
-    },
-    {
-      id: 32,
-      title: "Professional Edge",
-      desc: "A sharp and professional look for career-focused individuals.",
-      image: template8,
-    },
-    {
-      id: 33,
-      title: "Artistic Flair",
-      desc: "A unique and artistic design to showcase your creativity.",
-      image: template9,
-    },
-    {
-      id: 34,
-      title: "Tech Savvy",
-      desc: "A modern and tech-oriented template for IT professionals.",
-      image: template10,
     },
   ],
   popular: [
@@ -349,7 +175,7 @@ const templateCards = {
 
 const Template = () => {
   const [currentPage, setCurrentPage] = useState(1);
-  const [activeTab, setActiveTab] = useState("templates");
+  const [activeTab, setActiveTab] = useState("latest");
   const [favorites, setFavorites] = useState([]);
   const [searchTerm, setSearchTerm] = useState("");
   const itemsPerPage = 6;
@@ -385,6 +211,9 @@ const Template = () => {
   // Check if template is favorited
   const isFavorite = (templateId, category) =>
     favorites.some((fav) => fav.id === templateId && fav.category === category);
+
+  // Check if template is available (only ID 1 is available)
+  const isTemplateAvailable = (templateId) => templateId === 1;
 
   // Derived data: tab data + search + pagination
   const rawTabData = useMemo(
@@ -428,6 +257,14 @@ const Template = () => {
   };
 
   const navigate = useNavigate();
+
+  // Handle template click - only allow ID 1
+  const handleTemplateClick = (card) => {
+    if (isTemplateAvailable(card.id)) {
+      navigate(`/template/${card.id}`);
+    }
+    // Do nothing if template is not available
+  };
 
   return (
     <>
@@ -620,7 +457,7 @@ const Template = () => {
           {/* Left Buttons */}
           <div className="flex flex-wrap justify-center lg:justify-start gap-2 sm:gap-3 w-full lg:w-auto">
             {[
-              { label: "Templates", type: "templates" },
+              { label: "latest", type: "latest" },
               { label: "Popular", type: "popular" },
               { label: "Recommend", type: "recommend" },
             ].map((btn) => (
@@ -692,22 +529,71 @@ const Template = () => {
                 {currentTemplates.map((card) => (
                   <div
                     key={`${activeTab}-${card.id}`}
-                    onClick={() => navigate(`/template/${card.id}`)}
-                    className="bg-white dark:bg-gray-800 rounded-lg sm:rounded-xl shadow-md dark:shadow-gray-900/50 pb-3 sm:pb-4 hover:scale-[1.02] sm:hover:scale-[1.03] transform transition-all duration-300 border border-gray-100 dark:border-gray-700 hover:shadow-xl dark:hover:shadow-gray-800/50 cursor-pointer"
+                    onClick={() => handleTemplateClick(card)}
+                    className={`bg-white dark:bg-gray-800 rounded-lg sm:rounded-xl shadow-md dark:shadow-gray-900/50 pb-3 sm:pb-4 transform transition-all duration-300 border border-gray-100 dark:border-gray-700 hover:shadow-xl dark:hover:shadow-gray-800/50 relative ${
+                      isTemplateAvailable(card.id) 
+                        ? 'hover:scale-[1.02] sm:hover:scale-[1.03] cursor-pointer' 
+                        : 'cursor-not-allowed opacity-80'
+                    }`}
                   >
                     <div className="relative w-full h-48 sm:h-56 md:h-64 overflow-hidden rounded-t-lg sm:rounded-t-xl border-b border-gray-200 dark:border-gray-600 group">
                       <img
                         src={card.image}
                         alt={card.title}
-                        className="w-full h-full object-cover transition-transform duration-[5000ms] ease-linear group-hover:-translate-y-[calc(100%-16rem)]"
+                        className={`w-full h-full object-cover transition-transform duration-[5000ms] ease-linear ${
+                          isTemplateAvailable(card.id) 
+                            ? 'group-hover:-translate-y-[calc(100%-16rem)]' 
+                            : ''
+                        }`}
                       />
-                      <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 dark:bg-white/0 dark:group-hover:bg-white/5 transition-all duration-300 rounded-t-lg sm:rounded-t-xl" />
+                      <div className={`absolute inset-0 transition-all duration-300 rounded-t-lg sm:rounded-t-xl ${
+                        isTemplateAvailable(card.id) 
+                          ? 'bg-black/0 group-hover:bg-black/10 dark:bg-white/0 dark:group-hover:bg-white/5' 
+                          : 'bg-black/30 dark:bg-black/50'
+                      }`} />
+                      
+                      {/* Maintenance Overlay for unavailable templates */}
+                      {!isTemplateAvailable(card.id) && (
+                        <div className="absolute inset-0 bg-black/60 dark:bg-black/70 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 rounded-t-lg sm:rounded-t-xl">
+                          <div className="text-center p-4">
+                            <div className="flex justify-center mb-3">
+                              <div className="relative">
+                                <Wrench className="w-8 h-8 text-white animate-spin" />
+                                <Lock className="w-4 h-4 text-white absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2" />
+                              </div>
+                            </div>
+                            <h3 className="text-white font-semibold text-lg mb-2">
+                              Under Maintenance
+                            </h3>
+                            <p className="text-gray-200 text-sm max-w-xs">
+                              This template is currently being updated. Check back soon!
+                            </p>
+                          </div>
+                        </div>
+                      )}
                     </div>
+                    
+                    {/* Lock icon badge for unavailable templates */}
+                    {!isTemplateAvailable(card.id) && (
+                      <div className="absolute top-2 right-2 bg-yellow-500 text-white p-1.5 rounded-full shadow-lg">
+                        <Lock className="w-3 h-3" />
+                      </div>
+                    )}
+
                     <section className="p-3 sm:p-4 relative flex flex-row">
                       <span className="flex flex-col gap-1 sm:gap-2 w-full">
                         <section className="flex justify-between items-start">
-                          <h3 className="text-lg sm:text-xl font-semibold uppercase text-gray-900 dark:text-white transition-colors duration-300 line-clamp-1">
+                          <h3 className={`text-lg sm:text-xl font-semibold uppercase transition-colors duration-300 line-clamp-1 ${
+                            isTemplateAvailable(card.id) 
+                              ? 'text-gray-900 dark:text-white' 
+                              : 'text-gray-500 dark:text-gray-400'
+                          }`}>
                             {card.title}
+                            {!isTemplateAvailable(card.id) && (
+                              <span className="ml-2 text-xs text-yellow-600 dark:text-yellow-400 font-normal">
+                                (Coming Soon)
+                              </span>
+                            )}
                           </h3>
                           <button
                             aria-label="Toggle favorite"
@@ -740,7 +626,11 @@ const Template = () => {
                             />
                           </button>
                         </section>
-                        <p className="text-gray-600 dark:text-gray-300 text-sm sm:text-base transition-colors duration-300 line-clamp-2">
+                        <p className={`text-sm sm:text-base transition-colors duration-300 line-clamp-2 ${
+                          isTemplateAvailable(card.id) 
+                            ? 'text-gray-600 dark:text-gray-300' 
+                            : 'text-gray-400 dark:text-gray-500'
+                        }`}>
                           {card.desc}
                         </p>
                       </span>
