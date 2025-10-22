@@ -6,6 +6,7 @@ import workspaceImage from "../../assets/myApproach.jpg";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faBriefcase, faUserGraduate, faCamera, faUpload } from '@fortawesome/free-solid-svg-icons';
 import { getSocialIcon } from '../../utils/socialIcons';
+import { href } from 'react-router-dom';
 
 const ModernTemplate = ({ data, styles, isEditing }) => {
   const { updateUser, updateEducation, updateJob, updateSkill, updateProject, updateSocialAccount } = usePortfolio();
@@ -138,7 +139,7 @@ const ModernTemplate = ({ data, styles, isEditing }) => {
 
       <header className="top-30 left-6 right-0 z-50 w-344 flex items-center justify-between px-8 py-6 bg-amber-50 shadow-sm">
         <div className="text-xl font-normal">
-          <InlineEditor
+          {/* <InlineEditor
             value={`${user?.first_name || ''} ${user?.last_name || ''}`.trim() || 'Your Name'}
             onSave={(value) => {
               const names = value.split(' ');
@@ -149,10 +150,11 @@ const ModernTemplate = ({ data, styles, isEditing }) => {
             }}
             isEditing={isEditing}
             className="text-xl font-bold"
-          />
+          /> */}
+          Theoun Seyha
         </div>
         <nav className="flex items-center gap-6">
-          {['Home', 'About', 'Experience', 'Skills', 'Projects'].map((item) => (
+          {['Home', 'About', 'Education', 'Experience', 'Skills', 'Projects'].map((item) => (
             <a
               key={item}
               href={`#${item.toLowerCase()}`}
@@ -187,7 +189,7 @@ const ModernTemplate = ({ data, styles, isEditing }) => {
           {/* Name */}
           <h1 className="text-7xl font-bold text-gray-900 mb-8">
             Hey, I'm {' '}
-            <InlineEditor
+            {/* <InlineEditor
               value={`${user?.first_name || ''} ${user?.last_name || ''}`.trim() || 'Your Name'}
               onSave={(value) => {
                 const names = value.split(' ');
@@ -198,7 +200,8 @@ const ModernTemplate = ({ data, styles, isEditing }) => {
               }}
               isEditing={isEditing}
               className="text-7xl font-bold text-gray-900 inline-block"
-            />
+            /> */}
+            Theoun Seyha
           </h1>
           
           
@@ -312,7 +315,7 @@ const ModernTemplate = ({ data, styles, isEditing }) => {
       </section>
 
       {/* Education Section */}
-      <section id="experience" className="py-24 relative bg-[#1C2A38]">
+      <section id="education" className="py-24 relative bg-[#1C2A38]">
   <div className="max-w-7xl mx-auto px-6">
     {/* Header */}
     <div className="text-center mb-20">
@@ -396,7 +399,7 @@ const ModernTemplate = ({ data, styles, isEditing }) => {
       </div>
 
       {/* Experience Section - Right Side */}
-      <div className="relative">
+      <div id='experience' className="relative">
         <div className="text-center mb-12">
           <div className="inline-flex items-center justify-center w-20 h-20 bg-white/10 rounded-2xl backdrop-blur-sm border border-white/20 mb-4">
             <svg className="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -718,7 +721,8 @@ const ModernTemplate = ({ data, styles, isEditing }) => {
   <div className="max-w-5xl mx-auto px-6 relative z-10">
     <div className="flex justify-between items-center">
       <p className="text-white text-lg">
-        © {new Date().getFullYear()} {user?.first_name} {user?.last_name}
+        {/*   {new Date().getFullYear()} {user?.first_name} {user?.last_name} */}
+        © Theoun Seyha
       </p>
       
       {/* Social Links - Using display_logo_url for dark backgrounds */}

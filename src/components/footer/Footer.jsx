@@ -6,11 +6,30 @@ import {
   faYoutube,
   faLinkedin,
 } from "@fortawesome/free-brands-svg-icons";
+import { faArrowUpRightFromSquare } from "@fortawesome/free-solid-svg-icons"; // Correct import
 import logo from "../../assets/crevoV1-cropped.svg";
 import istadLogo from "../../assets/ISTAD.png";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 const CrevoFooter = () => {
+  const navigate = useNavigate();
+
+  const handleLogoClick = () => {
+    // Navigate to home page
+    navigate('/');
+    
+    // Use setTimeout to ensure the page has loaded before scrolling
+    setTimeout(() => {
+      const homeHeroSection = document.getElementById('home-hero');
+      if (homeHeroSection) {
+        homeHeroSection.scrollIntoView({ 
+          behavior: 'smooth',
+          block: 'start'
+        });
+      }
+    }, 100);
+  };
+
   return (
     <footer className="bg-gradient-to-b from-white via-purple-50 to-pink-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 border-t border-gray-100 dark:border-gray-800 py-8 sm:py-10 px-4 sm:px-8 md:px-12 relative overflow-hidden transition-colors duration-300">
       {/* Background overlay */}
@@ -28,11 +47,16 @@ const CrevoFooter = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10 md:gap-16 mb-12 text-center sm:text-left">
           {/* Brand */}
           <div className="flex flex-col items-center sm:items-start">
-            <img
-              src={logo}
-              alt="Crevo Logo"
-              className="w-24 sm:w-28 md:w-32 h-auto mb-4 filter dark:invert dark:brightness-0 dark:hue-rotate-180 transition-all duration-300"
-            />
+            <button
+              onClick={handleLogoClick}
+              className="focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 rounded-lg transition-all duration-300"
+            >
+              <img
+                src={logo}
+                alt="Crevo Logo"
+                className="w-24 sm:w-28 md:w-32 h-auto mb-4 filter dark:invert dark:brightness-0 dark:hue-rotate-180 transition-all duration-300 cursor-pointer hover:scale-105 transform"
+              />
+            </button>
             <p className="text-gray-600 dark:text-gray-300 leading-relaxed mb-6 font-[Nunito Sans] text-[14px] sm:text-[15px] md:text-[16px] transition-colors duration-300 text-center sm:text-left">
               Crevo empowers creators to design, manage, and share digital
               experiences beautifully and efficiently.
@@ -87,9 +111,13 @@ const CrevoFooter = () => {
                 <li key={i}>
                   <Link
                     to={item.to}
-                    className="block text-gray-600 dark:text-gray-300 hover:text-purple-700 dark:hover:text-purple-300 font-medium transition-all duration-200 px-2 py-1 rounded-lg hover:bg-purple-50 dark:hover:bg-purple-900/30 text-sm sm:text-base"
+                    className="flex items-center text-gray-600 dark:text-gray-300 hover:text-purple-700 dark:hover:text-purple-300 font-medium transition-all duration-200 px-2 py-1 rounded-lg hover:bg-purple-50 dark:hover:bg-purple-900/30 text-sm sm:text-base group"
                   >
                     {item.name}
+                    <FontAwesomeIcon 
+                      icon={faArrowUpRightFromSquare} 
+                      className="ml-2 text-xs opacity-70 group-hover:opacity-100 transition-opacity duration-200" 
+                    />
                   </Link>
                 </li>
               ))}
@@ -105,25 +133,37 @@ const CrevoFooter = () => {
               <li>
                 <Link
                   to="/about"
-                  className="block text-gray-600 dark:text-gray-300 hover:text-purple-700 dark:hover:text-purple-300 font-medium transition-all duration-200 px-2 py-1 rounded-lg hover:bg-purple-50 dark:hover:bg-purple-900/30 text-sm sm:text-base"
+                  className="flex items-center text-gray-600 dark:text-gray-300 hover:text-purple-700 dark:hover:text-purple-300 font-medium transition-all duration-200 px-2 py-1 rounded-lg hover:bg-purple-50 dark:hover:bg-purple-900/30 text-sm sm:text-base group"
                 >
                   Privacy Policy
+                  <FontAwesomeIcon 
+                    icon={faArrowUpRightFromSquare} 
+                    className="ml-2 text-xs opacity-70 group-hover:opacity-100 transition-opacity duration-200" 
+                  />
                 </Link>
               </li>
               <li>
                 <Link
                   to="/support"
-                  className="block text-gray-600 dark:text-gray-300 hover:text-purple-700 dark:hover:text-purple-300 font-medium transition-all duration-200 px-2 py-1 rounded-lg hover:bg-purple-50 dark:hover:bg-purple-900/30 text-sm sm:text-base"
+                  className="flex items-center text-gray-600 dark:text-gray-300 hover:text-purple-700 dark:hover:text-purple-300 font-medium transition-all duration-200 px-2 py-1 rounded-lg hover:bg-purple-50 dark:hover:bg-purple-900/30 text-sm sm:text-base group"
                 >
                   Legal Notice
+                  <FontAwesomeIcon 
+                    icon={faArrowUpRightFromSquare} 
+                    className="ml-2 text-xs opacity-70 group-hover:opacity-100 transition-opacity duration-200" 
+                  />
                 </Link>
               </li>
               <li>
                 <Link
                   to="/support"
-                  className="block text-gray-600 dark:text-gray-300 hover:text-purple-700 dark:hover:text-purple-300 font-medium transition-all duration-200 px-2 py-1 rounded-lg hover:bg-purple-50 dark:hover:bg-purple-900/30 text-sm sm:text-base"
+                  className="flex items-center text-gray-600 dark:text-gray-300 hover:text-purple-700 dark:hover:text-purple-300 font-medium transition-all duration-200 px-2 py-1 rounded-lg hover:bg-purple-50 dark:hover:bg-purple-900/30 text-sm sm:text-base group"
                 >
                   Contact Support
+                  <FontAwesomeIcon 
+                    icon={faArrowUpRightFromSquare} 
+                    className="ml-2 text-xs opacity-70 group-hover:opacity-100 transition-opacity duration-200" 
+                  />
                 </Link>
               </li>
             </ul>
@@ -150,7 +190,6 @@ const CrevoFooter = () => {
               Crevo
             </span>. All Rights Reserved.
           </p>
-          
         </div>
       </div>
 

@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 
 import homeSection2 from "../../assets/homeSection2.png";
@@ -90,8 +90,10 @@ const Home = () => {
     };
   }, []);
 
+
+
   return (
-    <div className="min-h-screen bg-white text-gray-900 dark:bg-gray-900 dark:text-gray-100 transition-colors duration-300">
+    <div id="home-hero" className="min-h-screen bg-white text-gray-900 dark:bg-gray-900 dark:text-gray-100 transition-colors duration-300">
       <section className="relative min-h-screen overflow-hidden flex items-center bg-gradient-to-br from-blue-50 to-white dark:from-gray-800 dark:to-gray-900">
         <div className="absolute top-20 left-10 w-20 h-20 bg-blue-400/30 dark:bg-blue-600/20 rounded-full blur-xl animate-float"></div>
         <div className="absolute top-40 right-20 w-16 h-16 bg-purple-400/30 dark:bg-purple-600/20 rounded-xl [animation-delay:1s] animate-float"></div>

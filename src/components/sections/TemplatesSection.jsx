@@ -1,8 +1,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import template1 from '../../assets/Adri.jpg'
-import template2 from '../../assets/homePreview2.png'
-import template3 from '../../assets/homePreview3.png'
+import template1 from '../../assets/preview-1.webp'
+import template2 from '../../assets/preview-2.webp'
+import template3 from '../../assets/preview-3.png'
 import GlassCard from '../glass/GlassCard';
 
 // Template data
@@ -175,7 +175,7 @@ function TemplatesSection() {
                       <img 
                         src={template.image} 
                         alt={template.title}
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-120 scale-110"
                       />
                     </div>
                     
