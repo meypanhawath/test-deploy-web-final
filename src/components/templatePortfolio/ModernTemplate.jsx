@@ -201,23 +201,7 @@ const ModernTemplate = ({ data, styles, isEditing }) => {
             />
           </h1>
           
-          {/* Social Links */}
-          <div className="flex gap-4 mb-12">
-            {social_accounts?.map((social) => (
-              <a
-                key={social.id}
-                href={social.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-4 bg-white/60 backdrop-blur-sm rounded-2xl shadow-lg hover:shadow-xl hover:scale-110 transition-all border border-white/40"
-              >
-                <span className="text-lg font-medium bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-                  {social.name}
-                </span>
-              </a>
-            ))}
-          </div>
-
+          
           {/* Action Buttons */}
           <div className="flex gap-4">
             <a 
