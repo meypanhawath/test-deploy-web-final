@@ -17,7 +17,6 @@ const AboutManager = ({ user }) => {
   return (
     <div>
       <h3 className="text-lg font-semibold text-gray-800 mb-4">About Me</h3>
-      
       <div className="space-y-4">
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-1">

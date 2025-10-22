@@ -65,6 +65,7 @@ const PortfolioEditor = () => {
       <div className="flex-1 flex">
         {/* Preview Area - 3 parts */}
         <div className="flex-1 overflow-y-auto bg-gray-100 p-6">
+          
           <PreviewArea />
         </div>
 

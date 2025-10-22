@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { PrimaryBtn } from "../../components/button/Button";
 import Support from "../../assets/Support.png";
-import Logo from "../../assets/logo.svg";
+import Logo from "../../assets/crevoV1-cropped.svg";
 import emailjs from "@emailjs/browser";
 import GlassCard from "../../components/glass/GlassCard";
 

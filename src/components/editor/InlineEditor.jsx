@@ -6,7 +6,7 @@ const InlineEditor = ({
   isEditing, 
   type = 'text',
   className = '',
-  placeholder = 'Click to edit...',
+  placeholder = 'Click to edit',
   rows = 3
 }) => {
   const [isEditingLocal, setIsEditingLocal] = useState(false);
@@ -36,7 +36,7 @@ const InlineEditor = ({
     return (
       <div 
         onClick={() => isEditing && setIsEditingLocal(true)}
-        className={`cursor-pointer hover:bg-gray-50 rounded px-1 py-1 ${className}`}
+        className={`cursor-pointer hover:border-black hover:border-2 rounded px-1 py-1 ${className}`}
         title="Double-click to edit"
       >
         {value || placeholder}
@@ -53,10 +53,10 @@ const InlineEditor = ({
           onBlur={handleSave}
           onKeyDown={handleKeyDown}
           rows={rows}
-          className={`w-full p-2 border border-blue-500 rounded focus:outline-none focus:ring-2 focus:ring-blue-200 ${className}`}
+          className={`w-full p-2 border border-primary rounded focus:outline-none ${className}`}
           autoFocus
         />
-        <div className="absolute top-full left-0 mt-1 text-xs text-gray-500">
+        <div className="absolute top-full left-0 mt-1 text-xs">
           Press Enter to save, Escape to cancel
         </div>
       </div>
@@ -71,7 +71,7 @@ const InlineEditor = ({
         onChange={(e) => setLocalValue(e.target.value)}
         onBlur={handleSave}
         onKeyDown={handleKeyDown}
-        className={`p-1 border border-blue-500 rounded focus:outline-none focus:ring-2 focus:ring-blue-200 ${className}`}
+        className={`p-1 border border-black rounded text-gray-400 focus:outline-none ${className}`}
         autoFocus
       />
       <div className="absolute top-full left-0 mt-1 text-xs text-gray-500">

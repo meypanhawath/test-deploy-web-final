@@ -21,6 +21,7 @@ import Template1 from "./components/templatePortfolio/Template1";
 
 // Import PortfolioProvider
 import { PortfolioProvider } from "./contexts/PortfolioContext";
+import StaticPortfolio from "./components/templatePortfolio/StaticPortfolio";
 
 function App() {
   return (
@@ -37,6 +38,7 @@ function App() {
             <Route path="/about" element={<About />} />
             <Route path="/support" element={<Support />} />
             <Route path="/template/1" element={<Template1 />} />
+            <Route path="/myPortfolio" element={<StaticPortfolio />} />
 
             {/* Protected routes */}
             <Route

@@ -4,7 +4,6 @@ import './index.css'
 import 'preline'
 import App from './App.jsx'
 
-// ✅ STEP 5: Set dark mode on initial load (before rendering)
 const theme = localStorage.getItem("theme")
 if (theme === "dark") {
   document.documentElement.classList.add("dark")
