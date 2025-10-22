@@ -712,75 +712,64 @@ const ModernTemplate = ({ data, styles, isEditing }) => {
 </section>
 
       {/* Footer */}
-<footer className="py-12 bg-[#1C2A38] text-white">
-  <div className="max-w-7xl mx-auto px-6">
-    <div className="flex flex-col md:flex-row justify-between items-center gap-6">
-      {/* Copyright and Name */}
-      <div className="flex items-center gap-2 text-gray-300">
-        <span>© {new Date().getFullYear()} </span>
-        <InlineEditor
-          value={`${user?.first_name || ''} ${user?.last_name || ''}`.trim() || 'Your Name'}
-          onSave={(value) => {
-            const names = value.split(' ');
-            updateUser(user.id, {
-              first_name: names[0] || '',
-              last_name: names.slice(1).join(' ') || ''
-            });
-          }}
-          isEditing={isEditing}
-          className="font-semibold hover:bg-white/10 rounded-lg px-2 py-1 transition-colors text-white"
-        />
-        <span>. All rights reserved.</span>
-      </div>
-
-      {/* Social Links */}
-      <div className="flex gap-4">
+<footer className="py-10 relative overflow-hidden">
+  <div className="absolute inset-0 bg-[#1C2A38]"></div>
+  
+  <div className="max-w-5xl mx-auto px-6 relative z-10">
+    <div className="flex justify-between items-center">
+      <p className="text-white text-lg">
+        © {new Date().getFullYear()} {user?.first_name} {user?.last_name}
+      </p>
+      
+      {/* Social Links - Using display_logo_url for dark backgrounds */}
+      
+      <div>
+          <p className='text-white mb-5'>Follow me on social media:</p>
+        
+      <div className="flex items-center gap-4">
+        
         {social_accounts?.filter(social => social.is_public).map((social) => (
           <a
             key={social.id}
             href={social.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="group p-3 bg-white/10 backdrop-blur-sm rounded-xl hover:bg-white/20 transition-all duration-300 hover:scale-110 border border-white/20 hover:border-white/30"
+            className="hover:scale-110 transition-transform duration-200 group"
             title={social.name}
           >
-            {social.image_url ? (
-              <div className="w-6 h-6 flex items-center justify-center">
-                <img 
-                  src={social.image_url} 
-                  alt={social.name}
-                  className="w-5 h-5 object-contain filter brightness-0 invert group-hover:brightness-100 group-hover:invert-0 transition-all duration-300"
-                  onError={(e) => {
-                    e.target.style.display = 'none';
-                    const fallback = document.createElement('div');
-                    fallback.className = 'w-5 h-5 bg-white/20 rounded flex items-center justify-center text-xs font-medium text-white';
-                    fallback.textContent = social.name?.charAt(0) || '?';
-                    e.target.parentNode.appendChild(fallback);
-                  }}
-                />
-              </div>
-            ) : (
-              <div className="w-5 h-5 bg-white/20 rounded flex items-center justify-center text-xs font-medium text-white">
-                {social.name?.charAt(0) || '?'}
-              </div>
-            )}
+            <div className="w-10 h-10 flex items-center justify-center bg-gray-800 rounded-xl shadow-sm border border-gray-700 hover:shadow-md transition-shadow">
+              {/* Use display_logo_url for dark background, fallback to image_url */}
+              {(social.display_logo_url || social.image_url) ? (
+                <>
+                  <img 
+                    src={social.display_logo_url || social.image_url} 
+                    alt={social.name}
+                    className="w-6 h-6 object-contain"
+                    onError={(e) => {
+                      e.target.style.display = 'none';
+                      e.target.nextSibling.style.display = 'flex';
+                    }}
+                  />
+                  <div className="w-6 h-6 bg-gray-600 rounded flex items-center justify-center text-xs font-semibold text-gray-300 hidden">
+                    {social.name.charAt(0)}
+                  </div>
+                </>
+              ) : (
+                <div className="w-6 h-6 bg-gray-600 rounded flex items-center justify-center text-xs font-semibold text-gray-300">
+                  {social.name.charAt(0)}
+                </div>
+              )}
+            </div>
           </a>
         ))}
-        
-        {/* Empty state for social links */}
-        {(!social_accounts || social_accounts.length === 0) && (
-          <div className="text-sm text-gray-400 italic">
-            No social links added yet
-          </div>
-        )}
+      </div>
+
       </div>
     </div>
   </div>
 </footer>
 
 
-
-      
     </div>
   );
 };

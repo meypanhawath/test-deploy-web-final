@@ -191,7 +191,7 @@ const SkillsManager = ({ skills }) => {
                       key={index}
                       type="button"
                       onClick={() => handleLogoSelect(logo.url, logo.name)}
-                      className={`p-2 border rounded-lg transition-all duration-200 flex flex-col items-center justify-center group
+                      className={`p-2 border rounded-lg transition-all duration-200 flex flex-col items-center justify-center group cursor-pointer
                         ${newSkill.logo_url === logo.url 
                           ? 'border-purple-500 bg-purple-50 ring-1 ring-purple-500' 
                           : 'border-gray-200 hover:border-purple-300 hover:bg-purple-25'}`}
@@ -282,7 +282,7 @@ const SkillsManager = ({ skills }) => {
                 className="flex-1 px-4 py-3 bg-purple-600 text-white rounded-xl 
                          hover:bg-purple-700 focus:ring-2 focus:ring-purple-500 focus:ring-offset-2
                          transition-all duration-200 font-medium shadow-sm
-                         flex items-center justify-center space-x-2"
+                         flex items-center justify-center space-x-2 cursor-pointer"
               >
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
@@ -293,7 +293,7 @@ const SkillsManager = ({ skills }) => {
                 onClick={() => setIsAdding(false)}
                 className="flex-1 px-4 py-3 bg-white text-gray-700 border border-gray-300 rounded-xl 
                          hover:bg-gray-50 hover:border-gray-400 focus:ring-2 focus:ring-gray-500 focus:ring-offset-2
-                         transition-all duration-200 font-medium shadow-sm"
+                         transition-all duration-200 font-medium shadow-sm cursor-pointer"
               >
                 Cancel
               </button>
@@ -336,7 +336,7 @@ const SkillsManager = ({ skills }) => {
               {/* Delete Button */}
               <button
                 onClick={() => handleDelete(skill.id)}
-                className="ml-3 p-2 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-all duration-200"
+                className="ml-3 p-2 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-all duration-200 cursor-pointer"
               >
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />

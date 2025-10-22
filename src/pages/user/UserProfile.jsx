@@ -15,12 +15,18 @@ const UserProfile = () => {
   // 🔹 Fetch user profile
   const fetchProfile = async () => {
     try {
+      console.log("🔄 Fetching user profile...");
       const res = await fetchWithAuth(
         `https://portbuild-api.srengchipor.dev/users/profile`
       );
+      
+      console.log("📊 Profile response status:", res.status);
+      
       if (!res.ok) throw new Error("Failed to fetch profile");
 
       const data = await res.json();
+      console.log("✅ Profile data received:", data);
+      
       setUser(data.data);
       setFormData({
         first_name: data.data.first_name || "",
@@ -31,8 +37,8 @@ const UserProfile = () => {
         profile: data.data.profile || "",
       });
     } catch (err) {
+      console.error("❌ Profile fetch error:", err);
       setError(err.message);
-      console.error(err);
     } finally {
       setLoading(false);
     }
@@ -47,7 +53,6 @@ const UserProfile = () => {
       if (!res.ok) throw new Error("Failed to fetch files");
       
       const data = await res.json();
-      // The API returns files in data.files array
       setUserFiles(data.files || data.data || []);
     } catch (err) {
       console.error("Error fetching files:", err);
@@ -70,14 +75,12 @@ const UserProfile = () => {
   const handleImageUpload = async (file) => {
     if (!file) return;
     
-    // Validate it's an image file
     const validImageTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/webp', 'image/svg+xml'];
     if (!validImageTypes.includes(file.type)) {
       alert('Please select a valid image file (JPEG, PNG, GIF, WebP, SVG)');
       return;
     }
 
-    // Validate file size (5MB max)
     const maxSize = 5 * 1024 * 1024;
     if (file.size > maxSize) {
       alert('File size must be less than 5MB');
@@ -116,31 +119,35 @@ const UserProfile = () => {
       const result = await res.json();
       console.log('✅ Upload success:', result);
       
-      // EXTRACT FILE URL FROM THE CORRECT RESPONSE STRUCTURE
-      // Based on the test response: result.files[0].url
       const fileUrl = result.files?.[0]?.url;
       
       if (fileUrl) {
         console.log('🖼️ Updating profile with image URL:', fileUrl);
         
-        // Update user profile with new image URL
         const updateRes = await fetchWithAuth(
           `https://portbuild-api.srengchipor.dev/users/${user.id}`,
           {
             method: "PUT",
+            headers: {
+              "Content-Type": "application/json",
+            },
             body: JSON.stringify({ profile: fileUrl }),
           }
         );
 
+        console.log("🔄 Profile image update response:", updateRes.status);
+
         if (!updateRes.ok) {
-          throw new Error('Failed to update profile with new image');
+          const errorData = await updateRes.json();
+          throw new Error(errorData.message || 'Failed to update profile with new image');
         }
 
         const updateResult = await updateRes.json();
+        console.log("✅ Profile image update success:", updateResult);
+        
         setUser(updateResult.data);
         setFormData(prev => ({ ...prev, profile: fileUrl }));
         
-        // Refresh files list to show the new image
         await fetchUserFiles();
         alert("Profile picture updated successfully!");
       } else {
@@ -159,9 +166,8 @@ const UserProfile = () => {
   const handleFileChange = (e) => {
     const file = e.target.files[0];
     if (file) {
-      // Validate file type and size
       const validTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/webp', 'image/svg+xml'];
-      const maxSize = 5 * 1024 * 1024; // 5MB
+      const maxSize = 5 * 1024 * 1024;
       
       if (!validTypes.includes(file.type)) {
         alert('Please select a valid image file (JPEG, PNG, GIF, WebP, SVG)');
@@ -184,23 +190,35 @@ const UserProfile = () => {
     setUploading(true);
     const updateProfileWithImage = async () => {
       try {
+        console.log("🔄 Setting profile image to:", fileUrl);
+        
         const res = await fetchWithAuth(
           `https://portbuild-api.srengchipor.dev/users/${user.id}`,
           {
             method: "PUT",
+            headers: {
+              "Content-Type": "application/json",
+            },
             body: JSON.stringify({ profile: fileUrl }),
           }
         );
 
-        if (!res.ok) throw new Error('Failed to update profile picture');
+        console.log("📊 Profile image update response status:", res.status);
+
+        if (!res.ok) {
+          const errorData = await res.json();
+          throw new Error(errorData.message || 'Failed to update profile picture');
+        }
 
         const result = await res.json();
+        console.log("✅ Profile image update success:", result);
+        
         setUser(result.data);
         setFormData(prev => ({ ...prev, profile: fileUrl }));
         alert("Profile picture updated successfully!");
       } catch (err) {
-        console.error(err);
-        alert("Error updating profile picture");
+        console.error("❌ Profile image update error:", err);
+        alert(`Error updating profile picture: ${err.message}`);
       } finally {
         setUploading(false);
       }
@@ -209,29 +227,73 @@ const UserProfile = () => {
     updateProfileWithImage();
   };
 
-  // 🔹 Save profile info
+  // 🔹 Save profile info - FIXED: Remove email from update data
   const handleSave = async () => {
-    if (!user) return;
+    if (!user) {
+      alert("No user data available");
+      return;
+    }
+    
     setSaving(true);
+    console.log("🔄 Starting profile update...");
+    console.log("📝 Original form data:", formData);
+    console.log("👤 User ID:", user.id);
 
     try {
+      // Prepare update data - ONLY include fields that are allowed to be updated
+      // DO NOT include email as it causes conflicts
+      const updateData = {
+        first_name: formData.first_name,
+        last_name: formData.last_name,
+        username: formData.username,
+        about_me: formData.about_me,
+        // profile: formData.profile, // Only include if you want to update profile picture via text
+      };
+
+      console.log("📤 Sending PUT request with data:", updateData);
+
       const res = await fetchWithAuth(
         `https://portbuild-api.srengchipor.dev/users/${user.id}`,
         {
           method: "PUT",
-          body: JSON.stringify(formData),
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(updateData),
         }
       );
 
-      const result = await res.json();
-      if (!res.ok) throw new Error(result.message || "Failed to update profile");
+      console.log("📊 PUT response status:", res.status);
 
-      setUser(result.data || formData);
+      let errorMessage = "Failed to update profile";
+      
+      if (!res.ok) {
+        // Try to get detailed error message
+        try {
+          const errorData = await res.json();
+          console.error("❌ API error response:", errorData);
+          errorMessage = errorData.message || errorData.error || JSON.stringify(errorData);
+        } catch (parseError) {
+          console.error("❌ Error parsing error response:", parseError);
+          errorMessage = `HTTP ${res.status}: ${res.statusText}`;
+        }
+        throw new Error(errorMessage);
+      }
+
+      const result = await res.json();
+      console.log("✅ Update success response:", result);
+      
+      // Handle different possible response structures
+      const updatedUser = result.data || result.user || result;
+      console.log("✅ Updated user data:", updatedUser);
+      
+      setUser(updatedUser);
       setEditMode(false);
       alert("Profile updated successfully!");
+      
     } catch (err) {
-      console.error(err);
-      alert("Error saving profile");
+      console.error("❌ Update error details:", err);
+      alert(`Error saving profile: ${err.message}`);
     } finally {
       setSaving(false);
     }
@@ -239,7 +301,14 @@ const UserProfile = () => {
 
   const handleCancel = () => {
     setEditMode(false);
-    setFormData({ ...user });
+    setFormData({ 
+      first_name: user.first_name || "",
+      last_name: user.last_name || "",
+      username: user.username || "",
+      email: user.email || "",
+      about_me: user.about_me || "",
+      profile: user.profile || "",
+    });
   };
 
   // Get user's uploaded images
@@ -449,6 +518,9 @@ const UserProfile = () => {
                               className="w-full p-3 pl-10 rounded-xl border-2 border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white"
                             />
                           </div>
+                          <p className="text-xs text-gray-500 dark:text-gray-400">
+                            Email cannot be changed
+                          </p>
                         </div>
                       </div>
                       
